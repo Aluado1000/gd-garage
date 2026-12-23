@@ -244,10 +244,10 @@ voltar	zurück
 Setas	Pfeile
 mover	bewegen
 escolher	auswählen
+opções do carro	Auto-Optionen
+fotografar todos	alle fotografieren
 mudar aba	Reiter wechseln
-mudar placa	Schild ändern
 guardar e pegar outro	abstellen, anderes holen
-criar uma cópia	Kopie erstellen
 pesquisar	suchen
 refazer foto	Foto neu machen
 fechar	schließen

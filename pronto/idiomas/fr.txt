@@ -244,10 +244,10 @@ voltar	retour
 Setas	Flèches
 mover	déplacer
 escolher	choisir
+opções do carro	options voiture
+fotografar todos	tout photographier
 mudar aba	autre onglet
-mudar placa	changer plaque
 guardar e pegar outro	ranger, prendre une autre
-criar uma cópia	créer une copie
 pesquisar	rechercher
 refazer foto	refaire photo
 fechar	fermer

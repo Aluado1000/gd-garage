@@ -244,10 +244,10 @@ voltar	back
 Setas	Arrows
 mover	move
 escolher	select
+opções do carro	car options
+fotografar todos	photograph all
 mudar aba	switch tab
-mudar placa	change plate
 guardar e pegar outro	store and take another
-criar uma cópia	create a copy
 pesquisar	search
 refazer foto	retake photo
 fechar	close

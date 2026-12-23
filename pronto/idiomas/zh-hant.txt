@@ -244,10 +244,10 @@ voltar	返回
 Setas	方向鍵
 mover	移動
 escolher	選擇
+opções do carro	車輛選項
+fotografar todos	全部拍攝
 mudar aba	切換分頁
-mudar placa	更換車牌
 guardar e pegar outro	存車並換車
-criar uma cópia	建立複本
 pesquisar	搜尋
 refazer foto	重拍照片
 fechar	關閉

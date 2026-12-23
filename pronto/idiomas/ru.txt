@@ -244,10 +244,10 @@ voltar	назад
 Setas	Стрелки
 mover	двигать
 escolher	выбрать
+opções do carro	действия с машиной
+fotografar todos	снять все
 mudar aba	вкладка
-mudar placa	сменить номер
 guardar e pegar outro	оставить и взять другую
-criar uma cópia	создать копию
 pesquisar	поиск
 refazer foto	переснять
 fechar	закрыть

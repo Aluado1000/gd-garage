@@ -244,10 +244,10 @@ voltar	戻る
 Setas	矢印
 mover	移動
 escolher	選択
+opções do carro	車のオプション
+fotografar todos	すべて撮影
 mudar aba	タブ切替
-mudar placa	ナンバー変更
 guardar e pegar outro	預けて乗り換え
-criar uma cópia	コピーを作成
 pesquisar	検索
 refazer foto	撮り直す
 fechar	閉じる

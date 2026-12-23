@@ -244,10 +244,10 @@ voltar	indietro
 Setas	Frecce
 mover	sposta
 escolher	scegli
+opções do carro	opzioni auto
+fotografar todos	fotografa tutte
 mudar aba	cambia scheda
-mudar placa	cambia targa
 guardar e pegar outro	deposita e prendi altra
-criar uma cópia	crea una copia
 pesquisar	cerca
 refazer foto	rifai foto
 fechar	chiudi

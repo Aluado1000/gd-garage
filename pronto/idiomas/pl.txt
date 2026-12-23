@@ -244,10 +244,10 @@ voltar	wróć
 Setas	Strzałki
 mover	ruch
 escolher	wybierz
+opções do carro	opcje auta
+fotografar todos	sfotografuj wszystkie
 mudar aba	zmień zakładkę
-mudar placa	zmień tablicę
 guardar e pegar outro	odstaw i weź inne
-criar uma cópia	utwórz kopię
 pesquisar	szukaj
 refazer foto	nowe zdjęcie
 fechar	zamknij

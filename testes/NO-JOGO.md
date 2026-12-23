@@ -16,7 +16,7 @@ O GitHub testa sozinho o save, as trocas, os idiomas e os pacotes de fotos. O qu
 
 **Fotos**
 - [ ] Na primeira vez, o menu oferece fotografar os seus carros
-- [ ] Em Minha garagem, R (View no controle) pergunta o lugar e fotografa todos os seus carros
+- [ ] Em Minha garagem, R (Y no controle) pergunta o lugar e fotografa todos os seus carros
 - [ ] Mudar o carro na oficina, sair e parar: a foto nova é tirada
 
 **Idiomas**

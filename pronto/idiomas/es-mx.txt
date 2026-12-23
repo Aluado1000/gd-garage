@@ -244,10 +244,10 @@ voltar	volver
 Setas	Flechas
 mover	mover
 escolher	elegir
+opções do carro	opciones del auto
+fotografar todos	fotografiar todos
 mudar aba	cambiar pestaña
-mudar placa	cambiar placa
 guardar e pegar outro	guardar y sacar otro
-criar uma cópia	crear una copia
 pesquisar	buscar
 refazer foto	repetir foto
 fechar	cerrar

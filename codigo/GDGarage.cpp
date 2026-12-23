@@ -888,10 +888,6 @@ static void draw() {
         std::string t = T(kTabs[i]); if (i == TPend && !g_pend.empty()) t += "  " + std::to_string(g_pend.size()); const float w = tw(t, 0.0225f, Bold) + 0.024f;
         if (i == g_tab) hot(tx, 0.136f, w, 0.040f, 0.008f); else box(tx, 0.136f, w, 0.040f, 0xFFFFFF12, 0.008f); mid(t, tx + w / 2, 0.156f, 0.0225f, i == g_tab ? kText : kDim, Bold, 1); hit(tx, 0.136f, w, 0.040f, [i](bool k) { if (k) go(i); }); tx += w + 0.007f;
     }
-    if (g_tab == TMine && g_data && g_data->error.empty() && !g_data->mine.empty()) {  // fotografa todos desta aba; a pergunta do lugar e a de sempre
-        const std::string t = T("Fotografar os meus carros"); const float kw = g_pad ? tw(btn("VIEW"), 0.026f * 0.58f, Bold) + 0.012f : tw("R", 0.026f * 0.58f, Bold) + 0.012f, w = kw + tw(t, 0.0205f, Bold) + 0.026f, x = 0.95f - w;
-        box(x, 0.136f, w, 0.040f, 0x4A2A6EFF, 0.008f); keycap("R", "VIEW", x + 0.009f, 0.156f, 0.026f); mid(t, x + 0.009f + kw + 0.007f, 0.156f, 0.0205f, kText, Bold); hit(x, 0.136f, w, 0.040f, [](bool k) { if (k) shootMine(true); });
-    }
     const float y = 0.215f, h = 0.655f;
     if (g_tab == TOpt) {
         constexpr int vis = 18; static int top = 0; if (g_sel < top) top = g_sel; if (g_sel >= top + vis) top = g_sel - vis + 1; top = std::clamp(top, 0, std::max(0, kRowN - vis)); const float rh = h / float(vis);
@@ -997,8 +993,12 @@ static void draw() {
     const bool pop = g_actOn || g_ask || g_gar || g_confirm, text = g_typing || g_plateOn;
     if (osk()) { hint("", "A", T("escrever")); hint("", "X", T("apagar")); hint("", "Y", T("espa\u00E7o")); hint("", "RT", g_plateOn ? T("gravar") : T("ver resultado")); hint("", "B", T("voltar")); }
     else {
-        hint(T("Setas"), "L", T("mover")); hint("Enter", "A", g_typing ? T("ver resultado") : g_plateOn ? T("gravar") : T("escolher"));
-        if (!pop && !text) { if (g_pad) { hint("", "LB", ""); kx -= 0.013f; hint("", "RB", T("mudar aba")); } else hint("Q  E", "", T("mudar aba")); if (g_tab == TMine) { hint("P", "X", T("mudar placa")); hint("G", "Y", T("guardar e pegar outro")); if (!g_pad) hint("C", "", T("criar uma c\u00F3pia")); } if (g_tab == TCat) hint("F", "X", T("pesquisar")); if (g_tab == TCat && !g_inCats) hint("R", "Y", T("refazer foto")); }
+        const bool bar = !pop && !text, cars = bar && g_tab == TMine && g_data && g_data->error.empty() && !g_data->mine.empty(); hint(T("Setas"), "L", T("mover"));
+        auto tabs = [&] { if (!bar) return; if (g_pad) { hint("", "LB", ""); kx -= 0.013f; hint("", "RB", T("mudar aba")); } else hint("Q  E", "", T("mudar aba")); };
+        if (g_pad) tabs();  // no controle, os botoes A X Y B ficam juntos
+        hint("Enter", "A", g_typing ? T("ver resultado") : g_plateOn ? T("gravar") : cars ? T("op\u00E7\u00F5es do carro") : T("escolher")); if (!g_pad) tabs();
+        if (cars) { hint("G", "X", T("guardar e pegar outro")); const float px = kx; hint("R", "Y", T("fotografar todos")); hit(px, 0.897f, kx - px - 0.010f, 0.034f, [](bool k) { if (k) shootMine(true); }); }  // a placa e a copia ficam nas opcoes do carro (P e C continuam)
+        if (bar && g_tab == TCat) hint("F", "X", T("pesquisar")); if (bar && g_tab == TCat && !g_inCats) hint("R", "Y", T("refazer foto"));
         hint(text ? "Esc" : "Backspace", "B", T("voltar")); if (!g_pad) hint(keyName(), "", T("fechar"));
     }
     if (!g_status.empty() && now() - g_statusAt < 5) { const std::string s = cut(g_status, 0.42f, 0.021f, Bold); const float w = tw(s, 0.021f, Bold) + 0.026f; hot(0.95f - w, 0.942f, w, 0.038f); mid(s, 0.95f - w / 2, 0.961f, 0.021f, kText, Bold, 1); }
@@ -1043,13 +1043,12 @@ static void key(DWORD k) {
     case VK_RETURN: case VK_GAMEPAD_A: enter(); break; case VK_BACK: case VK_ESCAPE: case VK_GAMEPAD_B: back(); break;
     case VK_PRIOR: case VK_GAMEPAD_LEFT_TRIGGER: for (int i = 0; i < 3; ++i) move(0, -1); break; case VK_NEXT: case VK_GAMEPAD_RIGHT_TRIGGER: for (int i = 0; i < 3; ++i) move(0, 1); break;
     case 'Q': case VK_GAMEPAD_LEFT_SHOULDER: if (!pop) go((g_tab + TCount - 1) % TCount); break; case 'E': case VK_GAMEPAD_RIGHT_SHOULDER: if (!pop) go((g_tab + 1) % TCount); break;
-    case VK_GAMEPAD_X: if (!pop) { if (g_tab == TMine) askPlate(); else if (g_tab == TCat) { g_typing = g_inCats = true; g_oskSel = 10; } } break;
-    case VK_GAMEPAD_Y: if (!pop) { if (g_tab == TMine) key('G'); else if (g_tab == TCat) key('R'); } break;
+    case VK_GAMEPAD_X: if (!pop) { if (g_tab == TMine) key('G'); else if (g_tab == TCat) { g_typing = g_inCats = true; g_oskSel = 10; } } break;
+    case VK_GAMEPAD_Y: if (!pop && (g_tab == TMine || g_tab == TCat)) key('R'); break;  // foto nas duas abas
     case 'F': if (g_tab == TCat && !pop) { g_typing = true; g_inCats = true; } break;
     case 'P': if (g_tab == TMine && !pop) askPlate(); break;
     case 'C': if (g_tab == TMine && !pop && g_data && g_sel < int(g_data->mine.size())) callStored(g_data->mine[size_t(g_sel)]); break;
     case 'G': if (g_tab == TMine && !pop) askGarage(g_data && g_sel < int(g_data->mine.size()) ? g_data->mine[size_t(g_sel)].guid : 0); break;
-    case VK_GAMEPAD_VIEW: if (g_tab == TMine) key('R'); break;
     case 'R': if (g_tab == TMine && !pop) shootMine(true); else if (g_tab == TCat && !pop && !g_inCats && g_data && g_sel < int(list().size())) shoot({*list()[size_t(g_sel)]}); break;
     default: break;
     }

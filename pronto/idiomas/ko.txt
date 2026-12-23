@@ -244,10 +244,10 @@ voltar	뒤로
 Setas	화살표
 mover	이동
 escolher	선택
+opções do carro	차량 옵션
+fotografar todos	모두 촬영
 mudar aba	탭 변경
-mudar placa	번호판 변경
 guardar e pegar outro	보관하고 다른 차 받기
-criar uma cópia	복사본 만들기
 pesquisar	검색
 refazer foto	다시 찍기
 fechar	닫기
