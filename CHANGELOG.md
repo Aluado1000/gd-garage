@@ -1,5 +1,21 @@
 # Versões do GD Garage
 
+## 1.6.0 (23/12/2026)
+**Adicionado**
+- Suporte ao Larp More Better, com o mesmo arquivo do VODKA. Cada um usa só o próprio save.
+- Colocar na garagem: escolhe com foto o carro que você quer pegar e leva você até a garagem dele (tecla G ou Opções do carro).
+- Pontos de parada em frente a 15 garagens, na rua ou no beco, conferidos no mapa. A tela fica coberta durante a viagem.
+- Performance no talo: motor, câmbio, turbo, nitro e disco de freio esportivo no melhor que o jogo tem para o carro.
+- Tecla C em Chamar meu carro, para criar uma cópia.
+
+**Mudou**
+- Chamar meu carro agora traz o carro de verdade. Antes criava uma cópia.
+
+**Corrigido**
+- Trocas e placas marcadas podiam não ser gravadas: o programa que grava fechava junto com o jogo.
+- No Larp More Better, o backup parava porque o save tem um arquivo a menos.
+- A placa vazia do jogo aparecia como "BOB RU".
+
 ## 1.5.0 (23/12/2026)
 **Adicionado**
 - 592 fotos já vêm com o mod, em pacotes que ele abre sozinho. Foto que você já tirou nunca é trocada.

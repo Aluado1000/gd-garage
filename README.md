@@ -8,6 +8,10 @@
 </p>
 
 <p align="center">
+  <b>Roda no VODKA e no Larp More Better.</b> O arquivo é o mesmo para os dois.
+</p>
+
+<p align="center">
   <b><a href="#instalar">Instalar</a></b> · <a href="#funções">Funções</a> · <a href="#teclas">Teclas</a> · <a href="#seu-save-e-os-backups">Backups</a> · <a href="CHANGELOG.md">Versões</a> · <a href="#créditos">Créditos</a>
 </p>
 
@@ -15,17 +19,26 @@
   <img src="imagens/minha-garagem.jpg" alt="Aba Minha garagem, com os carros guardados e suas fotos" width="100%">
 </p>
 
-## Novo na 1.5.0
+## Novo na 1.6.0
 
-- **Fotos já incluídas:** 592 dos 593 veículos vêm com foto. Você pode refazer qualquer uma.
-- **Página nova**, com imagem e explicação de cada função.
-- **Corrigido:** o aviso de baixo cobria a tecla Delete no Catálogo, e o carro antigo aparecia sem foto em Mudanças marcadas.
+- **Roda também no Larp More Better.** O mod descobre sozinho em qual dos dois está e usa o save certo.
+- **Colocar na garagem:** escolha o carro que quer pegar, e o menu leva você até a garagem dele.
+- **Chamar meu carro** traz o carro de verdade. Para criar uma cópia, use a tecla **C**.
+- **Performance no talo:** põe no carro as melhores peças de motor, câmbio, turbo, nitro e freio que o jogo tem para ele.
+- **Corrigido:** trocas e placas marcadas que não eram gravadas depois de fechar o jogo.
 
 Tudo o que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md).
 
 ## Instalar
 
-Precisa do GTA VI **1.0.2.1** rodando com o **ViceHook**. O GD Garage foi feito e usado no VODKA.
+Precisa do GTA VI **1.0.2.1** e do **ViceHook** 0.27 ou mais novo, em um destes dois:
+
+| Onde roda | Pasta `mods` | Save que ele usa |
+|---|---|---|
+| **VODKA** (usado na 0.8.1) | `mods`, ao lado do `vodka.exe` | O do VODKA |
+| **Larp More Better** (usado na 0.8.1) | `mods`, ao lado do `larp-launcher.exe` | O do Larp, na pasta `data` |
+
+Dá para ter os dois instalados. Um nunca mexe no save do outro.
 
 1. Clique em **Code** e depois em **Download ZIP**. Extraia o arquivo.
 2. Copie `pronto/GDGarage.asi` para a pasta `mods`.
@@ -58,6 +71,17 @@ Mostra os veículos guardados no seu save, com foto, lugar e placa. Escolha um q
 - As peças e o que estiver no porta-malas do carro antigo se perdem.
 - A troca entra **depois que você salva e fecha o jogo**.
 
+### Colocar na garagem
+
+Dentro do seu carro, aperte **G** em Minha garagem, ou escolha a primeira opção em Opções do carro. Aparece a lista dos carros guardados, e você escolhe qual quer pegar.
+
+<img src="imagens/pegar-outro-carro.jpg" alt="Janela para escolher o carro que você quer pegar" width="100%">
+
+- O menu leva você e o carro até a rua em frente à garagem dele.
+- **Entre com o carro na garagem.** O seu fica guardado, e o outro vem para a sua mão. Quem faz essa troca é o próprio jogo.
+- Você não precisa ter vaga livre.
+- Use fora de missão.
+
 ### Placa
 
 Em Minha garagem, aperte **P** e escreva. A janela mostra como a placa vai ficar.
@@ -70,9 +94,13 @@ Em Minha garagem, aperte **P** e escreva. A janela mostra como a placa vai ficar
 
 ### Chamar meu carro
 
-Põe na sua frente uma cópia de um carro da sua garagem, com as peças e a pintura dele. O original continua guardado.
+Traz o seu carro que está na rua, o mesmo que aparece no mapa.
 
 <img src="imagens/chamar-meu-carro.jpg" alt="Aba Chamar meu carro" width="100%">
+
+- **Enter** traz o carro de verdade. Se ele estiver longe, chame a pé: o menu busca, e você aparece dentro dele.
+- **C** cria uma cópia, com as peças e a pintura. O original continua onde está.
+- Carro guardado só sai da garagem trocando, com a tecla **G**.
 
 ### Catálogo
 
@@ -92,6 +120,8 @@ Valem para o veículo em que você está.
 
 | Opção | O que faz |
 |---|---|
+| **Colocar na garagem** | Guarda este carro e pega outro no lugar |
+| **Performance no talo** | Troca motor, câmbio, turbo, nitro e disco de freio pelos melhores que o jogo tem para este carro. A pintura, as rodas e a lataria não mudam |
 | **Gasolina infinita** | O tanque fica sempre cheio |
 | **Carro blindado** | Batida, tiro e explosão não estragam o carro |
 | **Conserto automático** | Se estragar, conserta na hora |
@@ -134,6 +164,8 @@ A lista do que vai entrar quando você fechar o jogo. Dá para cancelar qualquer
 | **Enter** | Escolhe |
 | **Q** e **E** | Mudam de aba |
 | **P** | Muda a placa, em Minha garagem |
+| **G** | Guarda o seu carro e pega outro, em Minha garagem e Chamar meu carro |
+| **C** | Cria uma cópia, em Chamar meu carro |
 | **F** | Pesquisa, no Catálogo |
 | **R** | Refaz a foto, no Catálogo |
 | **Backspace** | Volta |
@@ -159,7 +191,17 @@ Trocas e placas mexem no arquivo do save. Por isso:
 
 - **Cargobob:** pode derrubar o jogo ao ser criado. O menu avisa antes, e ele é o único sem foto.
 - **"Precisa estar guardado numa garagem":** o carro estava na rua quando você salvou. Guarde, salve e tente de novo.
+- **Performance no talo:** nem todo carro tem todas as peças, e o aviso na tela diz quais entraram. O jogo não tem suspensão por nível.
+- **Thompson Court:** cabem dois carros nessa garagem, e o jogo decide qual dos dois sai.
 - Os carros das edições pagas não estão no catálogo.
+
+### O que já foi testado
+
+- **No Larp More Better, dentro do jogo:** ida até a garagem com a troca de carro, placa e performance.
+- **No VODKA, dentro do jogo:** as funções que já existiam até a 1.5.0.
+- **Só em simulação, por enquanto:** as novidades da 1.6.0 no VODKA e, nos dois, o disco de freio e buscar um carro que está longe.
+
+Achou um erro? Abra uma [issue](https://github.com/Aluado1000/gd-garage/issues) e mande o arquivo `mods/ViceHook.log`.
 
 ## O que tem em cada pasta
 
