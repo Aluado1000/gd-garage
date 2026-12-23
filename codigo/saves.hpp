@@ -26,9 +26,18 @@ template <class F> void eachDir(const std::wstring& base, const wchar_t* pat, F 
     FindClose(h);
 }
 // todos os slots de historia, do mais novo para o mais velho (pela data que o proprio jogo gravou)
-inline std::vector<SaveFile> findSaves() {
-    std::vector<SaveFile> o; wchar_t e[MAX_PATH] = {}; if (!GetEnvironmentVariableW(L"APPDATA", e, MAX_PATH)) return o;
-    const std::wstring root = std::wstring(e) + L"\\app.skuza.vodka\\data\\";
+// O save certo e o do emulador onde o mod esta: <pasta>\mods\GD Garage. VODKA guarda em %APPDATA%; os da familia larp, em <pasta>\data.
+// Nunca cai no save de outro emulador: sem achar a pasta certa, nao ha save nenhum.
+inline bool isDir(const std::wstring& p) { const DWORD a = GetFileAttributesW(p.c_str()); return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY); }
+inline std::wstring upDir(std::wstring p) { while (!p.empty() && (p.back() == L'\\' || p.back() == L'/')) p.pop_back(); const size_t k = p.find_last_of(L"\\/"); return k == std::wstring::npos ? L"" : p.substr(0, k + 1); }
+inline std::wstring saveRoot(const std::wstring& dir) {
+    const std::wstring base = upDir(upDir(dir)); if (base.empty()) return L"";
+    if (GetFileAttributesW((base + L"vodka.exe").c_str()) != INVALID_FILE_ATTRIBUTES) { wchar_t e[MAX_PATH] = {}; return GetEnvironmentVariableW(L"APPDATA", e, MAX_PATH) ? std::wstring(e) + L"\\app.skuza.vodka\\data\\" : L""; }
+    if (isDir(base + L"data")) return base + L"data\\";
+    const std::wstring up = upDir(base); return !up.empty() && isDir(up + L"data") ? up + L"data\\" : L"";  // mods dentro de bin
+}
+inline std::vector<SaveFile> findSaves(const std::wstring& dir) {
+    std::vector<SaveFile> o; const std::wstring root = saveRoot(dir); if (root.empty()) return o;
     eachDir(root, L"*", [&](const std::wstring& t) { const std::wstring s = root + t + L"\\saves\\";
         eachDir(s, L"*", [&](const std::wstring& u) { eachDir(s + u + L"\\", L"*", [&](const std::wstring& v) { const std::wstring b = s + u + L"\\" + v + L"\\";
             eachDir(b, L"SARC*", [&](const std::wstring& c) {
@@ -51,4 +60,6 @@ inline void writePending(const std::wstring& dir, const std::vector<Pending>& v)
     std::string s; for (auto& p : v) s += std::to_string(p.guid) + "|" + hex8(p.key) + "|" + p.car + "|" + p.from + "|" + p.to + "|" + p.oldModel + "|" + p.newModel + "|" + p.plate + "|\n";
     writeFile(dir + L"trocas.txt", s);
 }
+inline std::wstring mutexName(std::wstring dir) { if (!dir.compare(0, 4, L"\\\\?\\")) dir.erase(0, 4); uint32_t h = 2166136261u; for (wchar_t c : dir) h = (h ^ uint32_t(towlower(c))) * 16777619u; return L"GDGarageAplicar-" + std::to_wstring(h); }  // um por instalacao
+inline bool helperAlive(const std::wstring& dir) { HANDLE h = OpenMutexW(SYNCHRONIZE, FALSE, mutexName(dir).c_str()); if (!h) return false; CloseHandle(h); return true; }
 }  // namespace gd

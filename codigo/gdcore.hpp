@@ -443,23 +443,33 @@ inline Catalog loadCatalog(const Bytes& txt) {
 constexpr uint32_t kGarageSlot = 0x48c26615, kAmbient = 0xbbaa729f;
 static const uint32_t kSpot[3] = {0x2255fa35, 0x1142580e, 0xa772847c};
 struct Stored {
-    int64_t guid = 0; uint32_t key = 0, model = 0, property = 0, preset = 0; int spot = -1; bool parked = false;  // parked: numa vaga (pode trocar)
+    int64_t guid = 0; uint32_t key = 0, model = 0, property = 0, preset = 0; int spot = -1; bool parked = false, out = false, hasPos = false; uint32_t serial = 0; float x = 0, y = 0, z = 0;  // parked: numa vaga (pode trocar); out: a vaga e dele, mas ele esta na rua
     std::string name, modelName, where, plate; std::vector<uint32_t> parts;
 };
 inline std::string plateText(const Bytes& r) {
     long p = plateAt(r); if (p < 0) return "";
     std::string s; for (int i = 0; i < 8; ++i) { char c = r[size_t(p) + i]; if (!isalnum(uint8_t(c)) && c != ' ') return ""; s += c; }
     while (!s.empty() && s.back() == ' ') s.pop_back();
-    return s;
+    return s == "BOB  RU" || s == "BOB   RU" ? "" : s;  // e a placa vazia do jogo
+}
+// onde o jogo marcou cada carro que esta na rua (o ponto que aparece no mapa), pelo numero de serie
+struct Spot3 { float x, y, z; };
+inline std::map<uint32_t, Spot3> trackedPos(const Bytes& t) {
+    std::map<uint32_t, Spot3> o; try {
+        const Span l = walk(t, {"$0x24d043f2", "$0x39f9d084", "$0x45a134ec", "$0xe2508dec"}); if (t[l.a] != '[') return o;
+        for (auto& e : elements(t, l.a)) { Span s, p, c[3]; if (t[e.a] != '{' || !member(t, e.a, "$0xfc9de891", &s) || !member(t, e.a, "$0x0c928991", &p) || !member(t, p.a, "$x", &c[0]) || !member(t, p.a, "$y", &c[1]) || !member(t, p.a, "$z", &c[2])) continue;
+            float v[3]; for (int i = 0; i < 3; ++i) v[i] = strtof(t.substr(c[i].a, c[i].z - c[i].a).c_str(), nullptr); o[uint32_t(num(t.substr(s.a, s.z - s.a)))] = {v[0], v[1], v[2]}; }
+    } catch (const std::exception&) {}
+    return o;
 }
 inline std::vector<Stored> listStored(const Bytes& jsav, const Catalog& k) {
     Jsav j(jsav); int a = j.find(kSecInv), b = j.find(kSecVeh); need(a >= 0 && b >= 0, "save sem garagem");
     Inv v = readInv(j.sec[size_t(a)]); Span arr; auto recs = readRecs(j.sec[size_t(b)], &arr);
     std::map<int64_t, const Row*> by; for (auto& r : v.rows) by[r.guid] = &r;
-    std::vector<Stored> o; auto& V = v.list[1];
+    std::vector<Stored> o; auto& V = v.list[1]; const int tr = j.find(kSecTrack); const auto where3 = tr >= 0 ? trackedPos(j.sec[size_t(tr)]) : std::map<uint32_t, Spot3>();
     for (auto& r : v.rows) if (r.list == 1) {
         auto col = [&](int c) { return uint32_t(num(V[size_t(c)].tok[size_t(r.pos)])); };
-        Stored s; s.guid = r.guid; s.key = col(11); s.preset = col(16); if (!s.key) continue;  // sem ficha: carro ainda nao entregue
+        Stored s; s.guid = r.guid; s.key = col(11); s.preset = col(16); s.serial = col(8); if (!s.key) continue;  // sem ficha: carro ainda nao entregue
         const Rec* rec = nullptr; for (auto& q : recs) if (q.id == s.key) rec = &q;
         if (!rec || rec->raw.size() < 54) continue;
         s.model = rd32(rec->raw, 20); s.parts = words(rec->raw); s.plate = plateText(rec->raw);
@@ -469,10 +479,46 @@ inline std::vector<Stored> listStored(const Bytes& jsav, const Catalog& k) {
             const Row* c = by.count(g->parent) ? by[g->parent] : nullptr; const Row* p = c && by.count(c->parent) ? by[c->parent] : nullptr;
             for (int i = 0; i < 3; ++i) if (r.slot == kSpot[i]) s.spot = i;
             if (p) { s.property = p->item; auto n = k.garages.find(p->item); s.where = n == k.garages.end() ? "Garagem" : n->second; if (c->slot == kAmbient) s.where = "Estacionado na rua"; }
-            s.parked = p && s.spot >= 0 && col(14) == s.property;
+            s.parked = p && s.spot >= 0 && col(14) == s.property; s.out = s.parked && (col(12) & 0x1C00);
         }
         if (s.where.empty()) s.where = col(6) ? "Apreendido" : "Fora da garagem";
+        { auto w = where3.find(s.serial); if (w != where3.end()) { s.hasPos = true; s.x = w->second.x; s.y = w->second.y; s.z = w->second.z; } }
         o.push_back(std::move(s));
+    }
+    return o;
+}
+
+// ---------------------------------------------------------------- as garagens dele e onde fica a porta de cada uma (mapa do Save Garage)
+struct Door { uint32_t id; float x, y, z, px, py, pz; const char* name; };  // x, y, z: a porta. px, py, pz: onde o carro para, no meio da rua ou do beco em frente (conferido no mapa de ruas e predios)
+static const Door kDoors[] = {
+    {0x72254fb4, 1655.f, 443.f, 4.f, 1653.3f, 454.5f, 1.9f, "Thompson Court"},
+    {0x82398b06, 1951.f, 862.f, 5.f, 1957.f, 871.5f, 3.3f, "Shore Court"},
+    {0x3ce76600, -5449.f, 3594.f, 68.f, -5457.f, 3601.5f, 67.f, "Mitchel Auto Center"},
+    {0xd11302f8, -1407.f, -698.f, 4.f, -1401.f, -710.f, 2.2f, "7th Avenue"},
+    {0x4035403b, -6836.f, 17.f, 9.f, -6825.f, 17.f, 8.7f, "Vela Rota Drive"},
+    {0x846ae545, -1709.f, 2634.f, 14.f, -1690.5f, 2615.f, 13.1f, "Persistence Road"},
+    {0x7223969a, -2681.f, 4033.f, 25.f, -2663.5f, 4033.f, 23.3f, "Wyatt Motors"},
+    {0x1d2920c4, 1511.f, 2053.f, 6.f, 1519.f, 2045.f, 4.5f, "Bonita Court"},
+    {0x25797657, 1825.f, 1021.f, 4.f, 1831.f, 1021.f, 3.f, "Atlantic Court"},
+    {0x03a8c82a, -978.f, 1382.f, 5.f, -962.f, 1391.f, 2.1f, "Del Rio Boulevard"},
+    {0x6a1e2fa5, -1411.f, -1281.f, 3.f, -1411.f, -1265.f, 2.2f, "Southside Storage"},
+    {0x242f09fb, -1365.f, -378.f, 4.f, -1362.8f, -367.2f, 2.7f, "Diablo Roofing"},
+    {0xa5e222d4, -671.f, 1386.f, 4.f, -677.7f, 1396.2f, 2.f, "Caledonia Boulevard"},
+    {0x3a65e599, -3989.f, -3006.f, 5.f, -3975.5f, -3015.4f, 3.8f, "Paradise"},
+    {0x6b73f22b, -6626.f, 3655.f, 5.f, -6617.f, 3636.5f, 4.5f, "Port Gellhorn Station"},
+};
+struct Place { const Door* door = nullptr; int spots = 0; std::vector<std::string> in; std::vector<uint32_t> outs; int free() const { return std::max(0, spots - int(in.size())); } };
+inline std::vector<Place> listPlaces(const Bytes& jsav, const std::vector<Stored>& mine) {  // so garagens que ele tem e que tem porta conhecida
+    Jsav j(jsav); const int a = j.find(kSecInv); need(a >= 0, "save sem garagem"); Inv v = readInv(j.sec[size_t(a)]);
+    std::map<int64_t, const Row*> by; for (auto& r : v.rows) by[r.guid] = &r;
+    std::vector<Place> o; constexpr uint32_t kSize[3] = {0xb614395b, 0x87d55cde, 0xfb904456};
+    for (auto& r : v.rows) if (r.slot == kGarageSlot) {
+        const Row* c = by.count(r.parent) ? by[r.parent] : nullptr; const Row* p = c && by.count(c->parent) ? by[c->parent] : nullptr; if (!p || c->slot == kAmbient) continue;
+        Place q; for (auto& d : kDoors) if (d.id == p->item) q.door = &d;
+        for (int i = 0; i < 3; ++i) if (r.item == kSize[i]) q.spots = i + 1;
+        if (!q.door || !q.spots) continue;
+        for (auto& s : mine) if (s.property == p->item && s.spot >= 0 && s.where != "Estacionado na rua") { if (s.out) q.outs.push_back(s.model); q.in.push_back(s.out ? s.name + " (na rua)" : s.name); }
+        o.push_back(q);
     }
     return o;
 }

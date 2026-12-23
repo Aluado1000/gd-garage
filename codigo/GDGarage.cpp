@@ -1,6 +1,7 @@
 // GDGarage.asi - menu da garagem para GTA VI (ViceHook 0.24 ou mais novo). GPL-3.0.
 // Creditos: Save Garage (NotHGM, GPL-3.0), Kerosene (ACDevkit, MIT), ViceHook, gta6-ps5-to-victory (Noamb15, MIT), alfizari.
 #include "saves.hpp"
+#include "perf.hpp"
 #include "spawn/kerosene.h"
 #include "foto.hpp"
 #include "pacote.hpp"
@@ -42,15 +43,15 @@ static uint64_t modelKey(const std::string& n) {
 }
 
 // ============================================================ dados (lidos numa thread, para nao travar o jogo)
-struct Data { gd::Catalog cat; std::vector<gd::Stored> mine; std::string save, error; };
+struct Data { gd::Catalog cat; std::vector<gd::Stored> mine; std::vector<gd::Place> places; std::string save, error; };
 static std::shared_ptr<Data> g_data; static std::shared_ptr<gd::Catalog> g_cat; static std::shared_ptr<Data> g_fresh;
 static std::atomic<int> g_load{0};  // 0 parado, 1 lendo, 2 pronto
 static DWORD WINAPI loader(LPVOID) {
     auto d = std::make_shared<Data>();
     try {
         if (g_data && !g_data->cat.cars.empty()) d->cat = g_data->cat; else d->cat = gd::loadCatalog(gd::readFile(g_dir + L"catalogo.txt"));
-        auto s = gd::findSaves(); gd::need(!s.empty(), "nao achei os saves do VODKA");
-        d->mine = gd::listStored(gd::decodeAsav(gd::readFile(s[0].dir + L"0")), d->cat); d->save = s[0].title;
+        auto s = gd::findSaves(g_dir); gd::need(!s.empty(), "nao achei os saves deste emulador");
+        const gd::Bytes jv = gd::decodeAsav(gd::readFile(s[0].dir + L"0")); d->mine = gd::listStored(jv, d->cat); d->places = gd::listPlaces(jv, d->mine); d->save = s[0].title;
     } catch (const std::exception& e) { d->error = e.what(); }
     g_fresh = d; g_load = 2; return 0;
 }
@@ -58,12 +59,29 @@ static void reload() { int z = 0; if (g_load.compare_exchange_strong(z, 1)) { HA
 static void takeLoaded() { if (g_load == 2) { g_data = g_fresh; g_fresh.reset(); g_load = 0; if (!g_data->error.empty()) util::log("leitura: %s", g_data->error.c_str()); else util::log("lidos %zu veiculos guardados e %zu do catalogo", g_data->mine.size(), g_data->cat.cars.size()); } }
 
 static std::vector<gd::Pending> g_pend;
-static bool startHelper() {
+// O lancador do emulador fecha, junto com o jogo, tudo o que o jogo abriu. Por isso quem abre o Aplicar e o Windows (explorer), fora desse grupo:
+// aberto daqui, ele morria antes de gravar a troca no save.
+static bool startDirect() {
     wchar_t cmd[MAX_PATH * 2]; const std::wstring exe = g_dir + L"GDGarage-Aplicar.exe"; swprintf(cmd, MAX_PATH * 2, L"\"%ls\" %lu", exe.c_str(), GetCurrentProcessId());
     STARTUPINFOW si{}; si.cb = sizeof si; PROCESS_INFORMATION pi{};
     if (!CreateProcessW(exe.c_str(), cmd, nullptr, nullptr, FALSE, CREATE_NO_WINDOW | CREATE_BREAKAWAY_FROM_JOB, nullptr, g_dir.c_str(), &si, &pi) &&
-        !CreateProcessW(exe.c_str(), cmd, nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, g_dir.c_str(), &si, &pi)) { util::log("o Aplicar nao abriu: erro %lu", GetLastError()); return false; }
+        !CreateProcessW(exe.c_str(), cmd, nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, g_dir.c_str(), &si, &pi)) return false;
     CloseHandle(pi.hThread); CloseHandle(pi.hProcess); return true;  // se ja houver um esperando, este sai sozinho
+}
+static DWORD WINAPI helperThread(LPVOID) {
+    static std::atomic<bool> busy{false}; if (busy.exchange(true)) return 0;
+    if (!gd::helperAlive(g_dir)) {
+        std::wstring d = g_dir; if (!d.compare(0, 4, L"\\\\?\\")) d.erase(0, 4); wchar_t win[MAX_PATH] = {}; GetWindowsDirectoryW(win, MAX_PATH);
+        const std::wstring ex = std::wstring(win) + L"\\explorer.exe"; std::wstring cmd = L"\"" + ex + L"\" \"" + d + L"GDGarage-Aplicar.exe\""; STARTUPINFOW si{}; si.cb = sizeof si; PROCESS_INFORMATION pi{};
+        if (CreateProcessW(ex.c_str(), &cmd[0], nullptr, nullptr, FALSE, 0, nullptr, d.c_str(), &si, &pi)) { CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
+        bool ok = false; for (int i = 0; i < 80 && !ok; ++i) { Sleep(100); ok = gd::helperAlive(g_dir); }
+        util::log(ok ? "Aplicar aberto pelo Windows: espera o jogo fechar" : "o Windows nao abriu o Aplicar; abrindo direto (pode fechar junto com o jogo)"); if (!ok && !startDirect()) util::log("o Aplicar nao abriu: erro %lu", GetLastError());
+    }
+    busy = false; return 0;
+}
+static bool startHelper() {
+    if (GetFileAttributesW((g_dir + L"GDGarage-Aplicar.exe").c_str()) == INVALID_FILE_ATTRIBUTES) return false;
+    HANDLE h = CreateThread(nullptr, 0, helperThread, nullptr, 0, nullptr); if (!h) return startDirect(); CloseHandle(h); return true;
 }
 
 // ============================================================ opcoes do carro
@@ -120,7 +138,7 @@ static void tickOpts() {
 struct Note { std::string msg, cap; double at = -1; };  // cap: tecla mostrada antes do texto; at < 0: ainda nao apareceu
 static Note g_note;
 static void toast(const std::string& s, const std::string& cap = "") { g_note = {s, cap, -1}; if (cap.empty() && !g_note.msg.empty() && g_note.msg[0] >= 'a' && g_note.msg[0] <= 'z') g_note.msg[0] = char(g_note.msg[0] - 32); util::log("%s", s.c_str()); }
-static Vehicle g_last; static bool g_lastAny = false;
+static Vehicle g_last; static bool g_lastAny = false; static std::vector<Vehicle> g_copies;  // tudo o que o menu criou nesta sessao
 static void pause(int frames) { while (frames--) { tickOpts(); scriptWait(0); } }
 struct Dim { Vector3 a{-1.1f, -2.6f, -1.f, 0}, b{1.1f, 2.6f, .6f, 0}; float len() const { return b.y - a.y; } float wid() const { return b.x - a.x; } float hgt() const { return b.z - a.z; } };
 static Dim dims(uint64_t key) {
@@ -147,7 +165,7 @@ static void dress(const std::string& name, const Vehicle& v, const std::vector<u
     pause(2); util::log("%s: %d pecas postas, %d tiradas, %zu de %zu conferem", name.c_str(), put, off, match, want.size());
 }
 static float floorAt(Vector3 at, float z0) { alignas(16) float g[4] = {}, n[4] = {}; Vector3 q = at; q.z = z0 + 3.f; return MISC::GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD(q, reinterpret_cast<Any>(g), reinterpret_cast<Any>(n)) && std::isfinite(g[0]) && std::fabs(g[0] - z0) < 6 ? g[0] : z0 - 1.f; }
-static void callCar(const std::string& name, const std::string& model, const std::vector<uint32_t>& parts, const std::string& plate) {
+static void callCar(const std::string& name, const std::string& model, const std::vector<uint32_t>& parts, const std::string& plate, bool mine = false) {
     const uint64_t key = modelKey(model); const Ped p = me(); if (model.empty() || !game::exists(p)) return toast("n\u00E3o deu para chamar " + name);
     if (!loadModel(key)) return toast(name + " n\u00E3o carregou no jogo");
     const Dim d = dims(key); const float hl = std::max(std::fabs(d.a.y), std::fabs(d.b.y));
@@ -156,13 +174,13 @@ static void callCar(const std::string& name, const std::string& model, const std
     Vector3 at = ENTITY::GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(from, Vector3{0, (in.valid() ? 5.f : 2.5f) + hl, 0, 0}); at.z = floorAt(at, ENTITY::GET_ENTITY_COORDS(from, FALSE).z) - d.a.z + 0.25f;
     Vehicle v; const bool ok = makeCar(name, key, at, ENTITY::GET_ENTITY_HEADING(from) + (in.valid() ? 0.f : 1.5708f), &v); freeModel(key);
     if (!ok) return toast("o jogo n\u00E3o deixou chamar " + name + " aqui. Tente num lugar mais aberto");
-    g_last = v; g_lastAny = true;
+    g_last = v; g_lastAny = true; g_copies.push_back(v);
     if (!plate.empty()) { std::string s = plate; s.resize(8, ' '); vehiclePlateSet(v, s.c_str()); }
     for (uint64_t n : {0xE0EF4FFB6A7C23C7ull, 0xEF7185CF3B34C7C6ull}) if (has(n)) vh::invoke<void>(n, v, FALSE);  // sem precisar de chave
     VEHICLE::SET_VEHICLE_DOORS_LOCKED(v, 1); pause(5); dress(name, v, parts);
     repair(v); if (game::exists(v)) VEHICLE::SET_VEHICLE_ON_GROUND_PROPERLY(v, FALSE, 0, FALSE);
     if (g_o.inside) PED::SET_PED_INTO_VEHICLE(me(), v, -1);
-    toast(name + " chegou");
+    toast(mine ? "C\u00F3pia do " + name + " criada" : name + " chegou");
 }
 
 // ============================================================ tela
@@ -372,6 +390,108 @@ static void studio(std::vector<gd::Car> todo, bool airport) {
 }
 
 enum Tab { TMine, TCall, TCat, TOpt, TPend, TCount };
+static void drawNote(); static void screenShape();
+// ============================================================ levar o carro ate a porta da garagem
+// Quem guarda e o proprio jogo: aqui o carro (com voce dentro) so e posto na rua em frente, virado para a garagem. Nada do save e tocado.
+static Vehicle g_held; static Ped g_heldPed;  // congelados durante a viagem
+static bool nodeNear(Vector3 at, Vector3* o) {
+    if (!has(0x34DBCCABDC3002B3ull)) return false; alignas(16) float p[8] = {}, h[4] = {};
+    if (!PATHFIND::GET_CLOSEST_VEHICLE_NODE_WITH_HEADING(at, reinterpret_cast<Any>(p), reinterpret_cast<Any>(h), 1, 3.0f, FALSE) || !std::isfinite(p[0] + p[1] + p[2])) return false;
+    *o = Vector3{p[0], p[1], p[2], 0}; return true;
+}
+static void putCar(const Vehicle& v, Vector3 at, float head) { ENTITY::SET_ENTITY_COORDS(v, at, FALSE, FALSE, FALSE, FALSE, -1.0f); ENTITY::SET_ENTITY_HEADING(v, head); STREAMING::REQUEST_COLLISION_AT_COORD(at); }
+static bool groundBy(float x, float y, float z, float* o) { float g = 0; if (!topAt(x, y, z + 3.f, &g) || std::fabs(g - z) > 4.f) return false; *o = g; return true; }
+// durante a viagem a tela fica coberta: o mapa carregando em volta e o carro parado no ar nao aparecem
+static std::string g_going; static void cover() { using namespace ui; screenShape(); drawRect(0, 0, 1, 1, 0x0A0614FF); drawGradient(0, 0, 1, 1, 0x2A0F3AFF, 0x07040FFF, 0, 0, 0); const float gw = tw("GD ", 0.062f, Bold), w = gw + tw("GARAGE", 0.062f, Bold); mid("GD", 0.5f - w / 2, 0.47f, 0.062f, kPink, Bold); mid("GARAGE", 0.5f - w / 2 + gw, 0.47f, 0.062f, kText, Bold); mid(g_going, 0.5f, 0.535f, 0.024f, kDim, Semi, 1); }
+// parado no ar em cima do ponto ate o chao de perto da altura z existir
+static bool holdCar(const Vehicle& v, float x, float y, float z, float up, float head, double least, double most, float* g) {
+    const double t0 = now(); double since = 0; float last = 0;
+    while (now() - t0 < most) {
+        if (!game::exists(v) || myCar() != v) return false;
+        putCar(v, Vector3{x, y, z + up, 0}, head); float q = 0;
+        if (groundBy(x, y, z, &q)) { if (since == 0 || std::fabs(q - last) > 0.3f) { since = now(); last = q; } if (now() - t0 >= least && now() - since > 0.6 && (ENTITY::HAS_COLLISION_LOADED_AROUND_ENTITY(v) || now() - since > 3)) { *g = q; return true; } } else since = 0;
+        cover(); scriptWait(0);
+    }
+    return false;
+}
+static bool isCopy(const Vehicle& v) { for (auto& c : g_copies) if (c == v) return true; return false; }
+static std::vector<Vehicle> cars() { static Entity e[2048]; std::vector<Vehicle> o; const int n = worldGetAll(VH_WORLD_VEHICLES, e, 2048); for (int i = 0; i < std::min(n, 2048); ++i) if (game::exists(e[i])) o.push_back(Vehicle(e[i])); return o; }
+static bool someoneAt(const Vehicle& v, float x, float y, float z) { for (auto& c : cars()) if (c != v) { const Vector3 p = ENTITY::GET_ENTITY_COORDS(c, FALSE); if (std::hypot(p.x - x, p.y - y) < 4.6f && std::fabs(p.z - z) < 4) return true; } return false; }
+static void dropCar(const Vehicle& v) { if (game::exists(v)) { ENTITY::FREEZE_ENTITY_POSITION(v, FALSE); ENTITY::SET_ENTITY_VELOCITY(v, Vector3{0, 0, 0, 0}); } g_held = Vehicle{}; }
+static void landCar(const Vehicle& v, float x, float y, float g, float h) {
+    const Dim dm = dims(vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, v)); const Vector3 at{x, y, g + std::clamp(-dm.a.z, 0.3f, 3.f) + 0.12f, 0};
+    putCar(v, at, h); dropCar(v); VEHICLE::SET_VEHICLE_ON_GROUND_PROPERLY(v, FALSE, 0, FALSE);
+    for (const double t0 = now(); now() - t0 < 1.5 && game::exists(v);) { if (ENTITY::GET_ENTITY_COORDS(v, FALSE).z < g - 4) { putCar(v, at, h); ENTITY::SET_ENTITY_VELOCITY(v, Vector3{0, 0, 0, 0}); } if (now() - t0 < 0.7) cover(); scriptWait(0); }
+}
+static void toGarage(const gd::Door& d, const std::string& take) {  // take: o carro que sai da vaga e vem para voce (vazio: vaga livre)
+    const Vehicle v = myCar(); if (!v.valid()) return toast("Entre no carro que voc\u00EA quer guardar");
+    const Vector3 home = ENTITY::GET_ENTITY_COORDS(v, FALSE); const float hh = ENTITY::GET_ENTITY_HEADING(v);
+    g_going = std::string("Indo para ") + d.name + "\u2026"; util::log("garagem %s: saindo", d.name); g_held = v; ENTITY::FREEZE_ENTITY_POSITION(v, TRUE);
+    float x = d.px, y = d.py, g = 0; auto face = [&] { return std::atan2(-(d.x - x), d.y - y); };
+    bool ok = holdCar(v, x, y, d.pz, 3.f, face(), 1.5, 20, &g);
+    if (!ok && myCar() == v) { Vector3 n{}; const bool r = nodeNear(Vector3{d.px, d.py, d.pz, 0}, &n); util::log("garagem %s: sem chao no ponto; rua mais perto %d em %.0f, %.0f, %.0f", d.name, int(r), n.x, n.y, n.z); if (r && std::hypot(n.x - d.x, n.y - d.y) < 90) { x = n.x; y = n.y; ok = holdCar(v, x, y, n.z, 3.f, face(), 0.5, 8, &g); } }
+    if (!game::exists(v)) { g_held = Vehicle{}; return; }
+    if (!ok) {  // nao achou chao: volta para onde estava
+        util::log("garagem %s: sem lugar para parar", d.name); const double t0 = now(); while (now() - t0 < 1 || (now() - t0 < 12 && !ENTITY::HAS_COLLISION_LOADED_AROUND_ENTITY(v))) { if (!game::exists(v)) break; putCar(v, home, hh); cover(); scriptWait(0); }
+        dropCar(v); return toast(std::string("N\u00E3o achei onde parar em ") + d.name + ". Voc\u00EA voltou para onde estava");
+    }
+    for (const double t0 = now(); now() - t0 < 5 && someoneAt(v, x, y, g);) { putCar(v, Vector3{x, y, g + 4.f, 0}, face()); cover(); scriptWait(0); }  // espera o carro que esta passando
+    landCar(v, x, y, g, face());
+    util::log("garagem %s: parado em %.1f, %.1f, %.1f, a %.0f m da porta", d.name, x, y, g, std::hypot(x - d.x, y - d.y));
+    toast(std::string("Chegou em ") + d.name + ". Entre com o carro na garagem: ele fica guardado" + (take.empty() ? "" : " e o " + take + " vem para a sua m\u00E3o"));
+}
+
+// ============================================================ chamar o carro de verdade (o que aparece no mapa)
+static float likeness(const Vehicle& v, const std::vector<uint32_t>& want) {
+    std::vector<uint32_t> cur(1024); const int n = std::clamp(getVehicleParts(v, cur.data(), 1024), 0, 1024); const std::set<uint32_t> a(cur.begin(), cur.begin() + n), b(want.begin(), want.end()); if (a.empty() || b.empty()) return 0; size_t k = 0; for (uint32_t w : b) k += a.count(w); return float(k) / float(std::max(a.size(), b.size()));
+}
+static Vehicle findReal(const gd::Stored& s, bool tell) {
+    const uint64_t key = modelKey(s.modelName); Vehicle best; float top = 0; int same = 0;
+    for (auto& v : cars()) { if (isCopy(v) || vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, v) != key) continue; ++same; const float l = likeness(v, s.parts); if (l > top) { top = l; best = v; } }
+    if (tell || top >= 0.8f) util::log("%s de verdade: %d do mesmo modelo por perto, o mais parecido %.0f%%", s.name.c_str(), same, top * 100); return top >= 0.8f ? best : Vehicle{};
+}
+static void callReal(const gd::Stored& s) {
+    const Ped p = me(); if (!game::exists(p)) return; const Vehicle in = myCar(); Vehicle v = findReal(s, true);
+    if (v.valid() && v == in) return toast("Voc\u00EA j\u00E1 est\u00E1 nele");
+    if (v.valid() && VEHICLE::GET_PED_IN_VEHICLE_SEAT(v, -1).valid() && game::exists(VEHICLE::GET_PED_IN_VEHICLE_SEAT(v, -1))) return toast("Tem algu\u00E9m dirigindo o " + s.name + " agora");
+    if (v.valid()) {  // o jogo ja tem ele carregado: vem direto para a sua frente
+        const Dim d = dims(modelKey(s.modelName)); const Entity from = in.valid() ? Entity(in) : Entity(p); const float hl = std::max(std::fabs(d.a.y), std::fabs(d.b.y));
+        Vector3 at = ENTITY::GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(from, Vector3{0, (in.valid() ? 5.f : 2.5f) + hl, 0, 0}); at.z = floorAt(at, ENTITY::GET_ENTITY_COORDS(from, FALSE).z) - d.a.z + 0.25f;
+        ENTITY::FREEZE_ENTITY_POSITION(v, FALSE); putCar(v, at, ENTITY::GET_ENTITY_HEADING(from) + (in.valid() ? 0.f : 1.5708f)); ENTITY::SET_ENTITY_VELOCITY(v, Vector3{0, 0, 0, 0}); pause(3); VEHICLE::SET_VEHICLE_ON_GROUND_PROPERLY(v, FALSE, 0, FALSE);
+        if (g_o.inside && !in.valid()) PED::SET_PED_INTO_VEHICLE(p, v, -1); return toast(s.name + " chegou");
+    }
+    if (!s.hasPos) return toast("O jogo n\u00E3o marcou onde est\u00E1 o " + s.name + ". Salve o jogo e tente de novo");
+    if (in.valid()) return toast("O " + s.name + " est\u00E1 longe. Saia deste carro e chame de novo");
+    // longe: voce vai ate onde ele ficou, entra nele e volta com ele. A tela fica coberta
+    const Vector3 home = ENTITY::GET_ENTITY_COORDS(p, FALSE); const float hh = ENTITY::GET_ENTITY_HEADING(p); g_going = "Buscando o seu " + s.name + "\u2026"; g_heldPed = p; ENTITY::FREEZE_ENTITY_POSITION(p, TRUE); ENTITY::SET_ENTITY_INVINCIBLE(p, TRUE);
+    for (const double t0 = now(); now() - t0 < 18 && !v.valid();) { static double look = 0; put(p, Vector3{s.x, s.y, s.z + 12.f, 0}); STREAMING::REQUEST_COLLISION_AT_COORD(Vector3{s.x, s.y, s.z, 0}); if (now() - look > 0.5) { look = now(); v = findReal(s, false); } cover(); scriptWait(0); }
+    if (v.valid()) {
+        ENTITY::FREEZE_ENTITY_POSITION(p, FALSE); PED::SET_PED_INTO_VEHICLE(p, v, -1); for (const double t0 = now(); now() - t0 < 3 && myCar() != v;) { cover(); scriptWait(0); }
+        if (myCar() == v) { float g = 0; g_held = v; ENTITY::FREEZE_ENTITY_POSITION(v, TRUE); const bool ok = holdCar(v, home.x, home.y, home.z - 1.f, 3.f, hh, 1.0, 15, &g); landCar(v, home.x, home.y, ok ? g : home.z - 1.f, hh); ENTITY::SET_ENTITY_INVINCIBLE(p, FALSE); g_heldPed = Ped{}; util::log("%s de verdade: trazido de %.0f, %.0f", s.name.c_str(), s.x, s.y); return toast(s.name + " chegou, com voc\u00EA dentro"); }
+        util::log("%s de verdade: achei, mas nao consegui entrar", s.name.c_str());
+    }
+    findReal(s, true); ENTITY::FREEZE_ENTITY_POSITION(p, TRUE); for (const double t0 = now(); now() - t0 < 1.5 || (now() - t0 < 12 && !ENTITY::HAS_COLLISION_LOADED_AROUND_ENTITY(p));) { put(p, home); STREAMING::REQUEST_COLLISION_AT_COORD(home); cover(); scriptWait(0); }
+    ENTITY::SET_ENTITY_HEADING(p, hh); ENTITY::FREEZE_ENTITY_POSITION(p, FALSE); ENTITY::SET_ENTITY_INVINCIBLE(p, FALSE); g_heldPed = Ped{};
+    toast("O " + s.name + " n\u00E3o estava onde o \u00FAltimo save marcou. Salve o jogo e tente de novo, ou aperte C para uma c\u00F3pia");
+}
+
+// ============================================================ performance no talo: so motor, cambio, turbo e nitro
+static void maxPerf() {
+    const Vehicle v = myCar(); if (!v.valid()) return toast("Entre num carro primeiro"); const uint64_t k = vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, v); const gd::Perf* f = nullptr;
+    if (g_data) for (auto& q : g_data->cat.models) if (modelKey(q.second.first) == k) for (auto& e : gd::kPerf) if (e.model == q.first) f = &e;
+    if (!f) return toast("O jogo n\u00E3o tem pe\u00E7as de performance para este ve\u00EDculo");
+    auto have = [&] { std::vector<uint32_t> c(1024); const int n = std::clamp(getVehicleParts(v, c.data(), 1024), 0, 1024); return std::set<uint32_t>(c.begin(), c.begin() + n); }; const auto before = have();
+    // disco de freio: padrao, esportivo 1 e esportivo 2. So troca em quem ja usa um destes, para nao por disco de carro em moto ou caminhao
+    constexpr uint32_t kDisc[3] = {0xabafccff, 0x615dd057, 0x752077dc}; const bool disc = before.count(kDisc[0]) || before.count(kDisc[1]) || before.count(kDisc[2]);
+    const uint32_t want[5] = {f->engine, f->gearbox, f->turbo, f->boost, disc ? kDisc[2] : 0}; static const char* const n[5] = {"motor", "c\u00E2mbio", "turbo", "nitro", "freio esportivo"}; for (uint32_t w : want) if (w && !before.count(w)) { addVehiclePart(v, w); pause(2); }
+    for (auto& q : gd::kPerfParts) if (want[q.kind] && q.word != want[q.kind] && before.count(q.word) && have().count(want[q.kind])) removeVehiclePart(v, q.word);  // o nivel antigo, se sobrou
+    if (disc && have().count(kDisc[2])) for (int i = 0; i < 2; ++i) if (have().count(kDisc[i])) removeVehiclePart(v, kDisc[i]);
+    pause(3); const auto after = have(); std::string ok, no; for (int i = 0; i < 5; ++i) if (want[i]) { std::string& t = after.count(want[i]) ? ok : no; t += (t.empty() ? "" : ", ") + std::string(n[i]); }
+    size_t other = 0; for (uint32_t w : before) { bool perf = w == kDisc[0] || w == kDisc[1]; for (auto& q : gd::kPerfParts) perf = perf || q.word == w; other += !perf && !after.count(w); }
+    util::log("performance: no maximo [%s], recusou [%s], outras pecas que sumiram %zu", ok.c_str(), no.c_str(), other);
+    toast(ok.empty() ? "O jogo n\u00E3o aceitou as pe\u00E7as neste carro" : "No m\u00E1ximo: " + ok + (no.empty() ? "" : ". N\u00E3o aceitou: " + no));
+}
+
 static const char* const kTabs[] = {"MINHA GARAGEM", "CHAMAR MEU CARRO", "CAT\u00C1LOGO", "OP\u00C7\u00D5ES DO CARRO", "MUDAN\u00C7AS MARCADAS"};
 static bool g_open = false, g_typing = false, g_inCats = true, g_confirm = false, g_yes = true; static int g_tab = 0, g_sel = 0, g_catSel = 0; static float g_scroll = 0; static double g_opened = 0;
 static std::string g_find, g_status; static double g_statusAt = 0; static int64_t g_swap = 0;  // guid do carro que vai ser trocado (0: catalogo livre)
@@ -399,10 +519,12 @@ static const std::vector<const gd::Car*>& list() {
 static const gd::Stored* stored(int64_t g) { if (g_data) for (auto& s : g_data->mine) if (s.guid == g) return &s; return nullptr; }
 static const gd::Pending* pending(int64_t g) { for (auto& p : g_pend) if (p.guid == g) return &p; return nullptr; }
 static void go(int tab) { g_tab = tab; g_sel = 0; g_scroll = 0; g_confirm = g_typing = false; g_inCats = true; if (tab != TCat) g_swap = 0; }
-static void callStored(const gd::Stored& s) { gd::Stored c = s; if (const gd::Pending* p = pending(s.guid)) if (!p->plate.empty()) c.plate = p->plate; g_open = false; g_later = [c] { callCar(c.name, c.modelName, c.parts, c.plate); }; }
+static void callStored(const gd::Stored& s) { gd::Stored c = s; if (const gd::Pending* p = pending(s.guid)) if (!p->plate.empty()) c.plate = p->plate; g_open = false; g_later = [c] { callCar(c.name, c.modelName, c.parts, c.plate, true); }; }
 
 struct Row { const char* name; const char* help; int kind; void* p; };  // 0 liga/desliga, 1 potencia, 2 velocidade, 3 acao
 static const Row kRows[] = {
+    {"Colocar na garagem", "Voc\u00EA escolhe qual carro quer pegar. O menu leva voc\u00EA at\u00E9 a garagem dele: \u00E9 s\u00F3 entrar que este carro fica guardado e o outro vem para a sua m\u00E3o.", 3, (void*)10},
+    {"Performance no talo", "Troca as pe\u00E7as do carro pelas melhores que o jogo tem para ele: motor, c\u00E2mbio, turbo, nitro e disco de freio esportivo. Pintura, rodas e lataria n\u00E3o mudam.", 3, (void*)11},
     {"Gasolina infinita", "O tanque fica sempre cheio.", 0, &g_o.fuel}, {"Carro blindado", "Batida, tiro e explos\u00E3o n\u00E3o amassam nem quebram o carro.", 0, &g_o.god},
     {"Conserto autom\u00E1tico", "Se estragar, conserta sozinho na hora.", 0, &g_o.repair}, {"Pneus que n\u00E3o furam", "Nem com tiro nem com prego.", 0, &g_o.tyres},
     {"Pot\u00EAncia do motor", "For\u00E7a do motor. Setas para os lados mudam.", 1, &g_o.power}, {"Velocidade final", "Quanto a mais o carro corre. Setas para os lados mudam.", 2, &g_o.top},
@@ -415,7 +537,28 @@ static bool g_plateOn = false; static std::string g_plateTxt; static gd::Stored 
 static bool g_ask = false, g_air = true; static std::vector<gd::Car> g_askCars;
 static void shoot(std::vector<gd::Car> v) { if (myCar().valid()) return say("Saia do carro antes de tirar as fotos"); g_askCars = std::move(v); g_ask = true; }
 static void shootNow() { g_ask = false; g_open = false; const bool air = g_air; std::vector<gd::Car> v; v.swap(g_askCars); g_later = [v, air] { studio(v, air); }; }
+// janelinha: o jogo troca o seu carro pelo que esta na vaga. Por isso a escolha e pelo carro que voce quer pegar
+struct Pick { const gd::Door* door = nullptr; std::string name, photo; int64_t guid = 0; };  // guid 0: vaga livre
+static bool g_gar = false; static int g_garSel = 0; static std::vector<Pick> g_garList; static std::string g_garMine; constexpr int kGarCols = 4, kGarRows = 3;
+static void askGarage(int64_t want = 0) {
+    if (!g_data || !g_data->error.empty()) return say("A sua garagem ainda n\u00E3o abriu"); const Vehicle v = myCar(); if (!v.valid()) return say("Entre no carro que voc\u00EA quer guardar");
+    if (g_lastAny && v == g_last) return say("Este \u00E9 um carro chamado pelo menu. S\u00F3 d\u00E1 para guardar um carro seu");
+    const uint64_t mk = vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, v); auto isMine = [&](uint32_t m) { auto f = g_data->cat.models.find(m); return f != g_data->cat.models.end() && modelKey(f->second.first) == mk; };
+    g_garList.clear(); g_garMine = "O seu carro"; for (auto& q : g_data->cat.models) if (isMine(q.first)) g_garMine = q.second.second;
+    for (auto& p : g_data->places) for (int i = 0; i < p.free(); ++i) g_garList.push_back({p.door, "Vaga livre", "", 0});
+    for (auto& s : g_data->mine) if (s.spot >= 0 && s.where != "Estacionado na rua") for (auto& p : g_data->places) if (p.door->id == s.property) {
+        if (s.out && isMine(s.model)) g_garList.insert(g_garList.begin(), Pick{p.door, "Vaga deste carro", "", 0});  // a vaga ja e dele
+        else if (!s.out) g_garList.push_back({p.door, s.name, ui::ofModel(s.model, s.modelName), s.guid});
+        break;
+    }
+    if (g_garList.empty()) return say("Nenhuma garagem sua neste save");
+    g_garSel = 0; for (size_t i = 0; want && i < g_garList.size(); ++i) if (g_garList[i].guid == want) g_garSel = int(i);
+    g_gar = true;
+}
+static void goGarage() { if (g_garSel >= int(g_garList.size())) return; const Pick p = g_garList[size_t(g_garSel)]; g_gar = false; g_open = false; g_later = [p] { toGarage(*p.door, p.guid ? p.name : ""); }; }
 static void act(intptr_t a) {
+    if (a == 10) return askGarage();
+    if (a == 11) { if (!myCar().valid()) return say("Entre num carro primeiro"); g_open = false; g_later = [] { maxPerf(); }; return; }
     if (a == 8 || a == 9) { if (!g_data || !g_data->error.empty()) return say("O cat\u00E1logo ainda n\u00E3o abriu"); std::vector<gd::Car> v; for (auto& c : g_data->cat.cars) if (a == 9 || !shotDone(c.id)) v.push_back(c); if (v.empty()) return say("Todas as fotos j\u00E1 foram tiradas"); return shoot(v); }
     if (a == 7) { if (g_lastAny && game::exists(g_last) && g_last != myCar()) { game::deleteEntity(g_last); say("Carro tirado da rua"); } else say("Nenhum carro para tirar (saia de dentro dele antes)"); return; }
     const Vehicle v = myCar(); if (!v.valid()) return say("Entre num carro primeiro");
@@ -457,11 +600,12 @@ static bool risky(const gd::Car& c, const char* what) {
 static void enter() {
     if (g_plateOn) return savePlate();
     if (g_ask) return shootNow();
+    if (g_gar) return goGarage();
     if (g_tab == TOpt) { if (kRows[g_sel].kind == 3) act(intptr_t(kRows[g_sel].p)); else change(1); return; }
     if (!g_data || !g_data->error.empty()) return reload();
     if (g_tab == TMine || g_tab == TCall) {
         if (g_sel >= int(g_data->mine.size())) return; const gd::Stored s = g_data->mine[size_t(g_sel)];
-        if (g_tab == TCall) return callStored(s);
+        if (g_tab == TCall) { if (s.where != "Fora da garagem") return say(s.where == "Apreendido" ? s.name + " est\u00E1 apreendido" : s.name + " est\u00E1 na garagem. Dentro do seu carro, aperte G para trocar por ele"); g_open = false; g_later = [s] { callReal(s); }; return; }
         if (!s.parked) return say(s.name + ": s\u00F3 d\u00E1 para trocar quem est\u00E1 dentro de uma garagem");
         const int64_t g = s.guid; go(TCat); g_swap = g; return;
     }
@@ -474,13 +618,14 @@ static void enter() {
     const gd::Car c = *list()[size_t(g_sel)]; g_open = false; g_later = [c] { callCar(c.label, c.model, gd::words(c.raw), ""); };
 }
 static void back() {
-    if (g_plateOn) g_plateOn = false; else if (g_ask) g_ask = false; else if (g_confirm) g_confirm = false; else if (g_tab == TCat && !g_inCats) { g_inCats = true; g_sel = 0; g_scroll = 0; } else if (g_tab == TCat && !g_find.empty()) { g_find.clear(); } else if (g_tab == TCat && g_swap) go(TMine); else g_open = false;
+    if (g_plateOn) g_plateOn = false; else if (g_ask) g_ask = false; else if (g_gar) g_gar = false; else if (g_confirm) g_confirm = false; else if (g_tab == TCat && !g_inCats) { g_inCats = true; g_sel = 0; g_scroll = 0; } else if (g_tab == TCat && !g_find.empty()) { g_find.clear(); } else if (g_tab == TCat && g_swap) go(TMine); else g_open = false;
 }
 static int columns() { return g_tab == TCat ? 3 : 4; }
 static int count() { return g_tab == TOpt ? kRowN : g_tab == TPend ? int(g_pend.size()) : !g_data ? 0 : g_tab == TCat ? int(list().size()) : int(g_data->mine.size()); }
 static void move(int dx, int dy) {
     if (g_plateOn) return;
     if (g_ask) { if (dx) g_air = !g_air; return; }
+    if (g_gar) { const int n = int(g_garList.size()); int q = g_garSel + dx + dy * kGarCols; if (dy > 0 && q >= n) q = g_garSel / kGarCols < (n - 1) / kGarCols ? n - 1 : g_garSel; if (q >= 0 && q < n) g_garSel = q; return; }
     if (g_confirm) { if (dx) g_yes = !g_yes; return; }
     if (g_tab == TOpt) { if (dy) g_sel = (g_sel + dy + kRowN) % kRowN; else change(dx); return; }
     if (g_tab == TPend) { const int n = count(); if (n && dy) g_sel = (g_sel + dy + n) % n; return; }
@@ -576,8 +721,8 @@ static void draw() {
         if (v.empty()) txt("Nenhum ve\u00EDculo guardado neste save", 0.5f, 0.46f, 0.030f, kText, Bold, 1);
         else { grid(0.05f, y, 0.635f, h, int(v.size()), [&](int i, std::string& m, std::string& a, std::string& b, uint32_t& k) { auto& s = v[size_t(i)]; m = ofModel(s.model, s.modelName); a = s.name; b = s.where; if (pending(s.guid)) k = kPink; });
             auto& s = v[size_t(g_sel)]; std::vector<std::pair<std::string, std::string>> f{{"Lugar", s.where}}; const gd::Pending* p = pending(s.guid); if (p && !p->plate.empty()) f.push_back({"Placa nova", p->plate}); else if (!s.plate.empty()) f.push_back({"Placa", s.plate});
-            if (g_tab == TCall) side(ofModel(s.model, s.modelName), s.name, "Aparece na sua frente", f, "Vem com as suas pe\u00E7as e a sua pintura. \u00C9 uma c\u00F3pia: o carro da garagem fica guardado e n\u00E3o estraga.", "Chamar aqui");
-            else side(ofModel(s.model, s.modelName), s.name, p && !p->car.empty() ? "Vai virar " + p->to : p ? "Placa nova marcada" : s.parked ? "Pode virar qualquer carro" : "N\u00E3o est\u00E1 em garagem", f, s.parked ? "Aperte P para escolher a placa. Na troca, o carro novo fica nesta mesma vaga e com a mesma placa. As pe\u00E7as e o que estiver no porta-malas do carro antigo se perdem." : "Para trocar, guarde este ve\u00EDculo numa garagem e salve o jogo.", s.parked ? "Escolher carro novo" : ""); }
+            if (g_tab == TCall) { const bool rua = s.where == "Fora da garagem"; side(ofModel(s.model, s.modelName), s.name, rua ? "Traz o carro de verdade" : "Est\u00E1 guardado", f, rua ? "\u00C9 o seu carro, o que aparece no mapa. Se estiver longe, o menu busca e voc\u00EA aparece dentro dele. C cria s\u00F3 uma c\u00F3pia." : "Carro guardado s\u00F3 sai trocando: dentro do seu carro, aperte G. Ou aperte C para criar uma c\u00F3pia dele aqui.", rua ? "Chamar" : ""); }
+            else side(ofModel(s.model, s.modelName), s.name, p && !p->car.empty() ? "Vai virar " + p->to : p ? "Placa nova marcada" : s.parked ? "Pode virar qualquer carro" : "N\u00E3o est\u00E1 em garagem", f, s.parked ? "Aperte P para escolher a placa. Na troca, o carro novo fica nesta mesma vaga e com a mesma placa. As pe\u00E7as e o que estiver no porta-malas do carro antigo se perdem." : "Para trocar, ele precisa estar numa garagem. Entre nele, aperte G e escolha o carro que voc\u00EA quer pegar no lugar.", s.parked ? "Escolher carro novo" : ""); }
     }
     if (g_confirm) { const gd::Stored* s = stored(g_swap); const auto& l = list(); if (s && g_sel < int(l.size())) {
         const gd::Car c = *l[size_t(g_sel)]; hits.clear(); drawRect(0, 0, 1, 1, 0x05030AC8); const float x = 0.22f, yy = 0.235f, w = 0.56f; box(x, yy, w, 0.50f, 0x2B1C45FF, 0x160E25FF, false, 0.018f); box(x, yy, w, 0.50f, kPink, kViolet, true, 0.018f, 0.0025f);
@@ -603,9 +748,23 @@ static void draw() {
         for (int i = 0; i < 2; ++i) { const float bx = i ? 0.505f : 0.245f; const bool on = g_air == !i; if (on) hot(bx - 0.003f, yy + 0.110f, 0.256f, 0.215f, 0.014f); box(bx, yy + 0.1155f, 0.25f, 0.204f, on ? 0x3A2359FFu : 0x231839FFu, on ? 0x28163FFFu : 0x1C132CFFu, false, 0.012f); txt(t[i][0], bx + 0.125f, yy + 0.140f, 0.030f, on ? kText : kDim, Bold, 1); for (int k = 1; k < 4; ++k) txt(t[i][k], bx + 0.125f, yy + 0.168f + 0.029f * float(k), 0.0185f, on ? kText : kLow, Semi, 1); hit(bx, yy + 0.115f, 0.25f, 0.21f, [i](bool k) { g_air = !i; if (k) enter(); }); }
         txt("Sol e hora s\u00E3o arrumados sozinhos e devolvidos no fim. Backspace cancela.", 0.5f, yy + 0.360f, 0.0185f, kDim, Semi, 1);
     }
+    if (g_gar) {
+        hits.clear(); drawRect(0, 0, 1, 1, 0x05030AC8); const int n = int(g_garList.size()), rows = (n + kGarCols - 1) / kGarCols, vis = std::min(rows, kGarRows), top = std::clamp(g_garSel / kGarCols - 1, 0, rows - vis);
+        const float cw = 0.140f, gx = 0.012f, ph = cw * asp * 9 / 16, ch = ph + 0.056f, gy = 0.014f, w = cw * kGarCols + gx * (kGarCols - 1) + 0.044f, x = 0.5f - w / 2, bh = 0.104f + (ch + gy) * float(vis) + 0.034f, yy = 0.492f - bh / 2;
+        box(x, yy, w, bh, 0x2B1C45FFu, 0x160E25FFu, false, 0.018f); box(x, yy, w, bh, kPink, kViolet, true, 0.018f, 0.0025f); mid("QUAL CARRO VOC\u00CA QUER PEGAR?", 0.5f, yy + 0.038f, 0.034f, kText, Bold, 1);
+        mid(g_garMine + " fica guardado na vaga do carro que voc\u00EA escolher, e ele vem para a sua m\u00E3o", 0.5f, yy + 0.073f, 0.0190f, kSun, Semi, 1);
+        for (int k = 0; k < vis * kGarCols; ++k) {
+            const int i = top * kGarCols + k; if (i >= n) break; const Pick& p = g_garList[size_t(i)]; const float cx = x + 0.022f + float(k % kGarCols) * (cw + gx), cy = yy + 0.100f + float(k / kGarCols) * (ch + gy); const bool on = i == g_garSel;
+            if (on) hot(cx - 0.0028f, cy - 0.005f, cw + 0.0056f, ch + 0.010f, 0.014f);
+            box(cx, cy, cw, ch, on ? 0x351F52FF : kCard, on ? 0x25143DFF : 0x1C132CFF, false, 0.010f); if (p.guid) pic(p.photo, cx, cy, cw); else mid(p.name, cx + cw / 2, cy + ph / 2, 0.0230f, 0x7DF0A8FF, Bold, 1);
+            mid(cut(p.guid ? p.name : "Guardar aqui", cw - 0.012f, 0.0215f, Bold), cx + 0.006f, cy + ph + 0.018f, 0.0215f, kText, Bold); mid(cut(p.door->name, cw - 0.012f, 0.0165f), cx + 0.006f, cy + ph + 0.040f, 0.0165f, on ? 0xFFC4DEFF : kLow);
+            hit(cx, cy, cw, ch, [i](bool k2) { const bool same = g_garSel == i; g_garSel = i; if (k2 && same) enter(); });
+        }
+        mid(rows > vis ? "Tem mais carros abaixo: use as setas. Backspace cancela." : "Voc\u00EA vai junto, dentro do carro, at\u00E9 a porta. Use fora de miss\u00E3o. Backspace cancela.", 0.5f, yy + bh - 0.021f, 0.0175f, kDim, Semi, 1);
+    }
     // rodape
     float kx = 0.05f; auto hint = [&](const std::string& k, const std::string& t) { const float w = tw(k, 0.0175f, Bold) + 0.012f; box(kx, 0.899f, w, 0.030f, 0xFFFFFF26, 0.006f); mid(k, kx + w / 2, 0.914f, 0.0175f, kText, Bold, 1); kx += w + 0.005f; mid(t, kx, 0.914f, 0.0175f, kDim); kx += tw(t, 0.0175f) + 0.016f; };
-    hint("Setas", "mover"); hint("Enter", g_typing ? "ver resultado" : "escolher"); hint("Q  E", "mudar aba"); if (g_tab == TMine) hint("P", "mudar placa"); if (g_tab == TCat) hint("F", "pesquisar"); if (g_tab == TCat && !g_inCats) hint("R", "refazer foto"); hint("Backspace", g_typing ? "apagar" : "voltar"); hint(keyName(), "fechar");
+    hint("Setas", "mover"); hint("Enter", g_typing ? "ver resultado" : "escolher"); hint("Q  E", "mudar aba"); if (g_tab == TMine) { hint("P", "mudar placa"); hint("G", "guardar e pegar outro"); } if (g_tab == TCall) { hint("C", "criar uma c\u00F3pia"); hint("G", "guardar e pegar outro"); } if (g_tab == TCat) hint("F", "pesquisar"); if (g_tab == TCat && !g_inCats) hint("R", "refazer foto"); hint("Backspace", g_typing ? "apagar" : "voltar"); hint(keyName(), "fechar");
     if (!g_status.empty() && now() - g_statusAt < 5) { const std::string s = cut(g_status, 0.42f, 0.021f, Bold); const float w = tw(s, 0.021f, Bold) + 0.026f; hot(0.95f - w, 0.942f, w, 0.038f); mid(s, 0.95f - w / 2, 0.961f, 0.021f, kText, Bold, 1); }
     // ponteiro
     static float mx = -1, my = -1; static uint32_t was = 0; static int32_t wheel = 0; VhMouse m{}; m.size = sizeof m;
@@ -620,7 +779,7 @@ static void draw() {
 // ============================================================ teclas e laco
 static void onKey(DWORD k, WORD, BYTE, BOOL, BOOL, BOOL was, BOOL up) { if (up || g_keys.size() > 40) return; const bool rep = k == VK_BACK || (k >= VK_LEFT && k <= VK_DOWN) || (k >= VK_GAMEPAD_DPAD_UP && k <= VK_GAMEPAD_DPAD_RIGHT); if (!was || (rep && g_open)) g_keys.push_back(k); }
 static void key(DWORD k) {
-    if (int(k) == g_key && !(g_open && g_plateOn && g_key >= 0x20 && g_key < 0x5B && g_key != VK_DELETE)) { g_open = !g_open; g_typing = g_confirm = g_ask = g_plateOn = false; if (g_open) { g_opened = now(); g_pend = gd::readPending(g_dir); reload(); } return; }
+    if (int(k) == g_key && !(g_open && g_plateOn && g_key >= 0x20 && g_key < 0x5B && g_key != VK_DELETE)) { g_open = !g_open; g_typing = g_confirm = g_ask = g_gar = g_plateOn = false; if (g_open) { g_opened = now(); g_pend = gd::readPending(g_dir); reload(); } return; }
     if (!g_open) return;
     if (g_plateOn) {
         if (k == VK_ESCAPE) g_plateOn = false; else if (k == VK_RETURN) savePlate(); else if (k == VK_BACK) { if (g_plateTxt.empty()) g_plateOn = false; else g_plateTxt.pop_back(); }
@@ -634,9 +793,11 @@ static void key(DWORD k) {
     switch (k) {
     case VK_LEFT: case VK_GAMEPAD_DPAD_LEFT: move(-1, 0); break; case VK_RIGHT: case VK_GAMEPAD_DPAD_RIGHT: move(1, 0); break; case VK_UP: case VK_GAMEPAD_DPAD_UP: move(0, -1); break; case VK_DOWN: case VK_GAMEPAD_DPAD_DOWN: move(0, 1); break;
     case VK_RETURN: case VK_GAMEPAD_A: enter(); break; case VK_BACK: case VK_ESCAPE: case VK_GAMEPAD_B: back(); break;
-    case 'Q': case VK_GAMEPAD_LEFT_SHOULDER: if (!g_ask) go((g_tab + TCount - 1) % TCount); break; case 'E': case VK_GAMEPAD_RIGHT_SHOULDER: if (!g_ask) go((g_tab + 1) % TCount); break;
+    case 'Q': case VK_GAMEPAD_LEFT_SHOULDER: if (!g_ask && !g_gar) go((g_tab + TCount - 1) % TCount); break; case 'E': case VK_GAMEPAD_RIGHT_SHOULDER: if (!g_ask && !g_gar) go((g_tab + 1) % TCount); break;
     case 'F': if (g_tab == TCat && !g_confirm && !g_ask) { g_typing = true; g_inCats = true; } break;
-    case 'P': if (g_tab == TMine && !g_ask) askPlate(); break;
+    case 'P': if (g_tab == TMine && !g_ask && !g_gar) askPlate(); break;
+    case 'C': if (g_tab == TCall && !g_ask && !g_gar && g_data && g_sel < int(g_data->mine.size())) callStored(g_data->mine[size_t(g_sel)]); break;
+    case 'G': if ((g_tab == TMine || g_tab == TCall) && !g_ask && !g_gar) askGarage(g_data && g_sel < int(g_data->mine.size()) ? g_data->mine[size_t(g_sel)].guid : 0); break;
     case 'R': if (g_tab == TCat && !g_ask && !g_inCats && !g_confirm && g_data && g_sel < int(list().size())) shoot({*list()[size_t(g_sel)]}); break;
     default: break;
     }
@@ -652,6 +813,7 @@ static void scriptMain() {
     for (;;) {
         try {
         takeLoaded(); std::vector<DWORD> ks; ks.swap(g_keys); for (DWORD k : ks) key(k);
+        { static bool dito = false; if (dito != g_open) { dito = g_open; SetEnvironmentVariableW(L"GD_MENU_ABERTO", dito ? L"1" : nullptr); } }  // o GD Teclas fica quieto com o menu aberto
         if (g_open) { blockGameInput(VH_BLOCK_KEYBOARD | VH_BLOCK_PAD_NAV | VH_BLOCK_MOUSE); draw(); }
         else drawNote();
         if (g_later) { auto f = std::move(g_later); g_later = nullptr; f(); }
@@ -662,7 +824,7 @@ static void scriptMain() {
     }
 }
 BOOL APIENTRY DllMain(HMODULE m, DWORD why, LPVOID) {
-    if (why == DLL_PROCESS_ATTACH) { g_mod = m; DisableThreadLibraryCalls(m); wchar_t p[MAX_PATH] = {}; GetModuleFileNameW(m, p, MAX_PATH); g_dir = p; g_dir.resize(g_dir.find_last_of(L"\\/") + 1); g_dir += L"GD Garage\\"; CreateDirectoryW(g_dir.c_str(), nullptr); scriptRegister(m, scriptMain); keyboardHandlerRegister(onKey); unloadHandlerRegister(m, [] { if (g_back.on) DeleteFileW((g_dir + L"em-andamento.txt").c_str()); g_back.end(false); undoOpts(); }); }
+    if (why == DLL_PROCESS_ATTACH) { g_mod = m; DisableThreadLibraryCalls(m); wchar_t p[MAX_PATH] = {}; GetModuleFileNameW(m, p, MAX_PATH); g_dir = p; g_dir.resize(g_dir.find_last_of(L"\\/") + 1); g_dir += L"GD Garage\\"; CreateDirectoryW(g_dir.c_str(), nullptr); scriptRegister(m, scriptMain); keyboardHandlerRegister(onKey); unloadHandlerRegister(m, [] { if (g_back.on) DeleteFileW((g_dir + L"em-andamento.txt").c_str()); g_back.end(false); if (g_held.valid()) dropCar(g_held); if (g_heldPed.valid()) { ENTITY::FREEZE_ENTITY_POSITION(g_heldPed, FALSE); ENTITY::SET_ENTITY_INVINCIBLE(g_heldPed, FALSE); } undoOpts(); }); }
     else if (why == DLL_PROCESS_DETACH) { keyboardHandlerUnregister(onKey); scriptUnregister(m); }
     return TRUE;
 }
