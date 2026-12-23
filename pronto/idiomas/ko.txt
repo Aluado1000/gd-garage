@@ -1,0 +1,364 @@
+# GD Garage - 한국어
+# primeira versão, ainda sem revisão de um falante nativo
+# texto original <TAB> tradução. Não mude o lado esquerdo nem os {0}, {1}...
+Não deu para chamar {0}	호출 실패: {0}
+{0} não carregou no jogo	게임에서 불러오지 못함: {0}
+O jogo não deixou chamar {0} aqui. Tente num lugar mais aberto	여기서는 {0} 호출이 불가능합니다. 더 넓은 곳에서 시도하십시오
+Cópia de {0} criada	복사본 생성: {0}
+{0} chegou	{0} 도착
+sem foto	사진 없음
+Procurando o trecho mais aberto da pista…	활주로에서 가장 넓은 구간을 찾는 중…
+Indo para a pista do aeroporto…	공항 활주로로 이동 중…
+Esvaziando a pista…	활주로를 비우는 중…
+Voltando para onde você estava…	원래 있던 곳으로 돌아가는 중…
+Saia do carro antes de tirar as fotos	사진을 찍기 전에 차에서 내리십시오
+Todas as fotos já foram tiradas	모든 사진을 이미 찍었습니다
+Fotos canceladas	사진 촬영 취소됨
+Não achei um trecho livre na pista. Escolha tirar onde você está	활주로에 빈 구간이 없습니다. 현재 위치에서 촬영을 선택하십시오
+faltam uns {0} min	약 {0}분 남음
+Foto {0} de {1}	사진 {0}/{1}
+{0} para parar	중지: {0}
+Respirando um pouco…	잠시 쉬는 중…
+A câmera não ligou, então nenhuma foto foi tirada	카메라가 켜지지 않아 사진을 찍지 못했습니다
+1 foto nova	새 사진 1장
+{0} fotos novas	새 사진 {0}장
+{0} não deram certo	{0}장 실패
+Parei no meio: mande tirar as que faltam para continuar	중간에 멈췄습니다. 계속하려면 없는 사진 찍기를 선택하십시오
+Tirando a foto nova do seu {0}…	내 {0} 새 사진 찍는 중…
+Foto nova do seu {0}	내 {0} 새 사진
+Entre no carro que você quer guardar	보관할 차에 타십시오
+Indo para {0}…	이동 중: {0}…
+Não achei onde parar em {0}. Você voltou para onde estava	{0}에 세울 곳이 없어 원래 위치로 돌아왔습니다
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado	{0}에 도착했습니다. 차를 몰고 차고에 들어가면 보관됩니다
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado e {1} vem para a sua mão	{0}에 도착했습니다. 차고에 들어가면 이 차는 보관되고 {1} 차량을 받습니다
+{0} ainda não é seu de vez. Se sair da garagem pelo menu, o jogo para de guardar ele	{0}: 아직 완전한 내 차가 아닙니다. 메뉴로 차고에서 꺼내면 게임이 더는 보관하지 않습니다
+Você já está nele	이미 이 차에 타고 있습니다
+Tem alguém dirigindo {0} agora	지금 다른 사람이 {0} 운전 중
+Ainda não sei onde fica a porta da garagem de {0}	{0} 차고의 문 위치를 아직 모릅니다
+O jogo não marcou onde está {0}. Salve o jogo e tente de novo	게임에 {0} 위치가 없습니다. 게임을 저장하고 다시 시도하십시오
+{0} está longe. Saia deste carro e chame de novo	{0} 차량이 멀리 있습니다. 이 차에서 내려 다시 호출하십시오
+Buscando o seu {0}…	내 {0} 가져오는 중…
+{0} saiu da garagem e chegou, com você dentro	{0} 출고 및 도착, 탑승 완료
+{0} chegou, com você dentro	{0} 도착, 탑승 완료
+Achei {0}, mas não consegui entrar nele	{0} 차량을 찾았지만 타지 못했습니다
+{0} não estava onde o último save marcou. Salve o jogo e tente de novo	{0} 차량이 마지막 저장 위치에 없습니다. 게임을 저장하고 다시 시도하십시오
+Entre num carro primeiro	먼저 차에 타십시오
+O jogo não tem peças de performance para este veículo	이 차량에 맞는 성능 부품이 게임에 없습니다
+motor	엔진
+câmbio	트랜스미션
+turbo	터보
+nitro	니트로
+freio esportivo	스포츠 브레이크
+O jogo não aceitou as peças neste carro	이 차에는 부품이 적용되지 않았습니다
+No máximo: {0}	최대: {0}
+No máximo: {0}. Não aceitou: {1}	최대: {0}. 적용 안 됨: {1}
+MINHA GARAGEM	내 차고
+CATÁLOGO	카탈로그
+OPÇÕES	옵션
+MUDANÇAS	변경 사항
+Fora da garagem	차고 밖
+Apreendido	압류됨
+Garagem	차고
+Estacionado na rua	길가에 주차됨
+Colocar na garagem	차고에 넣기
+Você escolhe qual carro quer pegar. O menu leva você até a garagem dele: é só entrar que este carro fica guardado e o outro vem para a sua mão.	가져올 차를 고르면 메뉴가 그 차고로 데려다줍니다. 들어가기만 하면 이 차는 보관되고 고른 차를 받습니다.
+Performance no talo	성능 최대로
+Troca as peças do carro pelas melhores que o jogo tem para ele: motor, câmbio, turbo, nitro e disco de freio esportivo. Pintura, rodas e lataria não mudam.	엔진, 트랜스미션, 터보, 니트로, 스포츠 브레이크 디스크를 게임에서 이 차에 쓸 수 있는 최고 부품으로 바꿉니다. 도색, 휠, 차체는 그대로입니다.
+Gasolina infinita	연료 무한
+O tanque fica sempre cheio.	연료가 항상 가득합니다.
+Carro blindado	무적 차량
+Batida, tiro e explosão não amassam nem quebram o carro.	충돌, 총격, 폭발에도 찌그러지거나 부서지지 않습니다.
+Conserto automático	자동 수리
+Se estragar, conserta sozinho na hora.	손상되면 바로 자동 수리됩니다.
+Pneus que não furam	펑크 안 나는 타이어
+Nem com tiro nem com prego.	총이나 못에도 끄떡없습니다.
+Potência do motor	엔진 출력
+Força do motor. Setas para os lados mudam.	엔진의 힘입니다. 좌우 화살표로 변경합니다.
+Velocidade final	최고 속도
+Quanto a mais o carro corre. Setas para os lados mudam.	차가 더 빨라지는 정도입니다. 좌우 화살표로 변경합니다.
+Consertar agora	지금 수리
+Deixa o carro novo.	새 차처럼 고칩니다.
+Encher o tanque	연료 채우기
+Completa a gasolina.	연료를 가득 채웁니다.
+Lavar o carro	세차하기
+Tira a sujeira.	때를 없앱니다.
+Desvirar o carro	차 바로 세우기
+Põe as rodas no chão.	바퀴가 땅에 닿게 합니다.
+Abrir as portas	문 열기
+Abre portas, capô e porta-malas.	문, 후드, 트렁크를 엽니다.
+Fechar as portas	문 닫기
+Fecha tudo.	모두 닫습니다.
+Entrar direto no carro chamado	호출한 차에 바로 타기
+Ao chamar um carro você já aparece dentro dele.	차를 호출하면 바로 탑승한 상태가 됩니다.
+Só um carro chamado por vez	호출 차량 한 대로 제한
+Chamar outro tira o anterior da rua.	다른 차를 호출하면 이전 차는 사라집니다.
+Tirar o carro chamado	호출한 차 없애기
+Some com o último carro que você chamou.	마지막으로 호출한 차를 없앱니다.
+Tirar as fotos que faltam	없는 사진 찍기
+Fotografa todos os veículos do catálogo, com os extras. Você escolhe entre a pista do aeroporto e o lugar onde está. Dá para parar no meio e continuar depois.	추가 차량까지 카탈로그의 모든 차량을 촬영합니다. 공항 활주로와 현재 위치 중에서 고를 수 있습니다. 중간에 멈추고 나중에 계속해도 됩니다.
+Refazer todas as fotos	모든 사진 다시 찍기
+Tira tudo de novo, por cima das fotos que já existem.	기존 사진을 덮어쓰고 전부 다시 찍습니다.
+Fotografar os meus carros	내 차 촬영하기
+Tira a foto de cada carro seu como ele é, com a pintura e as peças dele.	내 차를 한 대씩 현재 도색과 부품 그대로 촬영합니다.
+Foto nova quando o carro muda	차가 바뀌면 새 사진 찍기
+Depois de sair da oficina ou do Pay 'n' Spray com o carro diferente, tira uma foto rápida dele assim que você parar.	개조점이나 Pay 'n' Spray에서 차가 달라져 나오면, 차를 멈추는 즉시 빠르게 사진을 찍습니다.
+Idioma do menu	메뉴 언어
+Automático usa o idioma do jogo. Setas para os lados mudam.	자동은 게임 언어를 사용합니다. 좌우 화살표로 변경합니다.
+Abrir pelo controle	컨트롤러로 열기
+Os botões que abrem este menu no controle. Setas para os lados mudam.	컨트롤러에서 이 메뉴를 여는 버튼입니다. 좌우 화살표로 변경합니다.
+Registro detalhado	상세 로그
+Anota mais coisas no registro do GD Garage. Ligue só para investigar um problema.	GD Garage 로그에 더 많이 기록합니다. 문제를 조사할 때만 켜십시오.
+Juntar os registros	로그 합치기
+Junta os registros num arquivo só, para mandar a quem cuida do mod. O seu save não vai junto.	모드 담당자에게 보낼 수 있게 로그를 파일 하나로 합칩니다. 저장 파일은 포함되지 않습니다.
+A sua garagem ainda não abriu	내 차고를 아직 불러오지 못했습니다
+Este é um carro chamado pelo menu. Só dá para guardar um carro seu	메뉴로 호출한 차입니다. 내 차만 보관할 수 있습니다
+O seu carro	내 차
+Vaga livre	빈자리
+Vaga deste carro	이 차의 자리
+Nenhuma garagem sua neste save	이 저장 파일에 내 차고가 없습니다
+Nenhum veículo guardado neste save	이 저장 파일에 보관된 차량이 없습니다
+Pronto: está em {0}	완료. 위치: {0}
+O catálogo ainda não abriu	카탈로그를 아직 불러오지 못했습니다
+Carro tirado da rua	차를 없앴습니다
+Nenhum carro para tirar (saia de dentro dele antes)	없앨 차가 없습니다(먼저 차에서 내리십시오)
+Carro consertado	차량 수리됨
+Tanque cheio	연료 가득 참
+Carro lavado	세차 완료
+Carro desvirado	차를 바로 세움
+Portas abertas	문 열림
+Portas fechadas	문 닫힘
+Não deu para marcar: {0}	예약 실패: {0}
+O GDGarage-Aplicar.exe não abriu. Rode ele na pasta GD Garage com o jogo fechado	GDGarage-Aplicar.exe가 열리지 않았습니다. 게임을 끄고 GD Garage 폴더에서 실행하십시오
+{0} vai virar {1}. Salve e feche o jogo para aplicar	{0} 대신 {1} 배치 예정. 적용하려면 저장하고 게임을 종료하십시오
+Não consegui ler a ficha do carro original	원래 차량의 기록을 읽지 못했습니다
+Este veículo não está mais no save	이 차량은 이제 저장 파일에 없습니다
+{0}: guarde ele numa garagem e salve o jogo antes de restaurar	{0}: 복원하려면 먼저 차고에 보관하고 게임을 저장하십시오
+{0} vai voltar a ser {1}. Salve e feche o jogo para aplicar	{0} 자리에 {1} 복원 예정. 적용하려면 저장하고 게임을 종료하십시오
+{0}: guarde ele numa garagem e salve o jogo antes de mudar a placa	{0}: 번호판을 바꾸려면 먼저 차고에 보관하고 게임을 저장하십시오
+Placa marcada. Salve e feche o jogo para ela ficar no carro	번호판 변경 예약됨. 차에 적용하려면 저장하고 게임을 종료하십시오
+CUIDADO: ele já derrubou o jogo. Salve antes e aperte de novo para continuar	주의: 게임이 튕긴 적이 있는 차량입니다. 먼저 저장하고 다시 눌러 계속하십시오
+Chamar	호출
+Tirar da garagem e chamar	차고에서 꺼내 호출
+Traz o seu carro de verdade até você.	실제 내 차를 현재 위치로 가져옵니다.
+O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	차가 차고에서 나와 내게 오고 자리는 비워집니다. 임무 중에는 사용하지 마십시오.
+Trocar por outro veículo	다른 차량으로 교체
+Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	카탈로그에서 고르십시오. 새 차는 같은 자리에 같은 번호판으로 들어갑니다. 원래 차는 따로 보관되며 변경 사항 탭에서 복원할 수 있습니다.
+Restaurar o carro original	원래 차량 복원
+Volta a ser {0}, com as peças, a pintura e a placa de antes.	이전 부품, 도색, 번호판 그대로 {0} 복원.
+Mudar a placa	번호판 변경
+Você escreve a placa e ela é gravada quando você salvar e fechar o jogo.	번호판을 입력하면 저장하고 게임을 종료할 때 적용됩니다.
+Guardar o meu e pegar este	내 차 넣고 이 차 받기
+Dentro do seu carro: o menu leva você até a garagem, ele fica guardado e este vem para a sua mão.	내 차에 탄 상태에서 사용합니다. 메뉴가 차고로 데려다주고, 내 차는 보관되며 이 차를 받습니다.
+Criar uma cópia	복사본 만들기
+Cria uma cópia dele aqui, só para usar agora. A cópia não fica no save.	지금만 쓸 복사본을 여기에 만듭니다. 복사본은 저장되지 않습니다.
+Tirar a foto dele	이 차 사진 찍기
+Fotografa o carro com a pintura e as peças dele.	현재 도색과 부품 그대로 촬영합니다.
+Cancelado	취소됨
+Não deu para cancelar: {0}	취소 실패: {0}
+Save: {0}	저장 파일: {0}
+LIGADO	켜짐
+DESLIGADO	꺼짐
+Original	원래 차량
+Automático: {0}	자동: {0}
+Você está a pé	도보 중
+Carro atual	현재 차량
+Lataria	차체
+Motor	엔진
+O carro em que você está	타고 있는 차
+Abrindo a sua garagem…	내 차고 불러오는 중…
+Não consegui ler: {0}	읽기 실패: {0}
+Salve o jogo uma vez e aperte {0} para tentar de novo	게임을 한 번 저장한 뒤 다시 시도: {0}
+Nenhuma mudança marcada	예약된 변경 없음
+Em Minha garagem, escolha um carro e depois Trocar por outro veículo	내 차고에서 차를 고른 다음 다른 차량으로 교체를 선택하십시오
+JÁ FEITAS	완료됨
+MARCADAS	예약됨
+vira	변경 예정:
+virou	변경됨:
+volta a ser	복원:
+placa nova	새 번호판
+placa {0}	번호판 {0}
+Carro original	원래 차량
+Agora é	현재 차량
+Lugar	위치
+Data	날짜
+O original volta para a vaga onde o carro novo está, com as peças, a pintura e a placa de antes. O carro novo sai do save.	새 차가 있는 자리에 원래 차가 이전 부품, 도색, 번호판 그대로 돌아옵니다. 새 차는 저장 파일에서 사라집니다.
+Restaurar original	원래 차량 복원
+no lugar de {0}	{0} 대신
+Agora salve o jogo e feche. A mudança é feita sozinha, com backup antes, e uma janelinha avisa quando terminar.	이제 저장하고 게임을 종료하십시오. 먼저 백업한 뒤 자동으로 변경되며, 끝나면 작은 창으로 알려줍니다.
+Cancelar	취소
+Pesquisar	검색
+Nenhum carro com "{0}"	"{0}" 검색 결과 없음
+Categoria	카테고리
+Modelo	모델
+No lugar de	교체 대상
+Versão especial.	특별 버전입니다.
+Versão especial. A foto ainda é a do modelo comum.	특별 버전입니다. 사진은 아직 일반 모델입니다.
+Atenção: já houve relato de o jogo fechar com este veículo.	주의: 이 차량 때문에 게임이 꺼졌다는 제보가 있습니다.
+O jogo não guarda este tipo em garagem. Pode não caber ou não sair.	게임이 차고에 보관하지 않는 종류입니다. 들어가지 않거나 나오지 못할 수 있습니다.
+Trocar {0} por este	{0} 대신 이 차량으로 교체
+Chamar na rua para experimentar	길에 호출해서 시험하기
+Trocar	교체
+Chamar aqui	여기로 호출
+Placa nova	새 번호판
+Placa	번호판
+Este ainda não é seu de vez: o jogo pode parar de guardar ele quando sair da garagem. Dá para criar uma cópia ou trocar por outro.	아직 완전한 내 차가 아닙니다. 차고에서 나오면 게임이 더는 보관하지 않을 수 있습니다. 복사본을 만들거나 다른 차로 교체할 수 있습니다.
+Ele está apreendido. Pegue de volta no pátio da polícia.	압류된 차입니다. 경찰 압류 차고지에서 되찾으십시오.
+É o seu carro de verdade, o que aparece no mapa. Para trocar ou mudar a placa, guarde ele numa garagem e salve o jogo.	지도에 표시되는 실제 내 차입니다. 교체하거나 번호판을 바꾸려면 차고에 보관하고 게임을 저장하십시오.
+Você pode chamar, trocar por outro veículo, mudar a placa e mais.	호출, 다른 차량으로 교체, 번호판 변경 등을 할 수 있습니다.
+A foto é de antes da última mudança.	마지막 변경 전의 사진입니다.
+A foto é a do modelo de fábrica. Dá para tirar a dele.	출고 상태 모델의 사진입니다. 이 차의 사진을 찍을 수 있습니다.
+Vai virar {0}	변경 예정: {0}
+Placa nova marcada	새 번호판 예약됨
+Na rua	길에 있음
+Tem vaga, mas está na rua	자리는 있지만 길에 나와 있음
+Está guardado	보관 중
+O que fazer com ele	이 차로 할 일
+CONFIRMAR TROCA	교체 확인
+na mesma vaga	같은 자리에
+A troca acontece quando você salvar e fechar o jogo. Antes dela é feito um backup.	저장하고 게임을 종료하면 교체됩니다. 그 전에 백업을 만듭니다.
+Voltar	뒤로
+ESCREVA A PLACA	번호판 입력
+placa atual {0}	현재 번호판 {0}
+Até 6 com o emblema no meio, ou 7 e 8 letras seguidas. Só letras e números.	가운데 엠블럼이 있으면 최대 6자, 없으면 붙여서 7~8자입니다. 문자와 숫자만 됩니다.
+Fica gravada no carro quando você salvar e fechar o jogo.	저장하고 게임을 종료하면 차에 적용됩니다.
+Gravar	확정
+ONDE TIRAR AS FOTOS?	어디서 촬영하시겠습니까?
+{0} fotos	사진 {0}장
+AEROPORTO	공항
+Leva você para a pista, tira os carros, aviões e pessoas, e segura a polícia. No fim volta para onde você estava.	활주로로 이동해 차, 비행기, 사람을 치우고 경찰을 막습니다. 끝나면 원래 있던 곳으로 돌아옵니다.
+ONDE EU ESTOU	현재 위치
+Usa o lugar em que você está agora. Escolha um ponto aberto e plano, olhando para o espaço livre.	지금 있는 곳을 사용합니다. 넓고 평평한 곳을 골라 빈 공간을 바라보십시오.
+Sol e hora são arrumados sozinhos e devolvidos no fim.	해와 시간은 자동으로 조정되고 끝나면 되돌아옵니다.
+QUAL CARRO VOCÊ QUER PEGAR?	어떤 차를 가져오시겠습니까?
+{0} fica guardado na vaga do carro que você escolher, e ele vem para a sua mão	고른 차의 자리에 {0} 보관, 고른 차는 내가 받음
+Guardar aqui	여기에 보관
+Tem mais carros abaixo	아래에 차가 더 있음
+Você vai junto, dentro do carro, até a porta. Use fora de missão.	차에 탄 채 문 앞까지 함께 이동합니다. 임무 중에는 사용하지 마십시오.
+Espaço	스페이스
+escrever	입력
+apagar	지우기
+espaço	띄어쓰기
+gravar	확정
+ver resultado	결과 보기
+voltar	뒤로
+Setas	화살표
+mover	이동
+escolher	선택
+mudar aba	탭 변경
+mudar placa	번호판 변경
+guardar e pegar outro	보관하고 다른 차 받기
+criar uma cópia	복사본 만들기
+pesquisar	검색
+refazer foto	다시 찍기
+fechar	닫기
+{0} não aparece mais no save. Não salve por cima e carregue um save anterior	{0} 차량이 저장 파일에 없습니다. 덮어쓰지 말고 이전 저장을 불러오십시오
+{0} não mudou: {1}	{0} 변경 안 됨: {1}
+{0} agora tem a placa {1}	{0} 새 번호판: {1}
+{0} voltou a ser {1}	{0} 자리에 {1} 복원됨
+{0} virou {1}	{0} 대신 {1} 배치됨
+Os seus carros ainda não têm foto própria. Quer tirar agora?	내 차들의 사진이 아직 없습니다. 지금 찍으시겠습니까?
+abre o menu. No controle: {0}	메뉴 열기. 컨트롤러: {0}
+abre o menu	메뉴 열기
+{0} fotos empacotadas	사진 {0}장 묶음 완료
+Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	저장되었습니다. 이제 게임을 종료하고 GD Garage 알림을 기다린 뒤 다시 실행하면 변경이 적용됩니다
+o save tem algo inesperado	저장 파일에 예상치 못한 내용이 있음
+{0}: placa {1}	{0}: 번호판 {1}
+{0} voltou a ser {1}, placa {2}	{0} 자리에 {1} 복원됨, 번호판 {2}
+{0} virou {1}, placa {2}	{0} 대신 {1} 배치됨, 번호판 {2}
+NÃO mudou: {0} ({1}) [{2}]	변경 안 됨: {0} ({1}) [{2}]
+A mudança foi feita, mas não entrou na lista de mudanças do menu ({0}).	변경은 완료됐지만 메뉴의 변경 목록에 추가되지 않았습니다({0}).
+Já pode abrir o jogo.	이제 게임을 실행해도 됩니다.
+O save pode ter ficado pela metade. Antes de jogar, copie de volta os arquivos desta pasta:\n{0}\n\nMotivo: {1} ({2})	저장 파일이 일부만 변경됐을 수 있습니다. 플레이하기 전에 이 폴더의 파일을 다시 복사해 넣으십시오.\n{0}\n\n이유: {1} ({2})
+Nada foi mudado no seu save.\n\nMotivo: {0} ({1})	저장 파일은 전혀 변경되지 않았습니다.\n\n이유: {0} ({1})
+nao achei os saves deste emulador	이 에뮬레이터의 저장 파일을 찾지 못함
+o save nao esta no formato esperado	저장 파일 형식이 예상과 다름
+carro novo nao existe no catalogo	새 차가 카탈로그에 없음
+nao consegui gravar um arquivo	파일을 쓰지 못함
+o backup nao confere	백업이 일치하지 않음
+o save mudou no meio da troca	교체 중에 저장 파일이 바뀜
+o jogo foi aberto antes da troca terminar	교체가 끝나기 전에 게임이 실행됨
+a conferencia final falhou	최종 확인 실패
+nao consegui abrir um arquivo	파일을 열지 못함
+arquivo curto	파일이 너무 짧음
+LZ4 cortado	LZ4 데이터 잘림
+LZ4 invalido	잘못된 LZ4 데이터
+LZ4 tamanho errado	LZ4 크기 오류
+nao e um save do jogo	게임 저장 파일이 아님
+tipo de save desconhecido	알 수 없는 저장 유형
+cabecalho do save danificado	저장 파일 헤더 손상
+tamanho do save errado	저장 파일 크기 오류
+assinatura do save nao confere	저장 파일 서명 불일치
+preenchimento invalido	잘못된 패딩
+tamanho interno errado	내부 크기 오류
+conferencia do save novo falhou	새 저장 파일 확인 실패
+conteudo do save desconhecido	알 수 없는 저장 내용
+save com secoes demais	저장 파일에 섹션이 너무 많음
+secao fora do lugar	섹션 위치 오류
+JSON cortado	JSON 잘림
+JSON inesperado	예상치 못한 JSON
+parte do save nao encontrada	저장 파일의 일부를 찾지 못함
+coluna inesperada	예상치 못한 열
+numero inesperado	예상치 못한 숫자
+inventario vazio	인벤토리가 비어 있음
+inventario de outro personagem	다른 캐릭터의 인벤토리
+formato do inventario mudou	인벤토리 형식이 바뀜
+colunas desiguais	열 길이가 다름
+inventario danificado	인벤토리 손상
+indice do inventario nao confere	인벤토리 색인 불일치
+ficha sem numero	차량 기록에 번호 없음
+ficha sem dados	차량 기록에 데이터 없음
+catalogo danificado	카탈로그 손상
+catalogo vazio	카탈로그가 비어 있음
+save sem garagem	저장 파일에 차고 없음
+a placa so aceita letras sem acento, numeros e espaco	번호판에는 악센트 없는 영문자, 숫자, 공백만 쓸 수 있음
+essa placa o jogo usa como vazia. Escolha outra	게임에서 빈 번호판으로 쓰는 값입니다. 다른 것을 고르십시오
+a placa esta vazia	번호판이 비어 있음
+a placa aceita ate 8 letras	번호판은 최대 8자
+use so um espaco, no meio da placa	공백은 번호판 가운데 하나만 사용
+com espaco, sao ate 3 letras de cada lado	공백이 있으면 양쪽에 각각 최대 3자
+rastreamento inesperado	예상치 못한 추적 정보
+este veiculo esta em uso no jogo	게임에서 사용 중인 차량임
+este veiculo e o ultimo que voce usou. Dirija outro carro, salve e tente de novo	마지막으로 사용한 차량입니다. 다른 차를 운전하고 저장한 뒤 다시 시도하십시오
+este veiculo nao esta mais no save	이 차량은 이제 저장 파일에 없음
+este veiculo mudou no save	저장 파일에서 이 차량이 바뀜
+o veiculo precisa estar guardado numa garagem	차량이 차고에 보관되어 있어야 함
+garagem inesperada	예상치 못한 차고
+a ficha deste veiculo e usada por outro	이 차량의 기록을 다른 차량이 사용 중
+este veiculo tem algo que nao sei mover	이 차량에 옮길 수 없는 항목이 있음
+ficha repetida	차량 기록 중복
+veiculo sem ficha	기록이 없는 차량
+save sem lista de propriedades	저장 파일에 부동산 목록 없음
+sem numeros livres no inventario	인벤토리에 남은 번호 없음
+ficha nova invalida	잘못된 새 차량 기록
+inventario cheio	인벤토리가 가득 참
+nao sei mexer na placa deste veiculo	이 차량의 번호판은 변경할 수 없음
+conferencia falhou	확인 실패
+conferencia falhou: outro carro mudou	확인 실패: 다른 차가 변경됨
+o carro original ainda existe neste save, entao nao ha o que restaurar	원래 차가 이 저장 파일에 아직 있어 복원할 것이 없음
+o carro original guardado esta danificado	보관된 원래 차량 데이터 손상
+nao consegui ler um arquivo	파일을 읽지 못함
+a copia gravada nao confere	기록된 복사본이 일치하지 않음
+nao consegui trocar um arquivo	파일을 교체하지 못함
+o carro original guardado nao foi encontrado	보관된 원래 차량을 찾지 못함
+nao consegui guardar o carro original, entao ele nao foi trocado	원래 차를 보관하지 못해 교체하지 않음
+Super	슈퍼카
+Esportivos	스포츠카
+Muscle	머슬카
+Cupês	쿠페
+Sedãs	세단
+SUVs	SUV
+Off-road	오프로드
+Picapes	픽업
+Vans	밴
+Motos	오토바이
+Bicicletas	자전거
+Polícia e emergência	경찰 및 긴급
+Militares	군용
+Aviões	비행기
+Helicópteros	헬리콥터
+Barcos	보트
+Caminhões	트럭
+Trabalho e serviço	작업 및 서비스
+Reboques	트레일러
+Outros	기타
+Carros extras	추가 차량

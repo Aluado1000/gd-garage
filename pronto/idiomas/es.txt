@@ -1,0 +1,364 @@
+# GD Garage - Español (España)
+# primeira versão, ainda sem revisão de um falante nativo
+# texto original <TAB> tradução. Não mude o lado esquerdo nem os {0}, {1}...
+Não deu para chamar {0}	No se ha podido traer {0}
+{0} não carregou no jogo	{0} no se ha cargado en el juego
+O jogo não deixou chamar {0} aqui. Tente num lugar mais aberto	El juego no deja traer {0} aquí. Prueba en un sitio más abierto
+Cópia de {0} criada	Copia de {0} creada
+{0} chegou	{0} ya está aquí
+sem foto	sin foto
+Procurando o trecho mais aberto da pista…	Buscando el tramo más despejado de la pista…
+Indo para a pista do aeroporto…	Yendo a la pista del aeropuerto…
+Esvaziando a pista…	Despejando la pista…
+Voltando para onde você estava…	Volviendo a donde estabas…
+Saia do carro antes de tirar as fotos	Sal del coche antes de hacer las fotos
+Todas as fotos já foram tiradas	Ya están hechas todas las fotos
+Fotos canceladas	Fotos canceladas
+Não achei um trecho livre na pista. Escolha tirar onde você está	No hay ningún tramo libre en la pista. Elige hacerlas donde estás
+faltam uns {0} min	quedan unos {0} min
+Foto {0} de {1}	Foto {0} de {1}
+{0} para parar	{0} para parar
+Respirando um pouco…	Un pequeño respiro…
+A câmera não ligou, então nenhuma foto foi tirada	La cámara no se ha activado, así que no se ha hecho ninguna foto
+1 foto nova	1 foto nueva
+{0} fotos novas	{0} fotos nuevas
+{0} não deram certo	{0} han fallado
+Parei no meio: mande tirar as que faltam para continuar	Se ha quedado a medias: elige hacer las que faltan para continuar
+Tirando a foto nova do seu {0}…	Haciendo la foto nueva de tu {0}…
+Foto nova do seu {0}	Foto nueva de tu {0}
+Entre no carro que você quer guardar	Súbete al coche que quieras guardar
+Indo para {0}…	Yendo a {0}…
+Não achei onde parar em {0}. Você voltou para onde estava	No hay dónde parar en {0}. Has vuelto a donde estabas
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado	Has llegado a {0}. Mete el coche en el garaje y quedará guardado
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado e {1} vem para a sua mão	Has llegado a {0}. Mete el coche en el garaje: quedará guardado y tendrás {1}
+{0} ainda não é seu de vez. Se sair da garagem pelo menu, o jogo para de guardar ele	{0} aún no es tuyo del todo. Si lo sacas del garaje con el menú, el juego dejará de guardarlo
+Você já está nele	Ya estás dentro
+Tem alguém dirigindo {0} agora	Ahora mismo alguien está conduciendo {0}
+Ainda não sei onde fica a porta da garagem de {0}	Aún no sé dónde está la puerta del garaje de {0}
+O jogo não marcou onde está {0}. Salve o jogo e tente de novo	El juego no ha marcado dónde está {0}. Guarda la partida y vuelve a intentarlo
+{0} está longe. Saia deste carro e chame de novo	{0} está lejos. Sal de este coche y vuelve a intentarlo
+Buscando o seu {0}…	Buscando tu {0}…
+{0} saiu da garagem e chegou, com você dentro	{0} ha salido del garaje y ya está aquí, contigo dentro
+{0} chegou, com você dentro	{0} ya está aquí, contigo dentro
+Achei {0}, mas não consegui entrar nele	He encontrado {0}, pero no he podido meterte dentro
+{0} não estava onde o último save marcou. Salve o jogo e tente de novo	{0} no estaba donde indicaba la última partida guardada. Guarda y vuelve a intentarlo
+Entre num carro primeiro	Súbete antes a un coche
+O jogo não tem peças de performance para este veículo	El juego no tiene piezas de rendimiento para este vehículo
+motor	motor
+câmbio	transmisión
+turbo	turbo
+nitro	nitro
+freio esportivo	frenos deportivos
+O jogo não aceitou as peças neste carro	El juego no ha aceptado las piezas en este coche
+No máximo: {0}	Al máximo: {0}
+No máximo: {0}. Não aceitou: {1}	Al máximo: {0}. No aceptado: {1}
+MINHA GARAGEM	MI GARAJE
+CATÁLOGO	CATÁLOGO
+OPÇÕES	OPCIONES
+MUDANÇAS	CAMBIOS
+Fora da garagem	Fuera del garaje
+Apreendido	Incautado
+Garagem	Garaje
+Estacionado na rua	Aparcado en la calle
+Colocar na garagem	Meter en el garaje
+Você escolhe qual carro quer pegar. O menu leva você até a garagem dele: é só entrar que este carro fica guardado e o outro vem para a sua mão.	Eliges qué coche quieres coger. El menú te lleva hasta su garaje: solo tienes que entrar para que este coche quede guardado y el otro pase a tus manos.
+Performance no talo	Rendimiento a tope
+Troca as peças do carro pelas melhores que o jogo tem para ele: motor, câmbio, turbo, nitro e disco de freio esportivo. Pintura, rodas e lataria não mudam.	Cambia las piezas del coche por las mejores que el juego tiene para él: motor, transmisión, turbo, nitro y discos de freno deportivos. La pintura, las ruedas y la carrocería no cambian.
+Gasolina infinita	Gasolina infinita
+O tanque fica sempre cheio.	El depósito está siempre lleno.
+Carro blindado	Coche blindado
+Batida, tiro e explosão não amassam nem quebram o carro.	Ni golpes, ni disparos ni explosiones abollan o rompen el coche.
+Conserto automático	Reparación automática
+Se estragar, conserta sozinho na hora.	Si se daña, se repara solo al momento.
+Pneus que não furam	Ruedas antipinchazos
+Nem com tiro nem com prego.	Ni con balas ni con clavos.
+Potência do motor	Potencia del motor
+Força do motor. Setas para os lados mudam.	Fuerza del motor. Cámbiala con las flechas laterales.
+Velocidade final	Velocidad máxima
+Quanto a mais o carro corre. Setas para os lados mudam.	Cuánto más corre el coche. Cámbialo con las flechas laterales.
+Consertar agora	Reparar ahora
+Deixa o carro novo.	Deja el coche como nuevo.
+Encher o tanque	Llenar el depósito
+Completa a gasolina.	Rellena la gasolina.
+Lavar o carro	Lavar el coche
+Tira a sujeira.	Quita la suciedad.
+Desvirar o carro	Enderezar el coche
+Põe as rodas no chão.	Lo pone sobre las ruedas.
+Abrir as portas	Abrir las puertas
+Abre portas, capô e porta-malas.	Abre puertas, capó y maletero.
+Fechar as portas	Cerrar las puertas
+Fecha tudo.	Lo cierra todo.
+Entrar direto no carro chamado	Aparecer dentro del coche
+Ao chamar um carro você já aparece dentro dele.	Al traer un coche, ya apareces dentro.
+Só um carro chamado por vez	Solo un coche a la vez
+Chamar outro tira o anterior da rua.	Al traer otro, el anterior desaparece de la calle.
+Tirar o carro chamado	Quitar el coche traído
+Some com o último carro que você chamou.	Hace desaparecer el último coche que trajiste.
+Tirar as fotos que faltam	Hacer las fotos que faltan
+Fotografa todos os veículos do catálogo, com os extras. Você escolhe entre a pista do aeroporto e o lugar onde está. Dá para parar no meio e continuar depois.	Fotografía todos los vehículos del catálogo, incluidos los extras. Puedes elegir entre la pista del aeropuerto y el lugar donde estás. Se puede parar a medias y seguir después.
+Refazer todas as fotos	Repetir todas las fotos
+Tira tudo de novo, por cima das fotos que já existem.	Las hace todas de nuevo y sustituye las que ya existen.
+Fotografar os meus carros	Fotografiar mis coches
+Tira a foto de cada carro seu como ele é, com a pintura e as peças dele.	Fotografía cada uno de tus coches tal como es, con su pintura y sus piezas.
+Foto nova quando o carro muda	Foto nueva cuando cambie el coche
+Depois de sair da oficina ou do Pay 'n' Spray com o carro diferente, tira uma foto rápida dele assim que você parar.	Si sales del taller o del Pay 'n' Spray con el coche cambiado, le hace una foto rápida en cuanto pares.
+Idioma do menu	Idioma del menú
+Automático usa o idioma do jogo. Setas para os lados mudam.	Automático usa el idioma del juego. Cámbialo con las flechas laterales.
+Abrir pelo controle	Abrir con el mando
+Os botões que abrem este menu no controle. Setas para os lados mudam.	Los botones del mando que abren este menú. Cámbialos con las flechas laterales.
+Registro detalhado	Registro detallado
+Anota mais coisas no registro do GD Garage. Ligue só para investigar um problema.	Anota más cosas en el registro de GD Garage. Actívalo solo para investigar un problema.
+Juntar os registros	Reunir los registros
+Junta os registros num arquivo só, para mandar a quem cuida do mod. O seu save não vai junto.	Junta los registros en un solo archivo para enviarlo a quien mantiene el mod. Tu partida guardada no se incluye.
+A sua garagem ainda não abriu	Tu garaje aún no se ha abierto
+Este é um carro chamado pelo menu. Só dá para guardar um carro seu	Este coche lo has traído con el menú. Solo se puede guardar un coche tuyo
+O seu carro	Tu coche
+Vaga livre	Plaza libre
+Vaga deste carro	Plaza de este coche
+Nenhuma garagem sua neste save	No tienes garajes en esta partida
+Nenhum veículo guardado neste save	No hay vehículos guardados en esta partida
+Pronto: está em {0}	Listo: está en {0}
+O catálogo ainda não abriu	El catálogo aún no se ha abierto
+Carro tirado da rua	Coche retirado de la calle
+Nenhum carro para tirar (saia de dentro dele antes)	No hay ningún coche que quitar (sal antes de él)
+Carro consertado	Coche reparado
+Tanque cheio	Depósito lleno
+Carro lavado	Coche lavado
+Carro desvirado	Coche enderezado
+Portas abertas	Puertas abiertas
+Portas fechadas	Puertas cerradas
+Não deu para marcar: {0}	No se ha podido programar: {0}
+O GDGarage-Aplicar.exe não abriu. Rode ele na pasta GD Garage com o jogo fechado	GDGarage-Aplicar.exe no se ha abierto. Ejecútalo en la carpeta GD Garage con el juego cerrado
+{0} vai virar {1}. Salve e feche o jogo para aplicar	{0} pasará a ser {1}. Guarda y cierra el juego para aplicarlo
+Não consegui ler a ficha do carro original	No se ha podido leer la ficha del coche original
+Este veículo não está mais no save	Este vehículo ya no está en la partida guardada
+{0}: guarde ele numa garagem e salve o jogo antes de restaurar	{0}: mételo en un garaje y guarda la partida antes de restaurarlo
+{0} vai voltar a ser {1}. Salve e feche o jogo para aplicar	{0} volverá a ser {1}. Guarda y cierra el juego para aplicarlo
+{0}: guarde ele numa garagem e salve o jogo antes de mudar a placa	{0}: mételo en un garaje y guarda la partida antes de cambiar la matrícula
+Placa marcada. Salve e feche o jogo para ela ficar no carro	Matrícula programada. Guarda y cierra el juego para que se quede en el coche
+CUIDADO: ele já derrubou o jogo. Salve antes e aperte de novo para continuar	CUIDADO: ya ha provocado que el juego se cierre. Guarda antes y pulsa de nuevo para seguir
+Chamar	Traer
+Tirar da garagem e chamar	Sacar del garaje y traer
+Traz o seu carro de verdade até você.	Te trae tu coche de verdad.
+O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	El coche sale del garaje, la plaza queda libre y llega hasta ti. Úsalo fuera de las misiones.
+Trocar por outro veículo	Cambiar por otro vehículo
+Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	Elige en el catálogo. El coche nuevo se queda en esta misma plaza y con la misma matrícula. El original queda a salvo y se puede restaurar en la pestaña Cambios.
+Restaurar o carro original	Restaurar el coche original
+Volta a ser {0}, com as peças, a pintura e a placa de antes.	Vuelve a ser {0}, con las piezas, la pintura y la matrícula de antes.
+Mudar a placa	Cambiar matrícula
+Você escreve a placa e ela é gravada quando você salvar e fechar o jogo.	Escribes la matrícula y se aplica cuando guardes y cierres el juego.
+Guardar o meu e pegar este	Guardar el mío y coger este
+Dentro do seu carro: o menu leva você até a garagem, ele fica guardado e este vem para a sua mão.	Dentro de tu coche: el menú te lleva al garaje, el tuyo queda guardado y este pasa a tus manos.
+Criar uma cópia	Crear una copia
+Cria uma cópia dele aqui, só para usar agora. A cópia não fica no save.	Crea una copia aquí, solo para usarla ahora. La copia no se queda en la partida guardada.
+Tirar a foto dele	Hacerle una foto
+Fotografa o carro com a pintura e as peças dele.	Fotografía el coche con su pintura y sus piezas.
+Cancelado	Cancelado
+Não deu para cancelar: {0}	No se ha podido cancelar: {0}
+Save: {0}	Partida: {0}
+LIGADO	SÍ
+DESLIGADO	NO
+Original	Original
+Automático: {0}	Automático: {0}
+Você está a pé	Vas a pie
+Carro atual	Coche actual
+Lataria	Carrocería
+Motor	Motor
+O carro em que você está	El coche en el que estás
+Abrindo a sua garagem…	Abriendo tu garaje…
+Não consegui ler: {0}	No se ha podido leer: {0}
+Salve o jogo uma vez e aperte {0} para tentar de novo	Guarda la partida una vez y pulsa {0} para volver a intentarlo
+Nenhuma mudança marcada	Ningún cambio pendiente
+Em Minha garagem, escolha um carro e depois Trocar por outro veículo	En Mi garaje, elige un coche y luego Cambiar por otro vehículo
+JÁ FEITAS	HECHOS
+MARCADAS	PENDIENTES
+vira	pasa a ser
+virou	ha pasado a ser
+volta a ser	vuelve a ser
+placa nova	matrícula nueva
+placa {0}	matrícula {0}
+Carro original	Coche original
+Agora é	Ahora es
+Lugar	Lugar
+Data	Fecha
+O original volta para a vaga onde o carro novo está, com as peças, a pintura e a placa de antes. O carro novo sai do save.	El original vuelve a la plaza donde está el coche nuevo, con las piezas, la pintura y la matrícula de antes. El coche nuevo desaparece de la partida guardada.
+Restaurar original	Restaurar original
+no lugar de {0}	en lugar de {0}
+Agora salve o jogo e feche. A mudança é feita sozinha, com backup antes, e uma janelinha avisa quando terminar.	Ahora guarda la partida y cierra el juego. El cambio se hace solo, con copia de seguridad previa, y una ventanita avisa al terminar.
+Cancelar	Cancelar
+Pesquisar	Buscar
+Nenhum carro com "{0}"	Ningún coche con "{0}"
+Categoria	Categoría
+Modelo	Modelo
+No lugar de	En lugar de
+Versão especial.	Versión especial.
+Versão especial. A foto ainda é a do modelo comum.	Versión especial. La foto aún es la del modelo normal.
+Atenção: já houve relato de o jogo fechar com este veículo.	Atención: hay informes de que el juego se cierra con este vehículo.
+O jogo não guarda este tipo em garagem. Pode não caber ou não sair.	El juego no guarda este tipo en garajes. Puede que no quepa o que no salga.
+Trocar {0} por este	Cambiar {0} por este
+Chamar na rua para experimentar	Traer a la calle para probarlo
+Trocar	Cambiar
+Chamar aqui	Traer aquí
+Placa nova	Matrícula nueva
+Placa	Matrícula
+Este ainda não é seu de vez: o jogo pode parar de guardar ele quando sair da garagem. Dá para criar uma cópia ou trocar por outro.	Este aún no es tuyo del todo: el juego puede dejar de guardarlo cuando salga del garaje. Puedes crear una copia o cambiarlo por otro.
+Ele está apreendido. Pegue de volta no pátio da polícia.	Está incautado. Recupéralo en el depósito de la policía.
+É o seu carro de verdade, o que aparece no mapa. Para trocar ou mudar a placa, guarde ele numa garagem e salve o jogo.	Es tu coche de verdad, el que sale en el mapa. Para cambiarlo por otro o cambiar la matrícula, mételo en un garaje y guarda la partida.
+Você pode chamar, trocar por outro veículo, mudar a placa e mais.	Puedes traerlo, cambiarlo por otro vehículo, cambiar la matrícula y más.
+A foto é de antes da última mudança.	La foto es de antes del último cambio.
+A foto é a do modelo de fábrica. Dá para tirar a dele.	La foto es la del modelo de fábrica. Puedes hacerle una propia.
+Vai virar {0}	Pasará a ser {0}
+Placa nova marcada	Matrícula nueva pendiente
+Na rua	En la calle
+Tem vaga, mas está na rua	Tiene plaza, pero está en la calle
+Está guardado	Está guardado
+O que fazer com ele	Qué hacer con él
+CONFIRMAR TROCA	CONFIRMAR CAMBIO
+na mesma vaga	en la misma plaza
+A troca acontece quando você salvar e fechar o jogo. Antes dela é feito um backup.	El cambio se hace cuando guardes y cierres el juego. Antes se crea una copia de seguridad.
+Voltar	Volver
+ESCREVA A PLACA	ESCRIBE LA MATRÍCULA
+placa atual {0}	matrícula actual {0}
+Até 6 com o emblema no meio, ou 7 e 8 letras seguidas. Só letras e números.	Hasta 6 con el emblema en medio, o 7 u 8 seguidas. Solo letras y números.
+Fica gravada no carro quando você salvar e fechar o jogo.	Se queda en el coche cuando guardes y cierres el juego.
+Gravar	Aceptar
+ONDE TIRAR AS FOTOS?	¿DÓNDE HACER LAS FOTOS?
+{0} fotos	{0} fotos
+AEROPORTO	AEROPUERTO
+Leva você para a pista, tira os carros, aviões e pessoas, e segura a polícia. No fim volta para onde você estava.	Te lleva a la pista, quita coches, aviones y personas, y mantiene a raya a la policía. Al final vuelves a donde estabas.
+ONDE EU ESTOU	DONDE ESTOY
+Usa o lugar em que você está agora. Escolha um ponto aberto e plano, olhando para o espaço livre.	Usa el lugar donde estás ahora. Elige un punto abierto y llano, mirando hacia el espacio libre.
+Sol e hora são arrumados sozinhos e devolvidos no fim.	El sol y la hora se ajustan solos y se restablecen al final.
+QUAL CARRO VOCÊ QUER PEGAR?	¿QUÉ COCHE QUIERES COGER?
+{0} fica guardado na vaga do carro que você escolher, e ele vem para a sua mão	{0} se guarda en la plaza del coche que elijas, y ese pasa a tus manos
+Guardar aqui	Guardar aquí
+Tem mais carros abaixo	Hay más coches abajo
+Você vai junto, dentro do carro, até a porta. Use fora de missão.	Vas dentro del coche hasta la puerta. Úsalo fuera de las misiones.
+Espaço	Espacio
+escrever	escribir
+apagar	borrar
+espaço	espacio
+gravar	aceptar
+ver resultado	ver resultado
+voltar	volver
+Setas	Flechas
+mover	mover
+escolher	elegir
+mudar aba	cambiar pestaña
+mudar placa	cambiar matrícula
+guardar e pegar outro	guardar y coger otro
+criar uma cópia	crear una copia
+pesquisar	buscar
+refazer foto	repetir foto
+fechar	cerrar
+{0} não aparece mais no save. Não salve por cima e carregue um save anterior	{0} ya no aparece en la partida guardada. No la sobrescribas y carga una anterior
+{0} não mudou: {1}	{0} no ha cambiado: {1}
+{0} agora tem a placa {1}	{0} tiene ahora la matrícula {1}
+{0} voltou a ser {1}	{0} ha vuelto a ser {1}
+{0} virou {1}	{0} ha pasado a ser {1}
+Os seus carros ainda não têm foto própria. Quer tirar agora?	Tus coches aún no tienen foto propia. ¿Quieres hacerlas ahora?
+abre o menu. No controle: {0}	abre el menú. Con el mando: {0}
+abre o menu	abre el menú
+{0} fotos empacotadas	{0} fotos empaquetadas
+Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	Partida guardada. Ahora cierra el juego, espera el aviso de GD Garage y vuelve a abrirlo para que se aplique el cambio
+o save tem algo inesperado	la partida guardada tiene algo inesperado
+{0}: placa {1}	{0}: matrícula {1}
+{0} voltou a ser {1}, placa {2}	{0} ha vuelto a ser {1}, matrícula {2}
+{0} virou {1}, placa {2}	{0} ha pasado a ser {1}, matrícula {2}
+NÃO mudou: {0} ({1}) [{2}]	NO ha cambiado: {0} ({1}) [{2}]
+A mudança foi feita, mas não entrou na lista de mudanças do menu ({0}).	El cambio se ha hecho, pero no se ha añadido a la lista de cambios del menú ({0}).
+Já pode abrir o jogo.	Ya puedes abrir el juego.
+O save pode ter ficado pela metade. Antes de jogar, copie de volta os arquivos desta pasta:\n{0}\n\nMotivo: {1} ({2})	La partida guardada puede haberse quedado a medias. Antes de jugar, vuelve a copiar los archivos de esta carpeta:\n{0}\n\nMotivo: {1} ({2})
+Nada foi mudado no seu save.\n\nMotivo: {0} ({1})	No se ha cambiado nada en tu partida guardada.\n\nMotivo: {0} ({1})
+nao achei os saves deste emulador	no se han encontrado partidas de este emulador
+o save nao esta no formato esperado	la partida guardada no tiene el formato esperado
+carro novo nao existe no catalogo	el coche nuevo no existe en el catálogo
+nao consegui gravar um arquivo	no se ha podido escribir un archivo
+o backup nao confere	la copia de seguridad no coincide
+o save mudou no meio da troca	la partida guardada cambió durante el proceso
+o jogo foi aberto antes da troca terminar	el juego se abrió antes de terminar el cambio
+a conferencia final falhou	ha fallado la comprobación final
+nao consegui abrir um arquivo	no se ha podido abrir un archivo
+arquivo curto	archivo demasiado corto
+LZ4 cortado	LZ4 incompleto
+LZ4 invalido	LZ4 no válido
+LZ4 tamanho errado	LZ4 con tamaño incorrecto
+nao e um save do jogo	no es una partida del juego
+tipo de save desconhecido	tipo de partida guardada desconocido
+cabecalho do save danificado	cabecera de la partida guardada dañada
+tamanho do save errado	tamaño de la partida incorrecto
+assinatura do save nao confere	la firma de la partida guardada no coincide
+preenchimento invalido	relleno no válido
+tamanho interno errado	tamaño interno incorrecto
+conferencia do save novo falhou	ha fallado la comprobación de la partida nueva
+conteudo do save desconhecido	contenido de la partida guardada desconocido
+save com secoes demais	partida con demasiadas secciones
+secao fora do lugar	sección fuera de lugar
+JSON cortado	JSON incompleto
+JSON inesperado	JSON inesperado
+parte do save nao encontrada	falta una parte de la partida guardada
+coluna inesperada	columna inesperada
+numero inesperado	número inesperado
+inventario vazio	inventario vacío
+inventario de outro personagem	inventario de otro personaje
+formato do inventario mudou	el formato del inventario ha cambiado
+colunas desiguais	columnas desiguales
+inventario danificado	inventario dañado
+indice do inventario nao confere	el índice del inventario no coincide
+ficha sem numero	ficha sin número
+ficha sem dados	ficha sin datos
+catalogo danificado	catálogo dañado
+catalogo vazio	catálogo vacío
+save sem garagem	partida guardada sin garaje
+a placa so aceita letras sem acento, numeros e espaco	la matrícula solo admite letras sin tilde, números y espacio
+essa placa o jogo usa como vazia. Escolha outra	el juego usa esa matrícula como vacía. Elige otra
+a placa esta vazia	la matrícula está vacía
+a placa aceita ate 8 letras	la matrícula admite hasta 8 letras
+use so um espaco, no meio da placa	usa un solo espacio, en medio de la matrícula
+com espaco, sao ate 3 letras de cada lado	con espacio, máximo 3 letras a cada lado
+rastreamento inesperado	localizador inesperado
+este veiculo esta em uso no jogo	este vehículo está en uso en el juego
+este veiculo e o ultimo que voce usou. Dirija outro carro, salve e tente de novo	este vehículo es el último que has usado. Conduce otro coche, guarda y vuelve a intentarlo
+este veiculo nao esta mais no save	este vehículo ya no está en la partida guardada
+este veiculo mudou no save	este vehículo ha cambiado en la partida
+o veiculo precisa estar guardado numa garagem	el vehículo tiene que estar guardado en un garaje
+garagem inesperada	garaje inesperado
+a ficha deste veiculo e usada por outro	otro vehículo usa la ficha de este
+este veiculo tem algo que nao sei mover	este vehículo tiene algo que no sé mover
+ficha repetida	ficha repetida
+veiculo sem ficha	vehículo sin ficha
+save sem lista de propriedades	partida guardada sin lista de propiedades
+sem numeros livres no inventario	no quedan números libres en el inventario
+ficha nova invalida	ficha nueva no válida
+inventario cheio	inventario lleno
+nao sei mexer na placa deste veiculo	no sé modificar la matrícula de este vehículo
+conferencia falhou	ha fallado la comprobación
+conferencia falhou: outro carro mudou	ha fallado la comprobación: otro coche ha cambiado
+o carro original ainda existe neste save, entao nao ha o que restaurar	el coche original aún existe en esta partida, así que no hay nada que restaurar
+o carro original guardado esta danificado	la copia del coche original está dañada
+nao consegui ler um arquivo	no se ha podido leer un archivo
+a copia gravada nao confere	la copia escrita no coincide
+nao consegui trocar um arquivo	no se ha podido sustituir un archivo
+o carro original guardado nao foi encontrado	no se encuentra la copia del coche original
+nao consegui guardar o carro original, entao ele nao foi trocado	no se ha podido conservar el coche original, así que no se ha cambiado
+Super	Supercoches
+Esportivos	Deportivos
+Muscle	Bólidos
+Cupês	Cupés
+Sedãs	Sedanes
+SUVs	Todocaminos
+Off-road	Todoterrenos
+Picapes	Camionetas
+Vans	Furgonetas
+Motos	Motos
+Bicicletas	Bicicletas
+Polícia e emergência	Policía y emergencias
+Militares	Militares
+Aviões	Aviones
+Helicópteros	Helicópteros
+Barcos	Barcos
+Caminhões	Camiones
+Trabalho e serviço	Trabajo y servicio
+Reboques	Remolques
+Outros	Otros
+Carros extras	Coches extra

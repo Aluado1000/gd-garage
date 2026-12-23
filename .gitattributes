@@ -1,0 +1,3 @@
+# o build.sh nao roda com quebra de linha do Windows, e os idiomas sao lidos byte a byte
+*.sh text eol=lf
+pronto/idiomas/*.txt text eol=lf

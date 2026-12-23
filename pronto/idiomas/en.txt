@@ -1,0 +1,364 @@
+# GD Garage - English
+# primeira versão, ainda sem revisão de um falante nativo
+# texto original <TAB> tradução. Não mude o lado esquerdo nem os {0}, {1}...
+Não deu para chamar {0}	Couldn't call {0}
+{0} não carregou no jogo	{0} didn't load in the game
+O jogo não deixou chamar {0} aqui. Tente num lugar mais aberto	The game wouldn't let you call {0} here. Try somewhere more open
+Cópia de {0} criada	Copy of {0} created
+{0} chegou	{0} has arrived
+sem foto	no photo
+Procurando o trecho mais aberto da pista…	Looking for the most open stretch of runway…
+Indo para a pista do aeroporto…	Heading to the airport runway…
+Esvaziando a pista…	Clearing the runway…
+Voltando para onde você estava…	Going back to where you were…
+Saia do carro antes de tirar as fotos	Get out of the car before taking photos
+Todas as fotos já foram tiradas	All the photos have already been taken
+Fotos canceladas	Photos canceled
+Não achei um trecho livre na pista. Escolha tirar onde você está	No clear stretch found on the runway. Choose to take them where you are
+faltam uns {0} min	about {0} min left
+Foto {0} de {1}	Photo {0} of {1}
+{0} para parar	{0} to stop
+Respirando um pouco…	Taking a short break…
+A câmera não ligou, então nenhuma foto foi tirada	The camera didn't start, so no photos were taken
+1 foto nova	1 new photo
+{0} fotos novas	{0} new photos
+{0} não deram certo	{0} didn't work
+Parei no meio: mande tirar as que faltam para continuar	Stopped partway: choose to take the missing photos to continue
+Tirando a foto nova do seu {0}…	Taking the new photo of your {0}…
+Foto nova do seu {0}	New photo of your {0}
+Entre no carro que você quer guardar	Get in the car you want to store
+Indo para {0}…	Heading to {0}…
+Não achei onde parar em {0}. Você voltou para onde estava	Couldn't find a place to stop at {0}. You're back where you were
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado	You're at {0}. Drive the car into the garage to store it
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado e {1} vem para a sua mão	You're at {0}. Drive the car into the garage: it gets stored and {1} comes to you
+{0} ainda não é seu de vez. Se sair da garagem pelo menu, o jogo para de guardar ele	{0} isn't fully yours yet. If it leaves the garage through the menu, the game stops storing it
+Você já está nele	You're already in it
+Tem alguém dirigindo {0} agora	Someone is driving {0} right now
+Ainda não sei onde fica a porta da garagem de {0}	The garage door location for {0} isn't known yet
+O jogo não marcou onde está {0}. Salve o jogo e tente de novo	The game hasn't marked where {0} is. Save the game and try again
+{0} está longe. Saia deste carro e chame de novo	{0} is far away. Get out of this car and call again
+Buscando o seu {0}…	Getting your {0}…
+{0} saiu da garagem e chegou, com você dentro	{0} left the garage and arrived, with you inside
+{0} chegou, com você dentro	{0} arrived, with you inside
+Achei {0}, mas não consegui entrar nele	Found {0}, but couldn't get you inside
+{0} não estava onde o último save marcou. Salve o jogo e tente de novo	{0} wasn't where the last save had it. Save the game and try again
+Entre num carro primeiro	Get in a car first
+O jogo não tem peças de performance para este veículo	The game has no performance parts for this vehicle
+motor	engine
+câmbio	transmission
+turbo	turbo
+nitro	nitrous
+freio esportivo	sports brakes
+O jogo não aceitou as peças neste carro	The game didn't accept the parts on this car
+No máximo: {0}	Maxed out: {0}
+No máximo: {0}. Não aceitou: {1}	Maxed out: {0}. Not accepted: {1}
+MINHA GARAGEM	MY GARAGE
+CATÁLOGO	CATALOG
+OPÇÕES	OPTIONS
+MUDANÇAS	CHANGES
+Fora da garagem	Out of the garage
+Apreendido	Impounded
+Garagem	Garage
+Estacionado na rua	Parked on the street
+Colocar na garagem	Store in garage
+Você escolhe qual carro quer pegar. O menu leva você até a garagem dele: é só entrar que este carro fica guardado e o outro vem para a sua mão.	You choose which car to pick up. The menu takes you to its garage: just drive in, this car gets stored and the other one comes to you.
+Performance no talo	Max performance
+Troca as peças do carro pelas melhores que o jogo tem para ele: motor, câmbio, turbo, nitro e disco de freio esportivo. Pintura, rodas e lataria não mudam.	Swaps the car's parts for the best the game has for it: engine, transmission, turbo, nitrous and sports brake discs. Paint, wheels and bodywork don't change.
+Gasolina infinita	Unlimited gas
+O tanque fica sempre cheio.	The tank always stays full.
+Carro blindado	Armored car
+Batida, tiro e explosão não amassam nem quebram o carro.	Crashes, bullets and explosions won't dent or break the car.
+Conserto automático	Auto repair
+Se estragar, conserta sozinho na hora.	If it gets damaged, it's repaired right away.
+Pneus que não furam	Puncture-proof tires
+Nem com tiro nem com prego.	Not even bullets or nails will pop them.
+Potência do motor	Engine power
+Força do motor. Setas para os lados mudam.	How strong the engine is. Left and right arrows change it.
+Velocidade final	Top speed
+Quanto a mais o carro corre. Setas para os lados mudam.	How much faster the car goes. Left and right arrows change it.
+Consertar agora	Repair now
+Deixa o carro novo.	Makes the car like new.
+Encher o tanque	Fill the tank
+Completa a gasolina.	Tops up the gas.
+Lavar o carro	Wash the car
+Tira a sujeira.	Removes the dirt.
+Desvirar o carro	Flip the car upright
+Põe as rodas no chão.	Puts it back on its wheels.
+Abrir as portas	Open the doors
+Abre portas, capô e porta-malas.	Opens the doors, hood and trunk.
+Fechar as portas	Close the doors
+Fecha tudo.	Closes everything.
+Entrar direto no carro chamado	Start inside the called car
+Ao chamar um carro você já aparece dentro dele.	When you call a car, you appear already inside it.
+Só um carro chamado por vez	Only one called car at a time
+Chamar outro tira o anterior da rua.	Calling another removes the previous one from the street.
+Tirar o carro chamado	Remove the called car
+Some com o último carro que você chamou.	Makes the last car you called disappear.
+Tirar as fotos que faltam	Take the missing photos
+Fotografa todos os veículos do catálogo, com os extras. Você escolhe entre a pista do aeroporto e o lugar onde está. Dá para parar no meio e continuar depois.	Photographs every vehicle in the catalog, including the extras. You choose between the airport runway and where you are. You can stop partway and continue later.
+Refazer todas as fotos	Retake all photos
+Tira tudo de novo, por cima das fotos que já existem.	Takes them all again, replacing the photos you already have.
+Fotografar os meus carros	Photograph my cars
+Tira a foto de cada carro seu como ele é, com a pintura e as peças dele.	Takes a photo of each of your cars as it is, with its own paint and parts.
+Foto nova quando o carro muda	New photo when the car changes
+Depois de sair da oficina ou do Pay 'n' Spray com o carro diferente, tira uma foto rápida dele assim que você parar.	After you leave a mod shop or Pay 'n' Spray with the car changed, takes a quick photo of it as soon as you stop.
+Idioma do menu	Menu language
+Automático usa o idioma do jogo. Setas para os lados mudam.	Automatic uses the game's language. Left and right arrows change it.
+Abrir pelo controle	Open with controller
+Os botões que abrem este menu no controle. Setas para os lados mudam.	The controller buttons that open this menu. Left and right arrows change them.
+Registro detalhado	Detailed log
+Anota mais coisas no registro do GD Garage. Ligue só para investigar um problema.	Writes more details to the GD Garage log. Turn it on only to look into a problem.
+Juntar os registros	Bundle the logs
+Junta os registros num arquivo só, para mandar a quem cuida do mod. O seu save não vai junto.	Bundles the logs into a single file to send to whoever maintains the mod. Your save isn't included.
+A sua garagem ainda não abriu	Your garage hasn't loaded yet
+Este é um carro chamado pelo menu. Só dá para guardar um carro seu	This car was called through the menu. You can only store a car you own
+O seu carro	Your car
+Vaga livre	Free spot
+Vaga deste carro	This car's spot
+Nenhuma garagem sua neste save	No garages of yours in this save
+Nenhum veículo guardado neste save	No vehicles stored in this save
+Pronto: está em {0}	Done: it's at {0}
+O catálogo ainda não abriu	The catalog hasn't loaded yet
+Carro tirado da rua	Car removed from the street
+Nenhum carro para tirar (saia de dentro dele antes)	No car to remove (get out of it first)
+Carro consertado	Car repaired
+Tanque cheio	Tank full
+Carro lavado	Car washed
+Carro desvirado	Car flipped upright
+Portas abertas	Doors open
+Portas fechadas	Doors closed
+Não deu para marcar: {0}	Couldn't schedule it: {0}
+O GDGarage-Aplicar.exe não abriu. Rode ele na pasta GD Garage com o jogo fechado	GDGarage-Aplicar.exe didn't open. Run it from the GD Garage folder with the game closed
+{0} vai virar {1}. Salve e feche o jogo para aplicar	{0} will become {1}. Save and close the game to apply
+Não consegui ler a ficha do carro original	Couldn't read the original car's record
+Este veículo não está mais no save	This vehicle is no longer in the save
+{0}: guarde ele numa garagem e salve o jogo antes de restaurar	{0}: store it in a garage and save the game before restoring
+{0} vai voltar a ser {1}. Salve e feche o jogo para aplicar	{0} will go back to being {1}. Save and close the game to apply
+{0}: guarde ele numa garagem e salve o jogo antes de mudar a placa	{0}: store it in a garage and save the game before changing the plate
+Placa marcada. Salve e feche o jogo para ela ficar no carro	Plate scheduled. Save and close the game to put it on the car
+CUIDADO: ele já derrubou o jogo. Salve antes e aperte de novo para continuar	WARNING: this one has crashed the game before. Save first, then press again to continue
+Chamar	Call
+Tirar da garagem e chamar	Take out of garage and call
+Traz o seu carro de verdade até você.	Brings your actual car to you.
+O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	The car leaves the garage, its spot is freed up and it comes to you. Use it outside missions.
+Trocar por outro veículo	Replace with another vehicle
+Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	Choose from the catalog. The new car takes this same spot and keeps the same plate. The original is kept safe and can be restored in the Changes tab.
+Restaurar o carro original	Restore the original car
+Volta a ser {0}, com as peças, a pintura e a placa de antes.	Goes back to being {0}, with its previous parts, paint and plate.
+Mudar a placa	Change plate
+Você escreve a placa e ela é gravada quando você salvar e fechar o jogo.	You type the plate and it's applied when you save and close the game.
+Guardar o meu e pegar este	Store mine and take this one
+Dentro do seu carro: o menu leva você até a garagem, ele fica guardado e este vem para a sua mão.	From inside your car: the menu takes you to the garage, your car gets stored and this one comes to you.
+Criar uma cópia	Create a copy
+Cria uma cópia dele aqui, só para usar agora. A cópia não fica no save.	Creates a copy of it here, just to use now. The copy isn't kept in the save.
+Tirar a foto dele	Take its photo
+Fotografa o carro com a pintura e as peças dele.	Photographs the car with its own paint and parts.
+Cancelado	Canceled
+Não deu para cancelar: {0}	Couldn't cancel: {0}
+Save: {0}	Save: {0}
+LIGADO	ON
+DESLIGADO	OFF
+Original	Original
+Automático: {0}	Automatic: {0}
+Você está a pé	You're on foot
+Carro atual	Current car
+Lataria	Bodywork
+Motor	Engine
+O carro em que você está	The car you're in
+Abrindo a sua garagem…	Opening your garage…
+Não consegui ler: {0}	Couldn't read: {0}
+Salve o jogo uma vez e aperte {0} para tentar de novo	Save the game once and press {0} to try again
+Nenhuma mudança marcada	No changes scheduled
+Em Minha garagem, escolha um carro e depois Trocar por outro veículo	In My garage, choose a car and then Replace with another vehicle
+JÁ FEITAS	DONE
+MARCADAS	SCHEDULED
+vira	becomes
+virou	became
+volta a ser	goes back to being
+placa nova	new plate
+placa {0}	plate {0}
+Carro original	Original car
+Agora é	Now it's
+Lugar	Location
+Data	Date
+O original volta para a vaga onde o carro novo está, com as peças, a pintura e a placa de antes. O carro novo sai do save.	The original returns to the spot where the new car is, with its previous parts, paint and plate. The new car is removed from the save.
+Restaurar original	Restore original
+no lugar de {0}	in place of {0}
+Agora salve o jogo e feche. A mudança é feita sozinha, com backup antes, e uma janelinha avisa quando terminar.	Now save the game and close it. The change happens on its own, with a backup first, and a small window tells you when it's done.
+Cancelar	Cancel
+Pesquisar	Search
+Nenhum carro com "{0}"	No cars matching "{0}"
+Categoria	Category
+Modelo	Model
+No lugar de	In place of
+Versão especial.	Special version.
+Versão especial. A foto ainda é a do modelo comum.	Special version. The photo is still of the regular model.
+Atenção: já houve relato de o jogo fechar com este veículo.	Warning: there are reports of the game crashing with this vehicle.
+O jogo não guarda este tipo em garagem. Pode não caber ou não sair.	The game doesn't store this type in garages. It may not fit or may not come out.
+Trocar {0} por este	Replace {0} with this one
+Chamar na rua para experimentar	Call to the street to try it
+Trocar	Replace
+Chamar aqui	Call here
+Placa nova	New plate
+Placa	Plate
+Este ainda não é seu de vez: o jogo pode parar de guardar ele quando sair da garagem. Dá para criar uma cópia ou trocar por outro.	This one isn't fully yours yet: the game may stop storing it once it leaves the garage. You can create a copy or replace it with another.
+Ele está apreendido. Pegue de volta no pátio da polícia.	It's impounded. Get it back from the police impound.
+É o seu carro de verdade, o que aparece no mapa. Para trocar ou mudar a placa, guarde ele numa garagem e salve o jogo.	This is your actual car, the one shown on the map. To replace it or change its plate, store it in a garage and save the game.
+Você pode chamar, trocar por outro veículo, mudar a placa e mais.	You can call it, replace it with another vehicle, change its plate and more.
+A foto é de antes da última mudança.	The photo is from before the last change.
+A foto é a do modelo de fábrica. Dá para tirar a dele.	The photo is of the stock model. You can take one of this car.
+Vai virar {0}	Will become {0}
+Placa nova marcada	New plate scheduled
+Na rua	On the street
+Tem vaga, mas está na rua	Has a spot, but is out on the street
+Está guardado	It's stored
+O que fazer com ele	What to do with it
+CONFIRMAR TROCA	CONFIRM REPLACEMENT
+na mesma vaga	in the same spot
+A troca acontece quando você salvar e fechar o jogo. Antes dela é feito um backup.	The replacement happens when you save and close the game. A backup is made first.
+Voltar	Back
+ESCREVA A PLACA	TYPE THE PLATE
+placa atual {0}	current plate {0}
+Até 6 com o emblema no meio, ou 7 e 8 letras seguidas. Só letras e números.	Up to 6 with the emblem in the middle, or 7 to 8 characters in a row. Letters and numbers only.
+Fica gravada no carro quando você salvar e fechar o jogo.	It's put on the car when you save and close the game.
+Gravar	Confirm
+ONDE TIRAR AS FOTOS?	WHERE TO TAKE THE PHOTOS?
+{0} fotos	{0} photos
+AEROPORTO	AIRPORT
+Leva você para a pista, tira os carros, aviões e pessoas, e segura a polícia. No fim volta para onde você estava.	Takes you to the runway, clears cars, planes and people, and keeps the police away. At the end you go back to where you were.
+ONDE EU ESTOU	WHERE I AM
+Usa o lugar em que você está agora. Escolha um ponto aberto e plano, olhando para o espaço livre.	Uses the place where you are now. Pick an open, flat spot, facing the clear area.
+Sol e hora são arrumados sozinhos e devolvidos no fim.	Sun and time of day are set automatically and put back at the end.
+QUAL CARRO VOCÊ QUER PEGAR?	WHICH CAR DO YOU WANT TO PICK UP?
+{0} fica guardado na vaga do carro que você escolher, e ele vem para a sua mão	{0} gets stored in the spot of the car you choose, and that car comes to you
+Guardar aqui	Store here
+Tem mais carros abaixo	More cars below
+Você vai junto, dentro do carro, até a porta. Use fora de missão.	You go along, inside the car, right to the door. Use it outside missions.
+Espaço	Space
+escrever	type
+apagar	delete
+espaço	space
+gravar	confirm
+ver resultado	see results
+voltar	back
+Setas	Arrows
+mover	move
+escolher	select
+mudar aba	switch tab
+mudar placa	change plate
+guardar e pegar outro	store and take another
+criar uma cópia	create a copy
+pesquisar	search
+refazer foto	retake photo
+fechar	close
+{0} não aparece mais no save. Não salve por cima e carregue um save anterior	{0} no longer appears in the save. Don't save over it, and load an earlier save
+{0} não mudou: {1}	{0} didn't change: {1}
+{0} agora tem a placa {1}	{0} now has the plate {1}
+{0} voltou a ser {1}	{0} went back to being {1}
+{0} virou {1}	{0} became {1}
+Os seus carros ainda não têm foto própria. Quer tirar agora?	Your cars don't have their own photos yet. Want to take them now?
+abre o menu. No controle: {0}	opens the menu. On controller: {0}
+abre o menu	opens the menu
+{0} fotos empacotadas	{0} photos packed
+Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	Game saved. Now close the game, wait for the GD Garage notice and open it again for the change to happen
+o save tem algo inesperado	the save has something unexpected
+{0}: placa {1}	{0}: plate {1}
+{0} voltou a ser {1}, placa {2}	{0} went back to being {1}, plate {2}
+{0} virou {1}, placa {2}	{0} became {1}, plate {2}
+NÃO mudou: {0} ({1}) [{2}]	NOT changed: {0} ({1}) [{2}]
+A mudança foi feita, mas não entrou na lista de mudanças do menu ({0}).	The change was made, but it wasn't added to the menu's list of changes ({0}).
+Já pode abrir o jogo.	You can open the game now.
+O save pode ter ficado pela metade. Antes de jogar, copie de volta os arquivos desta pasta:\n{0}\n\nMotivo: {1} ({2})	The save may have been left half-written. Before playing, copy back the files from this folder:\n{0}\n\nReason: {1} ({2})
+Nada foi mudado no seu save.\n\nMotivo: {0} ({1})	Nothing was changed in your save.\n\nReason: {0} ({1})
+nao achei os saves deste emulador	couldn't find this emulator's saves
+o save nao esta no formato esperado	the save isn't in the expected format
+carro novo nao existe no catalogo	the new car isn't in the catalog
+nao consegui gravar um arquivo	couldn't write a file
+o backup nao confere	the backup doesn't match
+o save mudou no meio da troca	the save changed during the replacement
+o jogo foi aberto antes da troca terminar	the game was opened before the replacement finished
+a conferencia final falhou	the final check failed
+nao consegui abrir um arquivo	couldn't open a file
+arquivo curto	file too short
+LZ4 cortado	LZ4 truncated
+LZ4 invalido	invalid LZ4
+LZ4 tamanho errado	wrong LZ4 size
+nao e um save do jogo	not a save from the game
+tipo de save desconhecido	unknown save type
+cabecalho do save danificado	damaged save header
+tamanho do save errado	wrong save size
+assinatura do save nao confere	save signature doesn't match
+preenchimento invalido	invalid padding
+tamanho interno errado	wrong internal size
+conferencia do save novo falhou	check of the new save failed
+conteudo do save desconhecido	unknown save contents
+save com secoes demais	too many sections in the save
+secao fora do lugar	section out of place
+JSON cortado	JSON truncated
+JSON inesperado	unexpected JSON
+parte do save nao encontrada	part of the save not found
+coluna inesperada	unexpected column
+numero inesperado	unexpected number
+inventario vazio	empty inventory
+inventario de outro personagem	another character's inventory
+formato do inventario mudou	inventory format changed
+colunas desiguais	uneven columns
+inventario danificado	damaged inventory
+indice do inventario nao confere	inventory index doesn't match
+ficha sem numero	record without a number
+ficha sem dados	record without data
+catalogo danificado	damaged catalog
+catalogo vazio	empty catalog
+save sem garagem	save without a garage
+a placa so aceita letras sem acento, numeros e espaco	the plate only accepts unaccented letters, numbers and spaces
+essa placa o jogo usa como vazia. Escolha outra	the game uses that plate as blank. Choose another
+a placa esta vazia	the plate is empty
+a placa aceita ate 8 letras	the plate takes up to 8 characters
+use so um espaco, no meio da placa	use only one space, in the middle of the plate
+com espaco, sao ate 3 letras de cada lado	with a space, up to 3 characters on each side
+rastreamento inesperado	unexpected tracking data
+este veiculo esta em uso no jogo	this vehicle is in use in the game
+este veiculo e o ultimo que voce usou. Dirija outro carro, salve e tente de novo	this vehicle is the last one you used. Drive another car, save and try again
+este veiculo nao esta mais no save	this vehicle is no longer in the save
+este veiculo mudou no save	this vehicle changed in the save
+o veiculo precisa estar guardado numa garagem	the vehicle must be stored in a garage
+garagem inesperada	unexpected garage
+a ficha deste veiculo e usada por outro	this vehicle's record is used by another one
+este veiculo tem algo que nao sei mover	this vehicle has something that can't be moved
+ficha repetida	duplicate record
+veiculo sem ficha	vehicle without a record
+save sem lista de propriedades	save without a property list
+sem numeros livres no inventario	no free numbers in the inventory
+ficha nova invalida	invalid new record
+inventario cheio	inventory full
+nao sei mexer na placa deste veiculo	can't edit this vehicle's plate
+conferencia falhou	check failed
+conferencia falhou: outro carro mudou	check failed: another car changed
+o carro original ainda existe neste save, entao nao ha o que restaurar	the original car still exists in this save, so there's nothing to restore
+o carro original guardado esta danificado	the stored original car is damaged
+nao consegui ler um arquivo	couldn't read a file
+a copia gravada nao confere	the written copy doesn't match
+nao consegui trocar um arquivo	couldn't replace a file
+o carro original guardado nao foi encontrado	the stored original car wasn't found
+nao consegui guardar o carro original, entao ele nao foi trocado	couldn't back up the original car, so it wasn't replaced
+Super	Super
+Esportivos	Sports
+Muscle	Muscle
+Cupês	Coupes
+Sedãs	Sedans
+SUVs	SUVs
+Off-road	Off-Road
+Picapes	Pickups
+Vans	Vans
+Motos	Motorcycles
+Bicicletas	Bicycles
+Polícia e emergência	Police & Emergency
+Militares	Military
+Aviões	Planes
+Helicópteros	Helicopters
+Barcos	Boats
+Caminhões	Trucks
+Trabalho e serviço	Work & Service
+Reboques	Trailers
+Outros	Other
+Carros extras	Extra cars
