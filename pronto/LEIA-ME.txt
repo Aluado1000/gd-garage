@@ -1,9 +1,12 @@
-GD Garage 1.5.0 - menu da garagem (Delete)
+GD Garage 1.6.0 - menu da garagem (Delete)
+Roda no VODKA e no Larp More Better.
 
 O QUE FAZ
 - Minha garagem: escolhe um veiculo guardado e transforma em outro. A troca e feita quando voce salva e fecha o jogo.
 - Placa: em Minha garagem, tecla P. Fica gravada quando voce salva e fecha o jogo.
-- Chamar meu carro: poe uma copia do seu carro na sua frente.
+- Chamar meu carro: traz o carro de verdade. A tecla C cria uma copia.
+- Colocar na garagem: tecla G, dentro do seu carro. Escolha o carro que quer pegar e entre com o seu na garagem.
+- Performance no talo: em Opcoes do carro, poe as melhores pecas de motor, cambio, turbo, nitro e freio.
 - Catalogo: todos os veiculos por categoria, com pesquisa (tecla F).
 - Fotos: ja vem com o mod. Para tirar outras, em Opcoes do carro, "Tirar as fotos que faltam". Ficam na pasta "fotos".
 - Opcoes do carro: gasolina infinita, blindado, conserto automatico e outras.
