@@ -311,7 +311,7 @@ inline std::string join(const std::vector<std::string>& v) { std::string o; for 
 #define GD_CODE "$0x7a47cb05"
 static const char* const kLists[5] = {"$0xfc8f2620", "$0x6ebbccb1", "$0xc500ddf4", "$0x9098d12e", "$0x1085013f"};
 // colunas: 0 guid, 1 pai, 2 item, 3 encaixe, 4 quantidade, 5 equipado | veiculos: 6 apreendido, 7 vaga, 8 serie, 9/10 nome, 11 ficha,
-// 12 bits, 13 dono, 14 propriedade, 15 conserto, 16 visual, 17, 18 radio
+// 12 bits, 13 dono, 14 propriedade, 15 conserto, 16 visual, 17 e do jogador, 18 radio
 static const char* const kCols[19] = {"$0xb4bfeab1","$0xc5730137","$0xbe8e255c","$0x12ae4287","$0xe3fead7a","$0x63b44f39","$0x3ac987de","$0xc63eb2eb","$0x851442d9","$0xb3d46c50",
     "$0xa5a2cfed","$0xd65b1f97","$0x28ce0fff","$0xfb1eff6a","$0xb4ca9f4d","$0xa0481ea1","$0xcba9e511","$0x953769aa","$0x6a775761"};
 constexpr uint32_t kSecInv = 0xd3f59a5e, kSecVeh = 0x7e56d644, kSecTrack = 0x39f9d084;
@@ -443,7 +443,7 @@ inline Catalog loadCatalog(const Bytes& txt) {
 constexpr uint32_t kGarageSlot = 0x48c26615, kAmbient = 0xbbaa729f;
 static const uint32_t kSpot[3] = {0x2255fa35, 0x1142580e, 0xa772847c};
 struct Stored {
-    int64_t guid = 0; uint32_t key = 0, model = 0, property = 0, preset = 0; int spot = -1; bool parked = false, out = false, hasPos = false; uint32_t serial = 0; float x = 0, y = 0, z = 0;  // parked: numa vaga (pode trocar); out: a vaga e dele, mas ele esta na rua
+    int64_t guid = 0; uint32_t key = 0, model = 0, property = 0, preset = 0; int spot = -1; bool parked = false, out = false, hasPos = false, owned = true; uint32_t serial = 0; float x = 0, y = 0, z = 0;  // parked: numa vaga (pode trocar); out: a vaga e dele, mas ele esta na rua; owned: e do jogador (falso: roubado ou temporario, some do inventario ao sair da garagem)
     std::string name, modelName, where, plate; std::vector<uint32_t> parts;
 };
 inline std::string plateText(const Bytes& r) {
@@ -469,7 +469,7 @@ inline std::vector<Stored> listStored(const Bytes& jsav, const Catalog& k) {
     std::vector<Stored> o; auto& V = v.list[1]; const int tr = j.find(kSecTrack); const auto where3 = tr >= 0 ? trackedPos(j.sec[size_t(tr)]) : std::map<uint32_t, Spot3>();
     for (auto& r : v.rows) if (r.list == 1) {
         auto col = [&](int c) { return uint32_t(num(V[size_t(c)].tok[size_t(r.pos)])); };
-        Stored s; s.guid = r.guid; s.key = col(11); s.preset = col(16); s.serial = col(8); if (!s.key) continue;  // sem ficha: carro ainda nao entregue
+        Stored s; s.guid = r.guid; s.key = col(11); s.preset = col(16); s.serial = col(8); s.owned = V[17].tok[size_t(r.pos)] == "true"; if (!s.key) continue;  // sem ficha: carro ainda nao entregue
         const Rec* rec = nullptr; for (auto& q : recs) if (q.id == s.key) rec = &q;
         if (!rec || rec->raw.size() < 54) continue;
         s.model = rd32(rec->raw, 20); s.parts = words(rec->raw); s.plate = plateText(rec->raw);
@@ -527,6 +527,7 @@ inline std::vector<Place> listPlaces(const Bytes& jsav, const std::vector<Stored
 struct Swap { int64_t guid; uint32_t key; std::string car, plate; };  // car vazio: so a placa; plate vazia: fica a de antes
 
 // A escrita da placa: 8 posicoes, ate 3 de cada lado do emblema ("ABC  123"), ou 7 e 8 letras seguidas ("PARTYGRL"). Regras do Save Garage.
+inline std::string plateShown(const std::string& t) { std::string o; for (char c : t) if (c != ' ' || (!o.empty() && o.back() != ' ')) o += c; while (!o.empty() && o.back() == ' ') o.pop_back(); return o; }  // para mostrar: sem os espacos do encaixe
 inline std::string plateLayout(std::string t) {
     for (char& c : t) { if (c >= 'a' && c <= 'z') c = char(c - 32); need((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == ' ', "a placa so aceita letras sem acento, numeros e espaco"); }
     if (t.size() == 8 && t[7] != ' ') { need(t.compare(0, 3, "BOB") || t.compare(6, 2, "RU"), "essa placa o jogo usa como vazia. Escolha outra"); return t; }  // 8 posicoes: exatamente como escrito
@@ -581,24 +582,39 @@ inline uint32_t fresh(const std::string& seed, std::set<uint32_t>& taken) {
     for (int k = 0;; ++k) { uint32_t x = joaat(seed + ":" + std::to_string(k)); if (x && x != 0xFFFFFFFFu && taken.insert(x).second) return x; }
 }
 
-inline Bytes swapCar(const Bytes& jsav, const Catalog& k, const Swap& sw) {
-    const Car* car = k.byId(sw.car); need(car, "carro novo nao existe no catalogo");
-    Jsav j(jsav); int si = j.find(kSecInv), sv = j.find(kSecVeh), st = j.find(kSecTrack); need(si >= 0 && sv >= 0, "save sem garagem");
-    Bytes& t = j.sec[size_t(si)]; Inv v = readInv(t);
+// O carro que entra na vaga: do catalogo (swapCar) ou o original guardado (restoreCar). A troca em si e uma so (putCar).
+struct Part { int parent = -1; int num = 0; std::vector<std::string> col; };  // parent: -1 = o carro, ou o indice de outra peca (sempre anterior). num: ordem na numeracao. col: colunas 2 em diante, como no save
+struct Entry { uint32_t hash = 0; Bytes raw; std::vector<std::string> col; std::vector<Part> parts; int flags = 0; bool original = false; };  // col: colunas 2 a 18 do veiculo (a vaga, a serie, a ficha e a garagem sao preenchidas na troca)
+// Tudo o que e preciso para devolver um carro que saiu numa troca
+struct Original { int64_t guid = 0; uint32_t key = 0, hash = 0, item = 0, preset = 0; std::string label, modelName, plate; Bytes raw; std::vector<std::string> col; std::vector<Part> parts; };
+
+// um veiculo guardado, com tudo que esta debaixo dele. Lanca Err se nao der para mexer nele
+struct Target { Jsav j; size_t si = 0, sv = 0; int st = -1; Inv v; Row old{}; int spot = -1; uint32_t prop = 0, serial = 0; std::vector<Row> under; std::vector<int> underPar; std::vector<Rec> recs; Span arr; int rec = -1; explicit Target(const Bytes& b) : j(b) {} };
+inline Target openCar(const Bytes& jsav, int64_t guid, uint32_t key) {
+    Target g(jsav); const int si = g.j.find(kSecInv), sv = g.j.find(kSecVeh); g.st = g.j.find(kSecTrack); need(si >= 0 && sv >= 0, "save sem garagem"); g.si = size_t(si); g.sv = size_t(sv);
+    g.v = readInv(g.j.sec[g.si]); auto& v = g.v;
     std::map<int64_t, const Row*> by; std::map<int64_t, std::vector<const Row*>> kids;
     for (auto& r : v.rows) { need(!by.count(r.guid), "inventario danificado"); by[r.guid] = &r; kids[r.parent].push_back(&r); }
-    need(by.count(sw.guid) && by[sw.guid]->list == 1, "este veiculo nao esta mais no save");
-    const Row old = *by[sw.guid]; auto& V = v.list[1];
-    auto col = [&](int c) { return uint32_t(num(V[size_t(c)].tok[size_t(old.pos)])); };
-    need(col(11) == sw.key && sw.key, "este veiculo mudou no save");
-    int spot = -1; for (int i = 0; i < 3; ++i) if (old.slot == kSpot[i]) spot = i;
-    need(spot >= 0 && by.count(old.parent) && by[old.parent]->slot == kGarageSlot, "o veiculo precisa estar guardado numa garagem");
-    const Row* cont = by[by[old.parent]->parent]; need(cont && by.count(cont->parent), "garagem inesperada");
-    const uint32_t prop = by[cont->parent]->item, serialOld = col(8);
-    need(v.refs[sw.key] == 1, "a ficha deste veiculo e usada por outro");
+    need(by.count(guid) && by[guid]->list == 1, "este veiculo nao esta mais no save");
+    const Row old = g.old = *by[guid]; auto col = [&](int c) { return uint32_t(num(v.list[1][size_t(c)].tok[size_t(old.pos)])); };
+    need(col(11) == key && key, "este veiculo mudou no save");
+    for (int i = 0; i < 3; ++i) if (old.slot == kSpot[i]) g.spot = i;
+    need(g.spot >= 0 && by.count(old.parent) && by[old.parent]->slot == kGarageSlot, "o veiculo precisa estar guardado numa garagem");
+    const int64_t box = by[old.parent]->parent; need(by.count(box) && by.count(by[box]->parent), "garagem inesperada");
+    g.prop = by[by[box]->parent]->item; g.serial = col(8); need(v.refs[key] == 1, "a ficha deste veiculo e usada por outro");
+    std::set<int64_t> seen{guid};
+    for (int at = -1; at < int(g.under.size()); ++at) for (auto* r : kids[at < 0 ? guid : g.under[size_t(at)].guid]) if (seen.insert(r->guid).second) { need(r->list == 0, "este veiculo tem algo que nao sei mover"); g.under.push_back(*r); g.underPar.push_back(at); }
+    g.recs = readRecs(g.j.sec[g.sv], &g.arr); for (size_t i = 0; i < g.recs.size(); ++i) if (g.recs[i].id == key) { need(g.rec < 0, "ficha repetida"); g.rec = int(i); }
+    need(g.rec >= 0, "veiculo sem ficha"); return g;
+}
+inline std::map<int64_t, std::string> rowTexts(const Inv& v) {  // cada linha inteira do inventario, com o dono pelo numero dele: para conferir que nada mais mudou
+    std::map<int64_t, std::string> o; for (auto& r : v.rows) { std::string s = std::to_string(r.list) + ":" + std::to_string(r.parent); for (size_t c = 2; c < v.list[r.list].size(); ++c) s += "," + v.list[r.list][c].tok[size_t(r.pos)]; o[r.guid] = s; } return o;
+}
+inline Bytes putCar(const Bytes& jsav, const Catalog& k, const Swap& sw, const Entry& car, int64_t* newGuid, uint32_t* newKey) {
+    Target tg = openCar(jsav, sw.guid, sw.key); Jsav& j = tg.j; Inv& v = tg.v; const int st = tg.st, spot = tg.spot, gone = tg.rec; const Row old = tg.old; const uint32_t prop = tg.prop, serialOld = tg.serial; auto& V = v.list[1]; Bytes& t = j.sec[tg.si];
+    const auto rowsBefore = rowTexts(v);
     // 1. tirar o veiculo antigo e tudo que esta debaixo dele
-    std::set<int> drop[5]; std::vector<int64_t> stack{sw.guid}; std::set<int64_t> seen{sw.guid}; drop[1].insert(old.pos);
-    while (!stack.empty()) { int64_t g = stack.back(); stack.pop_back(); for (auto* r : kids[g]) if (seen.insert(r->guid).second) { need(r->list < 2, "este veiculo tem algo que nao sei mover"); drop[r->list].insert(r->pos); stack.push_back(r->guid); } }
+    std::set<int> drop[5]; std::set<int64_t> seen{sw.guid}; drop[1].insert(old.pos); for (auto& r : tg.under) { seen.insert(r.guid); drop[r.list].insert(r.pos); }
     std::set<int64_t> keepPar; for (auto& r : v.rows) if (!drop[r.list].count(r.pos)) keepPar.insert(r.parent);
     std::vector<std::string> par, items; std::map<int64_t, int> idx; std::vector<int> newIdx(v.parents.tok.size(), -1);
     for (size_t i = 0; i < v.parents.tok.size(); ++i) { int64_t g = num(v.parents.tok[i]); if (keepPar.count(g)) { newIdx[i] = int(par.size()); idx[g] = int(par.size()); par.push_back(v.parents.tok[i]); } }
@@ -609,9 +625,7 @@ inline Bytes swapCar(const Bytes& jsav, const Catalog& k, const Swap& sw) {
         tk.swap(n);
     }
     // 2. as fichas: tirar a antiga, montar a nova
-    Bytes& vt = j.sec[size_t(sv)]; Span arr; auto recs = readRecs(vt, &arr); int gone = -1;
-    for (size_t i = 0; i < recs.size(); ++i) if (recs[i].id == sw.key) { need(gone < 0, "ficha repetida"); gone = int(i); }
-    Bytes plate; if (gone >= 0) { long p = plateAt(recs[size_t(gone)].raw); if (p > 0) plate = recs[size_t(gone)].raw.substr(size_t(p), 8); }
+    Bytes& vt = j.sec[tg.sv]; auto& recs = tg.recs; Bytes plate; { long p = plateAt(recs[size_t(gone)].raw); if (p > 0) plate = recs[size_t(gone)].raw.substr(size_t(p), 8); }
 #ifdef GD_TEST_NOPLATE
     plate.clear();
 #endif
@@ -624,25 +638,24 @@ inline Bytes swapCar(const Bytes& jsav, const Catalog& k, const Swap& sw) {
     }
     // 3. rastreamento
     if (st >= 0) { if (serialOld) cleanTracking(j.sec[size_t(st)], serialOld); allInts(j.sec[size_t(st)], keyTaken); }
-    // o que ja nao existe mais deixa de ocupar
-    std::set<uint64_t> guids = v.guids; for (int64_t g : seen) guids.erase(uint64_t(g));
     std::set<uint32_t> serials = v.serials, keys = v.keys; serials.erase(serialOld); keys.erase(sw.key);
     for (auto& x : V[8].tok) serials.insert(uint32_t(num(x)));
     keyTaken.insert(keys.begin(), keys.end()); std::set<uint32_t> serTaken = serials; if (st >= 0) allInts(j.sec[size_t(st)], serTaken);
-    // 4. as linhas novas
+    // 4. as linhas novas. Os numeros do carro que saiu continuam ocupados: assim um carro novo nunca repete o numero de um antigo
     int64_t store = 0; int nStore = 0; for (auto& r : v.rows) if (r.list == 0 && r.item == 0xbad2e902u) { store = r.guid; ++nStore; } need(nStore == 1, "save sem lista de propriedades");
-    const uint64_t hi = uint64_t(store) >> 32; const size_t n = 1 + car->kids.size(); uint64_t low = 0;
-    for (uint64_t g : guids) if (g >> 32 == hi) low = std::max<uint64_t>(low, g & 0xFFFFFFFFull);
+    const uint64_t hi = uint64_t(store) >> 32; size_t n = 1; for (auto& p : car.parts) n = std::max(n, size_t(p.num) + 1); uint64_t low = 0;
+    for (uint64_t g : v.guids) if (g >> 32 == hi) low = std::max<uint64_t>(low, g & 0xFFFFFFFFull);
     low += 1000; need(low + n < 0xFFFFFFFFull, "sem numeros livres no inventario");
-    auto gid = [&](size_t i) { return int64_t(hi << 32 | (low + i)); };
-    for (size_t i = 0; i < n; ++i) need(!guids.count(uint64_t(gid(i))), "numero repetido");
-    char seed[64]; snprintf(seed, sizeof seed, "sgarage/serial/%08x/%llu", car->hash, (unsigned long long)low); const uint32_t serial = fresh(seed, serTaken);
-    snprintf(seed, sizeof seed, "sgarage/record/%08x/%llu", car->hash, (unsigned long long)low); const uint32_t key = fresh(seed, keyTaken);
+    auto gid = [&](int i) { return int64_t(hi << 32 | (low + uint64_t(i))); };
+    char seed[64]; snprintf(seed, sizeof seed, "sgarage/serial/%08x/%llu", car.hash, (unsigned long long)low); const uint32_t serial = fresh(seed, serTaken);
+    snprintf(seed, sizeof seed, "sgarage/record/%08x/%llu", car.hash, (unsigned long long)low); const uint32_t key = fresh(seed, keyTaken);
     auto s32 = [](uint32_t x) { return std::to_string(int32_t(x)); };
     auto parent = [&](int64_t g) { auto f = idx.find(g); if (f != idx.end()) return f->second; int i = int(par.size()); idx[g] = i; par.push_back(std::to_string(g)); return i; };
-    auto put = [&](std::vector<Col>& L, int li, const std::vector<std::string>& vals) { items.push_back(std::to_string(int64_t(L[0].tok.size()) << 4 | (li + 1))); for (size_t c = 0; c < L.size(); ++c) L[c].tok.push_back(vals[c]); };
-    put(V, 1, {std::to_string(gid(0)), std::to_string(parent(old.parent)), std::to_string(car->item), std::to_string(kSpot[spot]), "1", "false", "0", s32(kSpot[spot]), s32(serial), "0", "0", s32(key), "32", "0", s32(prop), "0", s32(car->preset), "true", "0"});
-    for (size_t i = 0; i < car->kids.size(); ++i) { auto& c = car->kids[i]; if (c.skip) continue; put(v.list[0], 0, {std::to_string(gid(i + 1)), std::to_string(parent(gid(0))), std::to_string(c.item), std::to_string(c.slot), "1", c.eq ? "true" : "false"}); }
+    std::map<int64_t, std::string> rowsNew;
+    auto put = [&](int li, int64_t g, int64_t dad, const std::vector<std::string>& vals) { auto& L = v.list[li]; need(vals.size() + 2 == L.size(), "ficha nova invalida"); items.push_back(std::to_string(int64_t(L[0].tok.size()) << 4 | (li + 1))); L[0].tok.push_back(std::to_string(g)); L[1].tok.push_back(std::to_string(parent(dad))); std::string s = std::to_string(li) + ":" + std::to_string(dad); for (size_t c = 2; c < L.size(); ++c) { L[c].tok.push_back(vals[c - 2]); s += "," + vals[c - 2]; } rowsNew[g] = s; };
+    std::vector<std::string> own = car.col; need(own.size() == 17, "ficha nova invalida"); own[1] = std::to_string(kSpot[spot]); own[5] = s32(kSpot[spot]); own[6] = s32(serial); own[9] = s32(key); own[12] = s32(prop);
+    put(1, gid(0), old.parent, own);
+    for (size_t i = 0; i < car.parts.size(); ++i) { auto& c = car.parts[i]; need(c.parent < int(i) && c.num > 0, "ficha nova invalida"); put(0, gid(c.num), c.parent < 0 ? gid(0) : gid(car.parts[size_t(c.parent)].num), c.col); }
     need(items.size() < 5400 && V[0].tok.size() <= 40, "inventario cheio");
     // 5. escrever: de tras para frente, para as posicoes continuarem valendo
     std::vector<std::pair<Span, std::string>> ed;
@@ -650,22 +663,80 @@ inline Bytes swapCar(const Bytes& jsav, const Catalog& k, const Swap& sw) {
     ed.push_back({v.items.inner, join(items)}); ed.push_back({v.parents.inner, join(par)});
     std::sort(ed.begin(), ed.end(), [](auto& x, auto& y) { return x.first.a > y.first.a; });
     for (auto& e : ed) t.replace(e.first.a, e.first.z - e.first.a, e.second);
-    // 6. a ficha nova
-    Bytes raw = car->raw; if (car->flags & F_STOCK) wr32(raw, raw.size() - 8, footer);
-    if (!(car->flags & F_KEEPNUM0)) { uint32_t q = ((key >> 16) ^ key) & 0xFFFF; if (!q) q = 1; for (int i = 1; nums.count(q) || !q; ++i) { snprintf(seed, sizeof seed, "sgarage/number/%08x/%d", key, i); q = joaat(seed) & 0xFFFF; } raw[24] = char(q); raw[25] = char(q >> 8); }
+    // 6. a ficha nova. A do original volta byte por byte: so muda o numero, se outro carro ja estiver com ele, e a placa, se pedirem outra
+    Bytes raw = car.raw; if (car.flags & F_STOCK) wr32(raw, raw.size() - 8, footer);
+    const uint32_t mine = uint8_t(raw[24]) | uint8_t(raw[25]) << 8;
+    if (car.original ? mine && nums.count(mine) : !(car.flags & F_KEEPNUM0)) { uint32_t q = ((key >> 16) ^ key) & 0xFFFF; if (!q) q = 1; for (int i = 1; nums.count(q) || !q; ++i) { snprintf(seed, sizeof seed, "sgarage/number/%08x/%d", key, i); q = joaat(seed) & 0xFFFF; } raw[24] = char(q); raw[25] = char(q >> 8); }
+    if (car.original) plate.clear();
     if (!sw.plate.empty()) plate = plateLayout(sw.plate);
-    if (plate.size() == 8) { memcpy(&raw[size_t(plateAt(raw))], plate.data(), 8); if (!(car->flags & F_KEEPPLATEWORDS)) raw = dropWords(raw, k.plateWords); }
-    need(plateAt(raw) > 0, "ficha nova invalida");
+    if (plate.size() == 8) { const long p = plateAt(raw); need(p > 0, "nao sei mexer na placa deste veiculo"); memcpy(&raw[size_t(p)], plate.data(), 8); if (!(car.flags & F_KEEPPLATEWORDS)) raw = dropWords(raw, k.plateWords); }
+    need(plateAt(raw) > 0 || (car.original && plate.empty()), "ficha nova invalida");
     std::string data; for (size_t i = 0; i < raw.size(); ++i) { if (i) data += ','; data += std::to_string(int(uint8_t(raw[i]))); }
     if (!recText.empty()) recText += ',';
     recText += "{\"$0x1b60404d\":" + std::to_string(key) + ",\"$0x68c27e33\":1,\"$0x5405a4f4\":" + std::to_string(crc32(raw)) + ",\"$0x08ccb621\":{\"$content\":\"char_array\",\"$data\":[" + data + "]}}";
-    vt.replace(arr.a + 1, arr.z - arr.a - 2, recText);
-    // 7. conferir lendo de novo: o carro novo esta la e todos os outros continuam iguais
+    vt.replace(tg.arr.a + 1, tg.arr.z - tg.arr.a - 2, recText);
+    // 7. conferir lendo de novo: o carro novo esta la, com tudo dele, e todo o resto continua igual
     Bytes out = j.build(); auto before = listStored(jsav, k), after = listStored(out, k); need(after.size() == before.size(), "conferencia falhou");
-    bool ok = false; for (auto& a : after) if (a.key == key) ok = a.model == rd32(car->raw, 20) && a.property == prop && a.spot == spot;
+    bool ok = false; for (auto& a : after) if (a.key == key) ok = a.guid == gid(0) && a.model == rd32(car.raw, 20) && a.property == prop && a.spot == spot && a.parts == words(raw) && a.plate == plateText(raw);
     need(ok, "conferencia falhou");
-    for (auto& b : before) if (b.guid != sw.guid) { bool f = false; for (auto& a : after) f = f || (a.guid == b.guid && a.key == b.key && a.model == b.model && a.parts == b.parts && a.property == b.property && a.spot == b.spot); need(f, "conferencia falhou: outro carro mudou"); }
+    for (auto& b : before) if (b.guid != sw.guid) { bool f = false; for (auto& a : after) f = f || (a.guid == b.guid && a.key == b.key && a.model == b.model && a.parts == b.parts && a.plate == b.plate && a.property == b.property && a.spot == b.spot); need(f, "conferencia falhou: outro carro mudou"); }
+    { Jsav c(out); auto rows = rowTexts(readInv(c.sec[tg.si])); need(rows.size() == rowsBefore.size() - seen.size() + rowsNew.size(), "conferencia falhou");
+      for (auto& r : rowsBefore) if (!seen.count(r.first)) { auto f = rows.find(r.first); need(f != rows.end() && f->second == r.second, "conferencia falhou: outro carro mudou"); }
+      for (auto& r : rowsNew) { auto f = rows.find(r.first); need(f != rows.end() && f->second == r.second, "conferencia falhou"); }
+      Span s; auto r2 = readRecs(c.sec[tg.sv], &s); need(r2.size() == recs.size(), "conferencia falhou"); size_t q = 0; for (size_t i = 0; i < recs.size(); ++i) if (int(i) != gone) { need(r2[q].id == recs[i].id && r2[q].raw == recs[i].raw, "conferencia falhou: outro carro mudou"); ++q; } need(r2[q].id == key && r2[q].raw == raw, "conferencia falhou"); }
+    if (newGuid) *newGuid = gid(0);
+    if (newKey) *newKey = key;
     return out;
+}
+inline Bytes swapCar(const Bytes& jsav, const Catalog& k, const Swap& sw, int64_t* newGuid = nullptr, uint32_t* newKey = nullptr) {
+    const Car* car = k.byId(sw.car); need(car, "carro novo nao existe no catalogo"); Entry e; e.hash = car->hash; e.raw = car->raw; e.flags = car->flags;
+    e.col = {std::to_string(car->item), "", "1", "false", "0", "", "", "0", "0", "", "32", "0", "", "0", std::to_string(int32_t(car->preset)), "true", "0"};
+    for (size_t i = 0; i < car->kids.size(); ++i) { auto& c = car->kids[i]; if (!c.skip) e.parts.push_back({-1, int(i) + 1, {std::to_string(c.item), std::to_string(c.slot), "1", c.eq ? "true" : "false"}}); }
+    return putCar(jsav, k, sw, e, newGuid, newKey);
+}
+
+// ---------------------------------------------------------------- guardar o carro que sai e devolver depois
+inline Original takeOriginal(const Bytes& jsav, const Catalog& k, int64_t guid, uint32_t key) {
+    Target g = openCar(jsav, guid, key); Original o; o.guid = guid; o.key = key; o.raw = g.recs[size_t(g.rec)].raw; need(o.raw.size() >= 54, "veiculo sem ficha");
+    o.hash = rd32(o.raw, 20); o.plate = plateText(o.raw); auto m = k.models.find(o.hash); o.label = m == k.models.end() ? "Modelo " + hex8(o.hash) : m->second.second; if (m != k.models.end()) o.modelName = m->second.first;
+    for (size_t c = 2; c < g.v.list[1].size(); ++c) o.col.push_back(g.v.list[1][c].tok[size_t(g.old.pos)]);
+    o.item = uint32_t(num(o.col[0])); o.preset = uint32_t(num(o.col[14]));
+    for (size_t i = 0; i < g.under.size(); ++i) { Part p; p.parent = g.underPar[i]; p.num = int(i) + 1; for (size_t c = 2; c < g.v.list[0].size(); ++c) p.col.push_back(g.v.list[0][c].tok[size_t(g.under[i].pos)]); o.parts.push_back(std::move(p)); }
+    return o;
+}
+inline Bytes restoreCar(const Bytes& jsav, const Catalog& k, const Swap& sw, const Original& o, int64_t* newGuid, uint32_t* newKey) {
+    { Jsav j(jsav); const int a = j.find(kSecInv); need(a >= 0, "save sem garagem"); need(!readInv(j.sec[size_t(a)]).guids.count(uint64_t(o.guid)), "o carro original ainda existe neste save, entao nao ha o que restaurar"); }
+    need(o.raw.size() >= 54 && o.col.size() == 17, "o carro original guardado esta danificado");
+    Entry e; e.hash = o.hash; e.raw = o.raw; e.col = o.col; e.parts = o.parts; e.original = true;
+    // ele volta estacionado: sai o que era de carro na rua ou apreendido
+    const int64_t bits = num(e.col[10]); e.col[3] = "false"; e.col[4] = "0"; if (bits & 0x1C00) { e.col[10] = std::to_string(bits & ~int64_t(0x1C00)); e.col[11] = "0"; e.col[13] = "0"; }
+    return putCar(jsav, k, sw, e, newGuid, newKey);
+}
+// texto: uma linha por dado, "letra|valor"; a ultima e a soma (crc32) de tudo que vem antes
+inline std::string escField(const std::string& s) { std::string o; for (char c : s) if (c == '\\') o += "\\\\"; else if (c == '|') o += "\\p"; else if (c == '\n') o += "\\n"; else if (c != '\r') o += c; return o; }
+inline std::string unescField(const std::string& s) { std::string o; for (size_t i = 0; i < s.size(); ++i) if (s[i] == '\\' && i + 1 < s.size()) { const char c = s[++i]; o += c == 'p' ? '|' : c == 'n' ? '\n' : c; } else o += s[i]; return o; }
+inline std::string packOriginal(const Original& o) {
+    std::string s = "GDORIGINAL|1\n", h; auto line = [&](char c, const std::string& v) { s += c; s += '|'; s += v; s += '\n'; };
+    line('G', std::to_string(o.guid)); line('K', hex8(o.key)); line('H', hex8(o.hash)); line('I', hex8(o.item)); line('E', hex8(o.preset)); line('L', escField(o.label)); line('M', escField(o.modelName)); line('T', escField(o.plate)); line('C', join(o.col));
+    for (auto& p : o.parts) line('P', std::to_string(p.parent) + "|" + join(p.col));
+    for (char c : o.raw) { char b[4]; snprintf(b, sizeof b, "%02x", uint8_t(c)); h += b; } line('R', h);
+    return s + "S|" + hex8(crc32(s)) + "\n";
+}
+inline Original unpackOriginal(const std::string& t0) {
+    static const char* const bad = "o carro original guardado esta danificado"; std::string t; for (char c : t0) if (c != '\r') t += c;
+    const size_t z = t.rfind("\nS|"); need(t.compare(0, 13, "GDORIGINAL|1\n") == 0 && z != std::string::npos && t.size() == z + 12 && t.back() == '\n' && t.substr(z + 3, 8) == hex8(crc32(t.substr(0, z + 1))), bad);
+    auto tokens = [&](const std::string& s, size_t n) { auto v = split(s, ','); need(v.size() == n, bad); for (auto& x : v) need(x == "true" || x == "false" || (!x.empty() && x.find_first_not_of("-+.eE0123456789") == std::string::npos && x.find_first_of("0123456789") != std::string::npos), bad); return v; };
+    Original o; const std::string body = t.substr(0, z); for (auto& l : split(body, '\n')) {
+        if (l.size() < 2 || l[1] != '|') continue;
+        const std::string v = l.substr(2);
+        switch (l[0]) {
+            case 'G': o.guid = strtoll(v.c_str(), nullptr, 10); break; case 'K': o.key = hx(v); break; case 'H': o.hash = hx(v); break; case 'I': o.item = hx(v); break; case 'E': o.preset = hx(v); break;
+            case 'L': o.label = unescField(v); break; case 'M': o.modelName = unescField(v); break; case 'T': o.plate = unescField(v); break; case 'C': o.col = tokens(v, 17); break;
+            case 'P': { const size_t b = v.find('|'); need(b != std::string::npos, bad); Part p; p.parent = atoi(v.c_str()); p.num = int(o.parts.size()) + 1; p.col = tokens(v.substr(b + 1), 4); need(p.parent >= -1 && p.parent < int(o.parts.size()), bad); o.parts.push_back(std::move(p)); break; }
+            case 'R': need(v.size() % 2 == 0 && v.find_first_not_of("0123456789abcdef") == std::string::npos, bad); o.raw.clear(); for (size_t i = 0; i < v.size(); i += 2) o.raw += char(hx(v.substr(i, 2))); break;
+        }
+    }
+    need(o.guid && o.key && o.col.size() == 17 && o.raw.size() >= 54 && rd32(o.raw, 20) == o.hash && plateText(o.raw) == o.plate, bad); return o;
 }
 
 // ---------------------------------------------------------------- so a placa, num carro guardado
