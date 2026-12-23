@@ -1,0 +1,21 @@
+GD Garage 1.1 - menu da garagem (Delete)
+
+O QUE FAZ
+- Minha garagem: escolhe um veiculo guardado e transforma em outro. A troca e feita quando voce salva e fecha o jogo.
+- Placa: em Minha garagem, tecla P. Fica gravada quando voce salva e fecha o jogo.
+- Chamar meu carro: poe uma copia do seu carro na sua frente.
+- Catalogo: todos os veiculos por categoria, com pesquisa (tecla F).
+- Fotos: em Opcoes do carro, "Tirar as fotos que faltam". Ficam na pasta "fotos".
+- Opcoes do carro: gasolina infinita, blindado, conserto automatico e outras.
+
+BACKUP
+Antes de cada troca o save vai para a pasta "backups", aqui dentro. O arquivo de-onde.txt diz de onde ele saiu.
+Para voltar: feche o jogo e copie os arquivos 0 e 1 do backup por cima dos que estao na pasta escrita em de-onde.txt.
+
+MUDAR A TECLA
+Abra GDGarage.ini e escreva:
+[teclas]
+abrir=DELETE
+
+LICENCA: GPL-3.0 (LICENSE.txt). Usa dados e logica do Save Garage (C) 2026 NotHGM; chamada de veiculos do Kerosene (MIT);
+formato do save de gta6-ps5-to-victory (MIT, Noamb15) e GTA-6-Save-decrypt (alfizari). Codigo em GD-Garage-codigo.
