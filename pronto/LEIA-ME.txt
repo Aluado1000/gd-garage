@@ -1,11 +1,11 @@
-GD Garage 1.1 - menu da garagem (Delete)
+GD Garage 1.5.0 - menu da garagem (Delete)
 
 O QUE FAZ
 - Minha garagem: escolhe um veiculo guardado e transforma em outro. A troca e feita quando voce salva e fecha o jogo.
 - Placa: em Minha garagem, tecla P. Fica gravada quando voce salva e fecha o jogo.
 - Chamar meu carro: poe uma copia do seu carro na sua frente.
 - Catalogo: todos os veiculos por categoria, com pesquisa (tecla F).
-- Fotos: em Opcoes do carro, "Tirar as fotos que faltam". Ficam na pasta "fotos".
+- Fotos: ja vem com o mod. Para tirar outras, em Opcoes do carro, "Tirar as fotos que faltam". Ficam na pasta "fotos".
 - Opcoes do carro: gasolina infinita, blindado, conserto automatico e outras.
 
 BACKUP
