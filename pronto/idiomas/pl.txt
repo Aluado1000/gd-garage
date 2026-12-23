@@ -1,0 +1,363 @@
+# GD Garage - Polski
+# primeira versão, ainda sem revisão de um falante nativo
+# texto original <TAB> tradução. Não mude o lado esquerdo nem os {0}, {1}...
+Não deu para chamar {0}	Nie udało się wezwać: {0}
+{0} não carregou no jogo	Gra nie wczytała pojazdu: {0}
+O jogo não deixou chamar {0} aqui. Tente num lugar mais aberto	Gra nie pozwala wezwać tu pojazdu: {0}. Spróbuj na bardziej otwartym terenie
+Cópia de {0} criada	Utworzono kopię: {0}
+{0} chegou	{0} już tu jest
+sem foto	brak zdjęcia
+Procurando o trecho mais aberto da pista…	Szukanie najbardziej otwartej części pasa…
+Indo para a pista do aeroporto…	W drodze na pas startowy…
+Esvaziando a pista…	Opróżnianie pasa startowego…
+Voltando para onde você estava…	Powrót na poprzednie miejsce…
+Saia do carro antes de tirar as fotos	Wysiądź z auta przed robieniem zdjęć
+Todas as fotos já foram tiradas	Wszystkie zdjęcia są już zrobione
+Fotos canceladas	Anulowano zdjęcia
+Não achei um trecho livre na pista. Escolha tirar onde você está	Brak wolnego miejsca na pasie. Wybierz zdjęcia tam, gdzie jesteś
+faltam uns {0} min	zostało około {0} min
+Foto {0} de {1}	Zdjęcie {0} z {1}
+{0} para parar	{0}, aby przerwać
+Respirando um pouco…	Krótka przerwa…
+A câmera não ligou, então nenhuma foto foi tirada	Aparat się nie włączył, więc nie zrobiono żadnego zdjęcia
+1 foto nova	1 nowe zdjęcie
+{0} fotos novas	Nowe zdjęcia: {0}
+{0} não deram certo	Nieudane: {0}
+Parei no meio: mande tirar as que faltam para continuar	Przerwano w połowie: wybierz robienie brakujących zdjęć, aby kontynuować
+Tirando a foto nova do seu {0}…	Robienie nowego zdjęcia: {0}…
+Foto nova do seu {0}	Nowe zdjęcie twojego auta: {0}
+Entre no carro que você quer guardar	Wsiądź do auta, które chcesz odstawić
+Indo para {0}…	W drodze do: {0}…
+Não achei onde parar em {0}. Você voltou para onde estava	Brak miejsca do zatrzymania: {0}. Wracasz na poprzednie miejsce
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado	Cel: {0}. Wjedź autem do garażu, a zostanie w nim przechowane
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado e {1} vem para a sua mão	Cel: {0}. Wjedź autem do garażu: zostanie przechowane, a ty dostaniesz {1}
+{0} ainda não é seu de vez. Se sair da garagem pelo menu, o jogo para de guardar ele	{0} nie należy jeszcze do ciebie na stałe. Po wyjęciu z garażu przez menu gra przestanie przechowywać to auto
+Você já está nele	Już siedzisz w tym aucie
+Tem alguém dirigindo {0} agora	Ktoś teraz prowadzi to auto: {0}
+Ainda não sei onde fica a porta da garagem de {0}	Nie wiadomo jeszcze, gdzie są drzwi garażu dla: {0}
+O jogo não marcou onde está {0}. Salve o jogo e tente de novo	Gra nie zapisała, gdzie jest {0}. Zapisz grę i spróbuj ponownie
+{0} está longe. Saia deste carro e chame de novo	{0} jest daleko. Wysiądź z tego auta i wezwij ponownie
+Buscando o seu {0}…	Sprowadzanie twojego auta: {0}…
+{0} saiu da garagem e chegou, com você dentro	{0} jest już poza garażem, a ty siedzisz w środku
+{0} chegou, com você dentro	{0} już tu jest, a ty siedzisz w środku
+Achei {0}, mas não consegui entrar nele	Znaleziono {0}, ale nie udało się wsiąść
+{0} não estava onde o último save marcou. Salve o jogo e tente de novo	{0} nie stoi tam, gdzie wskazuje ostatni zapis. Zapisz grę i spróbuj ponownie
+Entre num carro primeiro	Najpierw wsiądź do auta
+O jogo não tem peças de performance para este veículo	Gra nie ma części poprawiających osiągi tego pojazdu
+motor	silnik
+câmbio	skrzynia biegów
+turbo	turbo
+nitro	nitro
+freio esportivo	hamulce sportowe
+O jogo não aceitou as peças neste carro	Gra nie przyjęła części w tym aucie
+No máximo: {0}	Na maksa: {0}
+No máximo: {0}. Não aceitou: {1}	Na maksa: {0}. Nie przyjęto: {1}
+MINHA GARAGEM	MÓJ GARAŻ
+CATÁLOGO	KATALOG
+OPÇÕES	OPCJE
+MUDANÇAS	ZMIANY
+Fora da garagem	Poza garażem
+Apreendido	Skonfiskowany
+Garagem	Garaż
+Estacionado na rua	Zaparkowany na ulicy
+Colocar na garagem	Odstaw do garażu
+Você escolhe qual carro quer pegar. O menu leva você até a garagem dele: é só entrar que este carro fica guardado e o outro vem para a sua mão.	Wybierasz auto, które chcesz wziąć. Menu przenosi cię do jego garażu: wystarczy wjechać, by odstawić obecne auto i dostać tamto.
+Performance no talo	Maksymalne osiągi
+Troca as peças do carro pelas melhores que o jogo tem para ele: motor, câmbio, turbo, nitro e disco de freio esportivo. Pintura, rodas e lataria não mudam.	Wymienia części auta na najlepsze, jakie gra dla niego ma: silnik, skrzynię biegów, turbo, nitro i sportowe tarcze hamulcowe. Lakier, koła i karoseria bez zmian.
+Gasolina infinita	Nieskończone paliwo
+O tanque fica sempre cheio.	Bak jest zawsze pełny.
+Carro blindado	Niezniszczalne auto
+Batida, tiro e explosão não amassam nem quebram o carro.	Zderzenia, strzały i wybuchy nie wgniatają ani nie psują auta.
+Conserto automático	Automatyczna naprawa
+Se estragar, conserta sozinho na hora.	Uszkodzenia naprawiają się od razu.
+Pneus que não furam	Opony nie do przebicia
+Nem com tiro nem com prego.	Odporne na kule i kolce.
+Potência do motor	Moc silnika
+Força do motor. Setas para os lados mudam.	Siła silnika. Zmieniasz strzałkami w bok.
+Velocidade final	Maksymalna prędkość
+Quanto a mais o carro corre. Setas para os lados mudam.	O ile szybciej jedzie auto. Zmieniasz strzałkami w bok.
+Consertar agora	Napraw teraz
+Deixa o carro novo.	Auto będzie jak nowe.
+Encher o tanque	Zatankuj do pełna
+Completa a gasolina.	Uzupełnia paliwo.
+Lavar o carro	Umyj auto
+Tira a sujeira.	Usuwa brud.
+Desvirar o carro	Postaw auto na koła
+Põe as rodas no chão.	Odwraca auto kołami do dołu.
+Abrir as portas	Otwórz drzwi
+Abre portas, capô e porta-malas.	Otwiera drzwi, maskę i bagażnik.
+Fechar as portas	Zamknij drzwi
+Fecha tudo.	Zamyka wszystko.
+Entrar direto no carro chamado	Od razu wsiadaj do wezwanego auta
+Ao chamar um carro você já aparece dentro dele.	Po wezwaniu auta od razu siedzisz w środku.
+Só um carro chamado por vez	Tylko jedno wezwane auto naraz
+Chamar outro tira o anterior da rua.	Wezwanie kolejnego usuwa poprzednie z ulicy.
+Tirar o carro chamado	Usuń wezwane auto
+Some com o último carro que você chamou.	Usuwa ostatnie wezwane przez ciebie auto.
+Tirar as fotos que faltam	Zrób brakujące zdjęcia
+Fotografa todos os veículos do catálogo, com os extras. Você escolhe entre a pista do aeroporto e o lugar onde está. Dá para parar no meio e continuar depois.	Fotografuje wszystkie pojazdy z katalogu, razem z dodatkowymi. Wybierasz pas startowy na lotnisku albo miejsce, w którym jesteś. Możesz przerwać i dokończyć później.
+Refazer todas as fotos	Zrób wszystkie zdjęcia od nowa
+Tira tudo de novo, por cima das fotos que já existem.	Robi wszystko od nowa i zastępuje istniejące zdjęcia.
+Fotografar os meus carros	Sfotografuj moje auta
+Tira a foto de cada carro seu como ele é, com a pintura e as peças dele.	Robi zdjęcie każdego twojego auta takiego, jakie jest, z jego lakierem i częściami.
+Foto nova quando o carro muda	Nowe zdjęcie po zmianach w aucie
+Depois de sair da oficina ou do Pay 'n' Spray com o carro diferente, tira uma foto rápida dele assim que você parar.	Gdy wyjedziesz z warsztatu lub Pay 'n' Spray odmienionym autem, robi mu szybkie zdjęcie, kiedy tylko się zatrzymasz.
+Idioma do menu	Język menu
+Automático usa o idioma do jogo. Setas para os lados mudam.	Automatyczny to język gry. Zmieniasz strzałkami w bok.
+Abrir pelo controle	Otwieranie padem
+Os botões que abrem este menu no controle. Setas para os lados mudam.	Przyciski pada otwierające to menu. Zmieniasz strzałkami w bok.
+Registro detalhado	Szczegółowy dziennik
+Anota mais coisas no registro do GD Garage. Ligue só para investigar um problema.	Zapisuje więcej w dzienniku GD Garage. Włączaj tylko, gdy szukasz przyczyny problemu.
+Juntar os registros	Połącz dzienniki
+Junta os registros num arquivo só, para mandar a quem cuida do mod. O seu save não vai junto.	Łączy dzienniki w jeden plik, który możesz wysłać opiekunowi moda. Twój zapis gry nie jest dołączany.
+A sua garagem ainda não abriu	Twój garaż jeszcze się nie wczytał
+Este é um carro chamado pelo menu. Só dá para guardar um carro seu	To auto wezwane z menu. Przechować można tylko własne auto
+O seu carro	Twoje auto
+Vaga livre	Wolne miejsce
+Vaga deste carro	Miejsce tego auta
+Nenhuma garagem sua neste save	Brak twoich garaży w tym zapisie
+Nenhum veículo guardado neste save	Brak przechowywanych pojazdów w tym zapisie
+Pronto: está em {0}	Gotowe. Miejsce: {0}
+O catálogo ainda não abriu	Katalog jeszcze się nie wczytał
+Carro tirado da rua	Usunięto auto z ulicy
+Nenhum carro para tirar (saia de dentro dele antes)	Brak auta do usunięcia (najpierw z niego wysiądź)
+Carro consertado	Auto naprawione
+Tanque cheio	Bak pełny
+Carro lavado	Auto umyte
+Carro desvirado	Auto stoi na kołach
+Portas abertas	Drzwi otwarte
+Portas fechadas	Drzwi zamknięte
+Não deu para marcar: {0}	Nie udało się zaplanować: {0}
+O GDGarage-Aplicar.exe não abriu. Rode ele na pasta GD Garage com o jogo fechado	GDGarage-Aplicar.exe się nie uruchomił. Włącz go z folderu GD Garage, gdy gra jest zamknięta
+{0} vai virar {1}. Salve e feche o jogo para aplicar	{0} zmieni się w {1}. Zapisz i zamknij grę, aby zastosować
+Não consegui ler a ficha do carro original	Nie udało się odczytać danych oryginalnego auta
+Este veículo não está mais no save	Tego pojazdu nie ma już w zapisie
+{0}: guarde ele numa garagem e salve o jogo antes de restaurar	{0}: przed przywróceniem odstaw auto do garażu i zapisz grę
+{0} vai voltar a ser {1}. Salve e feche o jogo para aplicar	{0} zmieni się z powrotem w {1}. Zapisz i zamknij grę, aby zastosować
+{0}: guarde ele numa garagem e salve o jogo antes de mudar a placa	{0}: przed zmianą tablicy odstaw auto do garażu i zapisz grę
+Placa marcada. Salve e feche o jogo para ela ficar no carro	Tablica zaplanowana. Zapisz i zamknij grę, aby trafiła na auto
+CUIDADO: ele já derrubou o jogo. Salve antes e aperte de novo para continuar	UWAGA: przez ten pojazd gra już się wyłączyła. Najpierw zapisz i naciśnij ponownie, aby kontynuować
+Chamar	Wezwij
+Tirar da garagem e chamar	Wyjmij z garażu i wezwij
+Traz o seu carro de verdade até você.	Sprowadza do ciebie twoje prawdziwe auto.
+O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	Auto opuszcza garaż, zwalnia miejsce i trafia do ciebie. Używaj poza misjami.
+Trocar por outro veículo	Zamień na inny pojazd
+Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	Wybierz z katalogu. Nowe auto zajmie to samo miejsce i dostanie tę samą tablicę. Oryginał zostaje zachowany i można go przywrócić w zakładce Zmiany.
+Restaurar o carro original	Przywróć oryginalne auto
+Volta a ser {0}, com as peças, a pintura e a placa de antes.	Znów będzie tu {0}, z dawnymi częściami, lakierem i tablicą.
+Mudar a placa	Zmień tablicę
+Você escreve a placa e ela é gravada quando você salvar e fechar o jogo.	Wpisujesz tablicę, a zmiana zachodzi, gdy zapiszesz i zamkniesz grę.
+Guardar o meu e pegar este	Odstaw moje i weź to
+Dentro do seu carro: o menu leva você até a garagem, ele fica guardado e este vem para a sua mão.	Gdy siedzisz w swoim aucie: menu przenosi cię do garażu, twoje auto tam zostaje, a ty dostajesz to.
+Criar uma cópia	Utwórz kopię
+Cria uma cópia dele aqui, só para usar agora. A cópia não fica no save.	Tworzy tu kopię auta do użycia tylko teraz. Kopia nie trafia do zapisu.
+Tirar a foto dele	Zrób mu zdjęcie
+Fotografa o carro com a pintura e as peças dele.	Fotografuje auto z jego lakierem i częściami.
+Cancelado	Anulowano
+Não deu para cancelar: {0}	Nie udało się anulować: {0}
+Save: {0}	Zapis: {0}
+LIGADO	WŁ.
+DESLIGADO	WYŁ.
+Original	Oryginał
+Automático: {0}	Automatyczny: {0}
+Você está a pé	Idziesz pieszo
+Carro atual	Obecne auto
+Lataria	Karoseria
+Motor	Silnik
+O carro em que você está	Auto, w którym siedzisz
+Abrindo a sua garagem…	Wczytywanie twojego garażu…
+Não consegui ler: {0}	Nie udało się odczytać: {0}
+Salve o jogo uma vez e aperte {0} para tentar de novo	Zapisz grę i naciśnij {0}, aby spróbować ponownie
+Nenhuma mudança marcada	Brak zaplanowanych zmian
+Em Minha garagem, escolha um carro e depois Trocar por outro veículo	W zakładce Mój garaż wybierz auto, a potem Zamień na inny pojazd
+JÁ FEITAS	WYKONANE
+APÓS REINICIAR O JOGO	PO PONOWNYM URUCHOMIENIU GRY
+vira	zmieni się w
+virou	to teraz
+volta a ser	to znowu
+placa nova	nowa tablica
+placa {0}	tablica {0}
+Carro original	Oryginalne auto
+Agora é	Teraz to
+Lugar	Miejsce
+Data	Data
+O original volta para a vaga onde o carro novo está, com as peças, a pintura e a placa de antes. O carro novo sai do save.	Oryginał wraca na miejsce nowego auta, z dawnymi częściami, lakierem i tablicą. Nowe auto znika z zapisu.
+Restaurar original	Przywróć oryginał
+no lugar de {0}	zamiast: {0}
+Agora salve o jogo e feche. A mudança é feita sozinha, com backup antes, e uma janelinha avisa quando terminar.	Teraz zapisz grę i ją zamknij. Zmiana wykona się sama, po utworzeniu kopii zapasowej, a okienko da znać, gdy będzie gotowe.
+Cancelar	Anuluj
+Pesquisar	Szukaj
+Nenhum carro com "{0}"	Brak aut pasujących do „{0}”
+Categoria	Kategoria
+Modelo	Model
+No lugar de	Zamiast
+Versão especial.	Wersja specjalna.
+Versão especial. A foto ainda é a do modelo comum.	Wersja specjalna. Zdjęcie nadal pokazuje zwykły model.
+Atenção: já houve relato de o jogo fechar com este veículo.	Uwaga: zgłaszano już, że gra zamykała się przy tym pojeździe.
+O jogo não guarda este tipo em garagem. Pode não caber ou não sair.	Gra nie przechowuje tego typu w garażu. Może się nie zmieścić lub nie wyjechać.
+Trocar {0} por este	Zamień {0} na ten pojazd
+Chamar na rua para experimentar	Wezwij na ulicę na próbę
+Trocar	Zamień
+Chamar aqui	Wezwij tutaj
+Placa nova	Nowa tablica
+Placa	Tablica
+Este ainda não é seu de vez: o jogo pode parar de guardar ele quando sair da garagem. Dá para criar uma cópia ou trocar por outro.	To auto nie jest jeszcze twoje na stałe: po wyjeździe z garażu gra może przestać je przechowywać. Możesz utworzyć kopię lub zamienić je na inne.
+Ele está apreendido. Pegue de volta no pátio da polícia.	To auto skonfiskowano. Odbierz je z policyjnego parkingu.
+É o seu carro de verdade, o que aparece no mapa. Para trocar ou mudar a placa, guarde ele numa garagem e salve o jogo.	To twoje prawdziwe auto, widoczne na mapie. Aby je zamienić lub zmienić tablicę, odstaw je do garażu i zapisz grę.
+Você pode chamar, trocar por outro veículo, mudar a placa e mais.	Możesz je wezwać, zamienić na inny pojazd, zmienić tablicę i nie tylko.
+A foto é de antes da última mudança.	Zdjęcie sprzed ostatniej zmiany.
+A foto é a do modelo de fábrica. Dá para tirar a dele.	Zdjęcie pokazuje model fabryczny. Możesz zrobić zdjęcie tego auta.
+Vai virar {0}	Zmieni się w {0}
+Placa nova marcada	Zaplanowano nową tablicę
+Na rua	Na ulicy
+Tem vaga, mas está na rua	Ma miejsce, ale stoi na ulicy
+Está guardado	Jest w garażu
+O que fazer com ele	Co zrobić z tym autem
+CONFIRMAR TROCA	POTWIERDŹ ZAMIANĘ
+na mesma vaga	na tym samym miejscu
+A troca acontece quando você salvar e fechar o jogo. Antes dela é feito um backup.	Zamiana nastąpi, gdy zapiszesz i zamkniesz grę. Wcześniej powstaje kopia zapasowa.
+Voltar	Wróć
+ESCREVA A PLACA	WPISZ TABLICĘ
+placa atual {0}	obecna tablica {0}
+Até 6 com o emblema no meio, ou 7 e 8 letras seguidas. Só letras e números.	Do 6 znaków z emblematem w środku albo 7–8 znaków bez przerwy. Tylko litery i cyfry.
+Fica gravada no carro quando você salvar e fechar o jogo.	Trafi na auto, gdy zapiszesz i zamkniesz grę.
+Gravar	Zatwierdź
+ONDE TIRAR AS FOTOS?	GDZIE ROBIĆ ZDJĘCIA?
+{0} fotos	Zdjęcia: {0}
+AEROPORTO	LOTNISKO
+Leva você para a pista, tira os carros, aviões e pessoas, e segura a polícia. No fim volta para onde você estava.	Przenosi cię na pas startowy, usuwa auta, samoloty i ludzi oraz powstrzymuje policję. Na koniec wracasz na poprzednie miejsce.
+ONDE EU ESTOU	TU, GDZIE JESTEM
+Usa o lugar em que você está agora. Escolha um ponto aberto e plano, olhando para o espaço livre.	Używa miejsca, w którym teraz jesteś. Wybierz otwarty i płaski teren i patrz w stronę wolnej przestrzeni.
+Sol e hora são arrumados sozinhos e devolvidos no fim.	Słońce i godzina ustawiają się same, a na koniec wracają do normy.
+QUAL CARRO VOCÊ QUER PEGAR?	KTÓRE AUTO CHCESZ WZIĄĆ?
+{0} fica guardado na vaga do carro que você escolher, e ele vem para a sua mão	{0} zajmie miejsce wybranego auta, a ty dostaniesz tamto
+Guardar aqui	Odstaw tutaj
+Tem mais carros abaixo	Niżej jest więcej aut
+Você vai junto, dentro do carro, até a porta. Use fora de missão.	Przenosisz się razem z autem pod same drzwi. Używaj poza misjami.
+Espaço	Spacja
+escrever	pisz
+apagar	usuń
+espaço	spacja
+gravar	zatwierdź
+ver resultado	pokaż wynik
+voltar	wróć
+Setas	Strzałki
+mover	ruch
+escolher	wybierz
+opções do carro	opcje auta
+fotografar todos	sfotografuj wszystkie
+mudar aba	zmień zakładkę
+guardar e pegar outro	odstaw i weź inne
+pesquisar	szukaj
+refazer foto	nowe zdjęcie
+fechar	zamknij
+{0} não aparece mais no save. Não salve por cima e carregue um save anterior	{0}: brak w zapisie. Nie nadpisuj go i wczytaj wcześniejszy zapis
+{0} não mudou: {1}	{0} bez zmian: {1}
+{0} agora tem a placa {1}	{0} ma teraz tablicę {1}
+{0} voltou a ser {1}	{0} to znowu {1}
+{0} virou {1}	{0} to teraz {1}
+Os seus carros ainda não têm foto própria. Quer tirar agora?	Twoje auta nie mają jeszcze własnych zdjęć. Zrobić je teraz?
+abre o menu	otwiera menu
+{0} fotos empacotadas	Spakowane zdjęcia: {0}
+Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	Gra zapisana. Teraz ją zamknij, poczekaj na komunikat GD Garage i włącz ponownie, aby zmiana zaszła
+o save tem algo inesperado	zapis zawiera coś nieoczekiwanego
+{0}: placa {1}	{0}: tablica {1}
+{0} voltou a ser {1}, placa {2}	{0} to znowu {1}, tablica {2}
+{0} virou {1}, placa {2}	{0} to teraz {1}, tablica {2}
+NÃO mudou: {0} ({1}) [{2}]	BEZ ZMIAN: {0} ({1}) [{2}]
+A mudança foi feita, mas não entrou na lista de mudanças do menu ({0}).	Zmiana wykonana, ale nie trafiła na listę zmian w menu ({0}).
+Já pode abrir o jogo.	Możesz już włączyć grę.
+O save pode ter ficado pela metade. Antes de jogar, copie de volta os arquivos desta pasta:\n{0}\n\nMotivo: {1} ({2})	Zapis mógł zostać zmieniony tylko częściowo. Zanim zagrasz, skopiuj z powrotem pliki z tego folderu:\n{0}\n\nPowód: {1} ({2})
+Nada foi mudado no seu save.\n\nMotivo: {0} ({1})	W twoim zapisie nic nie zmieniono.\n\nPowód: {0} ({1})
+nao achei os saves deste emulador	nie znaleziono zapisów tego emulatora
+o save nao esta no formato esperado	zapis ma nieoczekiwany format
+carro novo nao existe no catalogo	nowego auta nie ma w katalogu
+nao consegui gravar um arquivo	nie udało się zapisać pliku
+o backup nao confere	kopia zapasowa się nie zgadza
+o save mudou no meio da troca	zapis zmienił się w trakcie zamiany
+o jogo foi aberto antes da troca terminar	gra została włączona przed końcem zamiany
+a conferencia final falhou	końcowa kontrola nie powiodła się
+nao consegui abrir um arquivo	nie udało się otworzyć pliku
+arquivo curto	plik jest za krótki
+LZ4 cortado	ucięte dane LZ4
+LZ4 invalido	nieprawidłowe dane LZ4
+LZ4 tamanho errado	zły rozmiar danych LZ4
+nao e um save do jogo	to nie jest zapis gry
+tipo de save desconhecido	nieznany typ zapisu
+cabecalho do save danificado	uszkodzony nagłówek zapisu
+tamanho do save errado	zły rozmiar zapisu
+assinatura do save nao confere	sygnatura zapisu się nie zgadza
+preenchimento invalido	nieprawidłowe wypełnienie
+tamanho interno errado	zły rozmiar wewnętrzny
+conferencia do save novo falhou	kontrola nowego zapisu nie powiodła się
+conteudo do save desconhecido	nieznana zawartość zapisu
+save com secoes demais	za dużo sekcji w zapisie
+secao fora do lugar	sekcja w złym miejscu
+JSON cortado	ucięty JSON
+JSON inesperado	nieoczekiwany JSON
+parte do save nao encontrada	nie znaleziono części zapisu
+coluna inesperada	nieoczekiwana kolumna
+numero inesperado	nieoczekiwana liczba
+inventario vazio	pusty ekwipunek
+inventario de outro personagem	ekwipunek innej postaci
+formato do inventario mudou	zmienił się format ekwipunku
+colunas desiguais	nierówne kolumny
+inventario danificado	uszkodzony ekwipunek
+indice do inventario nao confere	indeks ekwipunku się nie zgadza
+ficha sem numero	wpis pojazdu bez numeru
+ficha sem dados	wpis pojazdu bez danych
+catalogo danificado	uszkodzony katalog
+catalogo vazio	pusty katalog
+save sem garagem	zapis bez garażu
+a placa so aceita letras sem acento, numeros e espaco	tablica może mieć tylko litery bez znaków diakrytycznych, cyfry i spację
+essa placa o jogo usa como vazia. Escolha outra	gra traktuje tę tablicę jako pustą. Wybierz inną
+a placa esta vazia	tablica jest pusta
+a placa aceita ate 8 letras	tablica mieści do 8 znaków
+use so um espaco, no meio da placa	użyj tylko jednej spacji, w środku tablicy
+com espaco, sao ate 3 letras de cada lado	ze spacją: do 3 znaków z każdej strony
+rastreamento inesperado	nieoczekiwane dane śledzenia
+este veiculo esta em uso no jogo	ten pojazd jest używany w grze
+este veiculo e o ultimo que voce usou. Dirija outro carro, salve e tente de novo	to ostatnio używany przez ciebie pojazd. Przejedź się innym autem, zapisz i spróbuj ponownie
+este veiculo nao esta mais no save	tego pojazdu nie ma już w zapisie
+este veiculo mudou no save	ten pojazd zmienił się w zapisie
+o veiculo precisa estar guardado numa garagem	pojazd musi stać w garażu
+garagem inesperada	nieoczekiwany garaż
+a ficha deste veiculo e usada por outro	wpisu tego pojazdu używa inny pojazd
+este veiculo tem algo que nao sei mover	ten pojazd ma coś, czego mod nie umie przenieść
+ficha repetida	powtórzony wpis pojazdu
+veiculo sem ficha	pojazd bez wpisu
+save sem lista de propriedades	zapis bez listy nieruchomości
+sem numeros livres no inventario	brak wolnych numerów w ekwipunku
+ficha nova invalida	nieprawidłowy nowy wpis pojazdu
+inventario cheio	pełny ekwipunek
+nao sei mexer na placa deste veiculo	mod nie umie zmienić tablicy tego pojazdu
+conferencia falhou	kontrola nie powiodła się
+conferencia falhou: outro carro mudou	kontrola nie powiodła się: zmieniło się inne auto
+o carro original ainda existe neste save, entao nao ha o que restaurar	oryginalne auto nadal jest w tym zapisie, więc nie ma czego przywracać
+o carro original guardado esta danificado	zachowane oryginalne auto jest uszkodzone
+nao consegui ler um arquivo	nie udało się odczytać pliku
+a copia gravada nao confere	zapisana kopia się nie zgadza
+nao consegui trocar um arquivo	nie udało się podmienić pliku
+o carro original guardado nao foi encontrado	nie znaleziono zachowanego oryginalnego auta
+nao consegui guardar o carro original, entao ele nao foi trocado	nie udało się zachować oryginalnego auta, więc nie zostało zamienione
+Super	Supersamochody
+Esportivos	Sportowe
+Muscle	Muscle
+Cupês	Coupe
+Sedãs	Sedany
+SUVs	SUV-y
+Off-road	Terenowe
+Picapes	Pick-upy
+Vans	Furgonetki
+Motos	Motocykle
+Bicicletas	Rowery
+Polícia e emergência	Policja i służby ratunkowe
+Militares	Wojskowe
+Aviões	Samoloty
+Helicópteros	Helikoptery
+Barcos	Łodzie
+Caminhões	Ciężarowe
+Trabalho e serviço	Użytkowe i usługowe
+Reboques	Naczepy
+Outros	Inne
+Carros extras	Dodatkowe auta

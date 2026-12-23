@@ -1,0 +1,363 @@
+# GD Garage - 日本語
+# primeira versão, ainda sem revisão de um falante nativo
+# texto original <TAB> tradução. Não mude o lado esquerdo nem os {0}, {1}...
+Não deu para chamar {0}	{0}を呼び出せなかった
+{0} não carregou no jogo	{0}をゲームに読み込めなかった
+O jogo não deixou chamar {0} aqui. Tente num lugar mais aberto	ここでは{0}を呼び出せない。もっと開けた場所で試そう
+Cópia de {0} criada	{0}のコピーを作成した
+{0} chegou	{0}が到着した
+sem foto	写真なし
+Procurando o trecho mais aberto da pista…	滑走路で一番開けた場所を探している…
+Indo para a pista do aeroporto…	空港の滑走路へ移動中…
+Esvaziando a pista…	滑走路を空けている…
+Voltando para onde você estava…	元の場所へ戻っている…
+Saia do carro antes de tirar as fotos	写真を撮る前に車から降りよう
+Todas as fotos já foram tiradas	写真はすべて撮影済み
+Fotos canceladas	撮影をキャンセルした
+Não achei um trecho livre na pista. Escolha tirar onde você está	滑走路に空いた場所がない。今いる場所での撮影を選ぼう
+faltam uns {0} min	残り約{0}分
+Foto {0} de {1}	写真 {0}/{1}
+{0} para parar	{0}で中止
+Respirando um pouco…	少し休憩中…
+A câmera não ligou, então nenhuma foto foi tirada	カメラが起動せず、写真は撮れなかった
+1 foto nova	新しい写真1枚
+{0} fotos novas	新しい写真{0}枚
+{0} não deram certo	{0}枚は失敗
+Parei no meio: mande tirar as que faltam para continuar	途中で中止した。続けるには残りの写真の撮影を選ぼう
+Tirando a foto nova do seu {0}…	自分の{0}の新しい写真を撮影中…
+Foto nova do seu {0}	自分の{0}の新しい写真
+Entre no carro que você quer guardar	保管したい車に乗ろう
+Indo para {0}…	{0}へ移動中…
+Não achei onde parar em {0}. Você voltou para onde estava	{0}に停められる場所がなく、元の場所に戻った
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado	{0}に到着した。車でガレージに入れば保管される
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado e {1} vem para a sua mão	{0}に到着した。車でガレージに入れば保管され、{1}に乗り換えられる
+{0} ainda não é seu de vez. Se sair da garagem pelo menu, o jogo para de guardar ele	{0}はまだ完全には自分の車ではない。メニューでガレージから出すと、保管されなくなる
+Você já está nele	すでにその車に乗っている
+Tem alguém dirigindo {0} agora	{0}は今、誰かが運転している
+Ainda não sei onde fica a porta da garagem de {0}	{0}のガレージの入口がまだ分からない
+O jogo não marcou onde está {0}. Salve o jogo e tente de novo	{0}の場所が記録されていない。ゲームをセーブしてやり直そう
+{0} está longe. Saia deste carro e chame de novo	{0}は遠くにある。この車を降りてもう一度呼び出そう
+Buscando o seu {0}…	自分の{0}を取りに行っている…
+{0} saiu da garagem e chegou, com você dentro	{0}をガレージから出し、乗った状態で到着した
+{0} chegou, com você dentro	{0}が到着し、すでに乗っている
+Achei {0}, mas não consegui entrar nele	{0}は見つかったが、乗り込めなかった
+{0} não estava onde o último save marcou. Salve o jogo e tente de novo	{0}は最後のセーブの場所になかった。ゲームをセーブしてやり直そう
+Entre num carro primeiro	先に車に乗ろう
+O jogo não tem peças de performance para este veículo	この乗り物に使える性能パーツはない
+motor	エンジン
+câmbio	トランスミッション
+turbo	ターボ
+nitro	ニトロ
+freio esportivo	スポーツブレーキ
+O jogo não aceitou as peças neste carro	この車にはパーツを取り付けられなかった
+No máximo: {0}	最大: {0}
+No máximo: {0}. Não aceitou: {1}	最大: {0}。取り付け不可: {1}
+MINHA GARAGEM	マイガレージ
+CATÁLOGO	カタログ
+OPÇÕES	オプション
+MUDANÇAS	変更
+Fora da garagem	ガレージの外
+Apreendido	押収
+Garagem	ガレージ
+Estacionado na rua	路上に駐車中
+Colocar na garagem	ガレージに入れる
+Você escolhe qual carro quer pegar. O menu leva você até a garagem dele: é só entrar que este carro fica guardado e o outro vem para a sua mão.	乗りたい車を選ぶと、メニューがその車のガレージまで連れていく。中に入るだけで、この車が保管され、選んだ車に乗り換えられる。
+Performance no talo	性能を最大にする
+Troca as peças do carro pelas melhores que o jogo tem para ele: motor, câmbio, turbo, nitro e disco de freio esportivo. Pintura, rodas e lataria não mudam.	車のパーツを、その車で使える最高のものに交換する。対象はエンジン、トランスミッション、ターボ、ニトロ、スポーツブレーキディスク。塗装、ホイール、ボディは変わらない。
+Gasolina infinita	燃料無限
+O tanque fica sempre cheio.	燃料が常に満タンになる。
+Carro blindado	無敵の車
+Batida, tiro e explosão não amassam nem quebram o carro.	衝突、銃撃、爆発でもへこまず、壊れない。
+Conserto automático	自動修理
+Se estragar, conserta sozinho na hora.	壊れてもその場で自動的に直る。
+Pneus que não furam	パンクしないタイヤ
+Nem com tiro nem com prego.	銃弾でも釘でもパンクしない。
+Potência do motor	エンジン出力
+Força do motor. Setas para os lados mudam.	エンジンの力。左右の矢印で変更。
+Velocidade final	最高速度
+Quanto a mais o carro corre. Setas para os lados mudam.	最高速度の上乗せ分。左右の矢印で変更。
+Consertar agora	今すぐ修理
+Deixa o carro novo.	車を新品の状態にする。
+Encher o tanque	燃料を満タンにする
+Completa a gasolina.	燃料を補給する。
+Lavar o carro	洗車する
+Tira a sujeira.	汚れを落とす。
+Desvirar o carro	車を起こす
+Põe as rodas no chão.	ひっくり返った車を元に戻す。
+Abrir as portas	ドアを開ける
+Abre portas, capô e porta-malas.	ドア、ボンネット、トランクを開ける。
+Fechar as portas	ドアを閉める
+Fecha tudo.	すべて閉める。
+Entrar direto no carro chamado	呼び出した車にすぐ乗る
+Ao chamar um carro você já aparece dentro dele.	車を呼び出すと、すでに乗った状態になる。
+Só um carro chamado por vez	呼び出す車は1台だけ
+Chamar outro tira o anterior da rua.	別の車を呼ぶと、前の車は路上から消える。
+Tirar o carro chamado	呼び出した車を消す
+Some com o último carro que você chamou.	最後に呼び出した車を消す。
+Tirar as fotos que faltam	残りの写真を撮る
+Fotografa todos os veículos do catálogo, com os extras. Você escolhe entre a pista do aeroporto e o lugar onde está. Dá para parar no meio e continuar depois.	追加の車も含め、カタログの全車両を撮影する。場所は空港の滑走路か今いる場所から選べる。途中でやめて後から続けられる。
+Refazer todas as fotos	すべての写真を撮り直す
+Tira tudo de novo, por cima das fotos que já existem.	今ある写真に上書きして、すべて撮り直す。
+Fotografar os meus carros	自分の車を撮影する
+Tira a foto de cada carro seu como ele é, com a pintura e as peças dele.	自分の車を1台ずつ、塗装もパーツも今のままの姿で撮影する。
+Foto nova quando o carro muda	車が変わったら撮り直す
+Depois de sair da oficina ou do Pay 'n' Spray com o carro diferente, tira uma foto rápida dele assim que você parar.	整備工場やペイ＆スプレーで車の見た目が変わったら、出て停車したときにすばやく撮影する。
+Idioma do menu	メニューの言語
+Automático usa o idioma do jogo. Setas para os lados mudam.	自動ではゲームの言語を使う。左右の矢印で変更。
+Abrir pelo controle	コントローラーで開く
+Os botões que abrem este menu no controle. Setas para os lados mudam.	コントローラーでこのメニューを開くボタン。左右の矢印で変更。
+Registro detalhado	詳細ログ
+Anota mais coisas no registro do GD Garage. Ligue só para investigar um problema.	GD Garageのログに詳しい情報を残す。問題を調べるときだけオンにしよう。
+Juntar os registros	ログをまとめる
+Junta os registros num arquivo só, para mandar a quem cuida do mod. O seu save não vai junto.	Modの担当者に送れるよう、ログを1つのファイルにまとめる。セーブデータは含まれない。
+A sua garagem ainda não abriu	マイガレージはまだ開いていない
+Este é um carro chamado pelo menu. Só dá para guardar um carro seu	これはメニューで呼び出した車だ。保管できるのは自分の車だけ
+O seu carro	自分の車
+Vaga livre	空きスペース
+Vaga deste carro	この車のスペース
+Nenhuma garagem sua neste save	このセーブデータに自分のガレージはない
+Nenhum veículo guardado neste save	このセーブデータに保管中の乗り物はない
+Pronto: está em {0}	完了: {0}にある
+O catálogo ainda não abriu	カタログはまだ開いていない
+Carro tirado da rua	車を路上から消した
+Nenhum carro para tirar (saia de dentro dele antes)	消せる車がない(先に車から降りよう)
+Carro consertado	車を修理した
+Tanque cheio	燃料が満タンになった
+Carro lavado	車を洗った
+Carro desvirado	車を起こした
+Portas abertas	ドアを開けた
+Portas fechadas	ドアを閉めた
+Não deu para marcar: {0}	予約できなかった: {0}
+O GDGarage-Aplicar.exe não abriu. Rode ele na pasta GD Garage com o jogo fechado	GDGarage-Aplicar.exeが開かなかった。ゲームを閉じて、GD Garageフォルダから実行しよう
+{0} vai virar {1}. Salve e feche o jogo para aplicar	{0}は{1}に変わる。セーブしてゲームを閉じると適用される
+Não consegui ler a ficha do carro original	元の車のデータを読み込めなかった
+Este veículo não está mais no save	この乗り物はもうセーブデータにない
+{0}: guarde ele numa garagem e salve o jogo antes de restaurar	{0}: 復元する前に、ガレージに保管してゲームをセーブしよう
+{0} vai voltar a ser {1}. Salve e feche o jogo para aplicar	{0}は{1}に戻る。セーブしてゲームを閉じると適用される
+{0}: guarde ele numa garagem e salve o jogo antes de mudar a placa	{0}: ナンバーを変える前に、ガレージに保管してゲームをセーブしよう
+Placa marcada. Salve e feche o jogo para ela ficar no carro	ナンバーを予約した。セーブしてゲームを閉じると車に付く
+CUIDADO: ele já derrubou o jogo. Salve antes e aperte de novo para continuar	注意: この車でゲームが落ちたことがある。先にセーブし、もう一度押すと続行する
+Chamar	呼び出す
+Tirar da garagem e chamar	ガレージから出して呼ぶ
+Traz o seu carro de verdade até você.	自分の車そのものを手元に呼ぶ。
+O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	車がガレージを出て手元に来る。スペースは空く。ミッション中は使わないこと。
+Trocar por outro veículo	別の乗り物と交換
+Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	カタログから選ぶ。新しい車は同じスペースに入り、ナンバーも同じ。元の車は保存され、「変更」タブで復元できる。
+Restaurar o carro original	元の車を復元
+Volta a ser {0}, com as peças, a pintura e a placa de antes.	{0}に戻す。パーツ、塗装、ナンバーも以前のものになる。
+Mudar a placa	ナンバーを変更
+Você escreve a placa e ela é gravada quando você salvar e fechar o jogo.	ナンバーを入力する。セーブしてゲームを閉じると書き込まれる。
+Guardar o meu e pegar este	今の車を預けてこれに乗る
+Dentro do seu carro: o menu leva você até a garagem, ele fica guardado e este vem para a sua mão.	自分の車に乗って使う。メニューがガレージまで連れていき、その車を保管してこの車に乗り換えられる。
+Criar uma cópia	コピーを作成
+Cria uma cópia dele aqui, só para usar agora. A cópia não fica no save.	今だけ使えるコピーをここに作る。コピーはセーブデータに残らない。
+Tirar a foto dele	この車を撮影
+Fotografa o carro com a pintura e as peças dele.	車を今の塗装とパーツのまま撮影する。
+Cancelado	キャンセルした
+Não deu para cancelar: {0}	キャンセルできなかった: {0}
+Save: {0}	セーブ: {0}
+LIGADO	オン
+DESLIGADO	オフ
+Original	オリジナル
+Automático: {0}	自動: {0}
+Você está a pé	徒歩
+Carro atual	現在の車
+Lataria	ボディ
+Motor	エンジン
+O carro em que você está	今乗っている車
+Abrindo a sua garagem…	マイガレージを開いている…
+Não consegui ler: {0}	読み込めなかった: {0}
+Salve o jogo uma vez e aperte {0} para tentar de novo	一度ゲームをセーブし、{0}を押してやり直そう
+Nenhuma mudança marcada	予約中の変更はない
+Em Minha garagem, escolha um carro e depois Trocar por outro veículo	「マイガレージ」で車を選び、「別の乗り物と交換」を選ぼう
+JÁ FEITAS	適用済み
+APÓS REINICIAR O JOGO	ゲーム再起動後
+vira	変更予定
+virou	変更後
+volta a ser	復元先
+placa nova	新しいナンバー
+placa {0}	ナンバー {0}
+Carro original	元の車
+Agora é	現在の車
+Lugar	場所
+Data	日付
+O original volta para a vaga onde o carro novo está, com as peças, a pintura e a placa de antes. O carro novo sai do save.	今新しい車があるスペースに、元の車が以前のパーツ、塗装、ナンバーで戻る。新しい車はセーブデータから消える。
+Restaurar original	元の車を復元
+no lugar de {0}	{0}の代わり
+Agora salve o jogo e feche. A mudança é feita sozinha, com backup antes, e uma janelinha avisa quando terminar.	ゲームをセーブして閉じよう。先にバックアップを取ってから自動で変更し、終わると小さなウィンドウで知らせる。
+Cancelar	キャンセル
+Pesquisar	検索
+Nenhum carro com "{0}"	「{0}」に一致する車はない
+Categoria	カテゴリー
+Modelo	モデル
+No lugar de	入れ替える車
+Versão especial.	特別仕様。
+Versão especial. A foto ainda é a do modelo comum.	特別仕様。写真はまだ通常モデルのもの。
+Atenção: já houve relato de o jogo fechar com este veículo.	注意: この乗り物でゲームが落ちたという報告がある。
+O jogo não guarda este tipo em garagem. Pode não caber ou não sair.	この種類は本来ガレージに保管できない。入らない、または出せない可能性がある。
+Trocar {0} por este	{0}をこれと交換
+Chamar na rua para experimentar	路上に呼び出して試す
+Trocar	交換
+Chamar aqui	ここに呼ぶ
+Placa nova	新しいナンバー
+Placa	ナンバー
+Este ainda não é seu de vez: o jogo pode parar de guardar ele quando sair da garagem. Dá para criar uma cópia ou trocar por outro.	まだ完全には自分の車ではない。ガレージから出すと保管されなくなることがある。コピーの作成か、別の車との交換はできる。
+Ele está apreendido. Pegue de volta no pátio da polícia.	この車は押収されている。警察の押収車保管所で取り戻そう。
+É o seu carro de verdade, o que aparece no mapa. Para trocar ou mudar a placa, guarde ele numa garagem e salve o jogo.	これはマップに表示される自分の車そのもの。交換やナンバー変更をするには、ガレージに保管してゲームをセーブしよう。
+Você pode chamar, trocar por outro veículo, mudar a placa e mais.	呼び出し、別の乗り物との交換、ナンバーの変更などができる。
+A foto é de antes da última mudança.	写真は最後の変更より前のもの。
+A foto é a do modelo de fábrica. Dá para tirar a dele.	写真は標準モデルのもの。この車の写真も撮れる。
+Vai virar {0}	{0}に変わる予定
+Placa nova marcada	新しいナンバーを予約済み
+Na rua	路上
+Tem vaga, mas está na rua	スペースはあるが、今は路上にある
+Está guardado	保管中
+O que fazer com ele	この車をどうする？
+CONFIRMAR TROCA	交換の確認
+na mesma vaga	同じスペースに
+A troca acontece quando você salvar e fechar o jogo. Antes dela é feito um backup.	交換はセーブしてゲームを閉じたときに行われる。その前にバックアップを取る。
+Voltar	戻る
+ESCREVA A PLACA	ナンバーを入力
+placa atual {0}	現在のナンバー {0}
+Até 6 com o emblema no meio, ou 7 e 8 letras seguidas. Só letras e números.	中央にエンブレムありなら6文字まで、続けて書くなら7～8文字。英字と数字のみ。
+Fica gravada no carro quando você salvar e fechar o jogo.	セーブしてゲームを閉じると車に書き込まれる。
+Gravar	決定
+ONDE TIRAR AS FOTOS?	どこで撮影する？
+{0} fotos	写真{0}枚
+AEROPORTO	空港
+Leva você para a pista, tira os carros, aviões e pessoas, e segura a polícia. No fim volta para onde você estava.	滑走路へ移動し、車、飛行機、人を消し、警察も来なくする。終わると元の場所に戻る。
+ONDE EU ESTOU	今いる場所
+Usa o lugar em que você está agora. Escolha um ponto aberto e plano, olhando para o espaço livre.	今いる場所を使う。開けた平らな場所を選び、空いているほうを向こう。
+Sol e hora são arrumados sozinhos e devolvidos no fim.	日差しと時刻は自動で調整され、最後に元に戻る。
+QUAL CARRO VOCÊ QUER PEGAR?	どの車に乗り換える？
+{0} fica guardado na vaga do carro que você escolher, e ele vem para a sua mão	{0}は選んだ車のスペースに保管され、選んだ車に乗り換えられる
+Guardar aqui	ここに保管
+Tem mais carros abaixo	下にも車がある
+Você vai junto, dentro do carro, até a porta. Use fora de missão.	車に乗ったまま入口まで移動する。ミッション中は使わないこと。
+Espaço	スペース
+escrever	入力
+apagar	消す
+espaço	空白
+gravar	決定
+ver resultado	結果を見る
+voltar	戻る
+Setas	矢印
+mover	移動
+escolher	選択
+opções do carro	車のオプション
+fotografar todos	すべて撮影
+mudar aba	タブ切替
+guardar e pegar outro	預けて乗り換え
+pesquisar	検索
+refazer foto	撮り直す
+fechar	閉じる
+{0} não aparece mais no save. Não salve por cima e carregue um save anterior	{0}がセーブデータから消えた。上書きセーブせず、前のセーブデータをロードしよう
+{0} não mudou: {1}	{0}は変更されなかった: {1}
+{0} agora tem a placa {1}	{0}のナンバーが{1}になった
+{0} voltou a ser {1}	{0}は{1}に戻った
+{0} virou {1}	{0}は{1}に変わった
+Os seus carros ainda não têm foto própria. Quer tirar agora?	自分の車の写真がまだない。今すぐ撮影する？
+abre o menu	でメニューを開く
+{0} fotos empacotadas	写真{0}枚をまとめた
+Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	セーブ完了。ゲームを閉じ、GD Garageの通知を待ってから開き直すと、変更が適用される
+o save tem algo inesperado	セーブデータに想定外の内容がある
+{0}: placa {1}	{0}: ナンバー {1}
+{0} voltou a ser {1}, placa {2}	{0}は{1}に戻った。ナンバー {2}
+{0} virou {1}, placa {2}	{0}は{1}に変わった。ナンバー {2}
+NÃO mudou: {0} ({1}) [{2}]	変更されなかった: {0} ({1}) [{2}]
+A mudança foi feita, mas não entrou na lista de mudanças do menu ({0}).	変更は完了したが、メニューの変更リストに登録されなかった({0})。
+Já pode abrir o jogo.	もうゲームを開いても大丈夫。
+O save pode ter ficado pela metade. Antes de jogar, copie de volta os arquivos desta pasta:\n{0}\n\nMotivo: {1} ({2})	セーブデータの書き込みが途中で止まった可能性がある。プレイする前に、このフォルダのファイルをコピーして戻そう:\n{0}\n\n理由: {1} ({2})
+Nada foi mudado no seu save.\n\nMotivo: {0} ({1})	セーブデータは何も変更されていない。\n\n理由: {0} ({1})
+nao achei os saves deste emulador	このエミュレーターのセーブデータが見つからない
+o save nao esta no formato esperado	セーブデータの形式が想定と違う
+carro novo nao existe no catalogo	新しい車がカタログにない
+nao consegui gravar um arquivo	ファイルを書き込めなかった
+o backup nao confere	バックアップが一致しない
+o save mudou no meio da troca	交換の途中でセーブデータが変わった
+o jogo foi aberto antes da troca terminar	交換が終わる前にゲームが開かれた
+a conferencia final falhou	最終確認に失敗した
+nao consegui abrir um arquivo	ファイルを開けなかった
+arquivo curto	ファイルが短すぎる
+LZ4 cortado	LZ4が途中で切れている
+LZ4 invalido	LZ4が無効
+LZ4 tamanho errado	LZ4のサイズが違う
+nao e um save do jogo	ゲームのセーブデータではない
+tipo de save desconhecido	不明な種類のセーブデータ
+cabecalho do save danificado	セーブデータのヘッダーが破損
+tamanho do save errado	セーブデータのサイズが違う
+assinatura do save nao confere	セーブデータの署名が一致しない
+preenchimento invalido	パディングが無効
+tamanho interno errado	内部サイズが違う
+conferencia do save novo falhou	新しいセーブデータの確認に失敗
+conteudo do save desconhecido	セーブデータの内容が不明
+save com secoes demais	セーブデータのセクションが多すぎる
+secao fora do lugar	セクションの位置が違う
+JSON cortado	JSONが途中で切れている
+JSON inesperado	想定外のJSON
+parte do save nao encontrada	セーブデータの一部が見つからない
+coluna inesperada	想定外の列
+numero inesperado	想定外の数値
+inventario vazio	インベントリが空
+inventario de outro personagem	別のキャラクターのインベントリ
+formato do inventario mudou	インベントリの形式が変わった
+colunas desiguais	列の数が合わない
+inventario danificado	インベントリが破損
+indice do inventario nao confere	インベントリの索引が一致しない
+ficha sem numero	車両データに番号がない
+ficha sem dados	車両データが空
+catalogo danificado	カタログが破損
+catalogo vazio	カタログが空
+save sem garagem	セーブデータにガレージがない
+a placa so aceita letras sem acento, numeros e espaco	ナンバーに使えるのはアクセントなしの英字、数字、空白のみ
+essa placa o jogo usa como vazia. Escolha outra	そのナンバーはゲームで空欄扱いになる。別のものにしよう
+a placa esta vazia	ナンバーが空
+a placa aceita ate 8 letras	ナンバーは8文字まで
+use so um espaco, no meio da placa	空白はナンバーの中央に1つだけ
+com espaco, sao ate 3 letras de cada lado	空白を入れる場合は左右3文字まで
+rastreamento inesperado	想定外のトラッキング
+este veiculo esta em uso no jogo	この乗り物はゲームで使用中
+este veiculo e o ultimo que voce usou. Dirija outro carro, salve e tente de novo	これは最後に使った乗り物だ。別の車を運転し、セーブしてやり直そう
+este veiculo nao esta mais no save	この乗り物はもうセーブデータにない
+este veiculo mudou no save	セーブデータ内でこの乗り物が変わった
+o veiculo precisa estar guardado numa garagem	乗り物をガレージに保管する必要がある
+garagem inesperada	想定外のガレージ
+a ficha deste veiculo e usada por outro	この乗り物のデータは別の乗り物も使っている
+este veiculo tem algo que nao sei mover	この乗り物には移せない要素がある
+ficha repetida	車両データが重複
+veiculo sem ficha	乗り物に車両データがない
+save sem lista de propriedades	セーブデータに所有物リストがない
+sem numeros livres no inventario	インベントリに空き番号がない
+ficha nova invalida	新しい車両データが無効
+inventario cheio	インベントリがいっぱい
+nao sei mexer na placa deste veiculo	この乗り物のナンバーは変更できない
+conferencia falhou	確認に失敗
+conferencia falhou: outro carro mudou	確認に失敗: 別の車が変わった
+o carro original ainda existe neste save, entao nao ha o que restaurar	元の車はまだこのセーブデータにあり、復元の必要はない
+o carro original guardado esta danificado	保存した元の車のデータが破損している
+nao consegui ler um arquivo	ファイルを読み込めなかった
+a copia gravada nao confere	書き込んだコピーが一致しない
+nao consegui trocar um arquivo	ファイルを置き換えられなかった
+o carro original guardado nao foi encontrado	保存した元の車が見つからない
+nao consegui guardar o carro original, entao ele nao foi trocado	元の車を保存できなかったため、交換しなかった
+Super	スーパーカー
+Esportivos	スポーツカー
+Muscle	マッスルカー
+Cupês	クーペ
+Sedãs	セダン
+SUVs	SUV
+Off-road	オフロード
+Picapes	ピックアップ
+Vans	バン
+Motos	バイク
+Bicicletas	自転車
+Polícia e emergência	警察・緊急車両
+Militares	軍事
+Aviões	飛行機
+Helicópteros	ヘリコプター
+Barcos	ボート
+Caminhões	トラック
+Trabalho e serviço	作業用・サービス
+Reboques	トレーラー
+Outros	その他
+Carros extras	追加の車

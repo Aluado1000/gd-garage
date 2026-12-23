@@ -24,7 +24,8 @@ inline bool finish(IWICImagingFactory* f, IWICBitmapSource* src, float part, con
         if (bag) { PROPBAG2 o{}; wchar_t n[] = L"ImageQuality"; o.pstrName = n; VARIANT v; VariantInit(&v); v.vt = VT_R4; v.fltVal = 0.90f; bag->Write(1, &o, &v); }
         ok = SUCCEEDED(fr->Initialize(bag)) && SUCCEEDED(fr->SetSize(640, 360)) && SUCCEEDED(fr->SetPixelFormat(&pf)) && IsEqualGUID(pf, GUID_WICPixelFormat24bppBGR) && SUCCEEDED(fr->WritePixels(360, 640 * 3, UINT(px.size()), px.data())) && SUCCEEDED(fr->Commit()) && SUCCEEDED(e->Commit());
     }
-    if (!ok || !MoveFileExW(tmp.c_str(), out.c_str(), MOVEFILE_REPLACE_EXISTING)) { DeleteFileW(tmp.c_str()); return false; }
+    bool put = false; for (int i = 0; ok && !put && i < 10; ++i) { put = MoveFileExW(tmp.c_str(), out.c_str(), MOVEFILE_REPLACE_EXISTING) != 0; if (!put) Sleep(30); }
+    if (!put) { DeleteFileW(tmp.c_str()); return false; }
     return true;
 }
 inline bool fromPng(const std::wstring& png, float part, const std::wstring& out) {

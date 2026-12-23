@@ -1,0 +1,36 @@
+name: testes
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      VICEHOOK_SDK: ${{ github.workspace }}/vicehook/SDK
+    steps:
+      # sem isto o Git do Windows troca as quebras de linha e o build.sh nao roda
+      - name: Quebras de linha
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: SDK do ViceHook 0.31.0
+        run: |
+          curl -fsSL --retry 3 -o vicehook.zip https://github.com/0x000NULL/vicehook/releases/download/v0.31.0/ViceHook-0.31.0-windows-x64.zip
+          echo "f28c4b142b94ff1127463a40ebeed7840bb9ad4f5985aed4bb51d05098b0f367 *vicehook.zip" | sha256sum -c -
+          mkdir vicehook && "$SYSTEMROOT/System32/tar.exe" -xf vicehook.zip -C vicehook SDK  # o runner nao tem unzip
+      - name: Compilar
+        run: |
+          g++ --version
+          bash codigo/build.sh
+      - name: Testes
+        run: bash codigo/build.sh testes
+      # o mod roda no vhsim, o simulador do ViceHook, sem o jogo: carrega e abre o menu
+      - name: Abrir o menu no simulador
+        run: bash codigo/build.sh simulador

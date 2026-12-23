@@ -1,0 +1,363 @@
+# GD Garage - 简体中文
+# primeira versão, ainda sem revisão de um falante nativo
+# texto original <TAB> tradução. Não mude o lado esquerdo nem os {0}, {1}...
+Não deu para chamar {0}	无法呼叫 {0}
+{0} não carregou no jogo	{0} 未能在游戏中加载
+O jogo não deixou chamar {0} aqui. Tente num lugar mais aberto	游戏不允许在此处呼叫 {0}。请到更开阔的地方再试
+Cópia de {0} criada	已创建 {0} 的副本
+{0} chegou	{0} 已送达
+sem foto	无照片
+Procurando o trecho mais aberto da pista…	正在寻找跑道上最开阔的路段…
+Indo para a pista do aeroporto…	正在前往机场跑道…
+Esvaziando a pista…	正在清空跑道…
+Voltando para onde você estava…	正在返回您之前的位置…
+Saia do carro antes de tirar as fotos	拍照前请先下车
+Todas as fotos já foram tiradas	所有照片均已拍摄
+Fotos canceladas	已取消拍照
+Não achei um trecho livre na pista. Escolha tirar onde você está	跑道上没有空闲路段。请选择在您所在的位置拍摄
+faltam uns {0} min	还需约 {0} 分钟
+Foto {0} de {1}	照片 {0}/{1}
+{0} para parar	按 {0} 停止
+Respirando um pouco…	稍作休息…
+A câmera não ligou, então nenhuma foto foi tirada	相机未能启动，没有拍摄任何照片
+1 foto nova	1 张新照片
+{0} fotos novas	{0} 张新照片
+{0} não deram certo	{0} 张拍摄失败
+Parei no meio: mande tirar as que faltam para continuar	已中途停止：选择拍摄缺少的照片即可继续
+Tirando a foto nova do seu {0}…	正在为您的 {0} 拍摄新照片…
+Foto nova do seu {0}	您的 {0} 的新照片
+Entre no carro que você quer guardar	请进入您想存放的车
+Indo para {0}…	正在前往 {0}…
+Não achei onde parar em {0}. Você voltou para onde estava	在 {0} 找不到停车的地方。您已回到原来的位置
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado	已到达 {0}。把车开进车库即可存放
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado e {1} vem para a sua mão	已到达 {0}。把车开进车库即可存放，并换乘 {1}
+{0} ainda não é seu de vez. Se sair da garagem pelo menu, o jogo para de guardar ele	{0} 尚未真正归您所有。如果通过菜单将其开出车库，游戏将不再保存它
+Você já está nele	您已经在这辆车里了
+Tem alguém dirigindo {0} agora	现在有人正在驾驶 {0}
+Ainda não sei onde fica a porta da garagem de {0}	尚不清楚 {0} 所在车库的入口位置
+O jogo não marcou onde está {0}. Salve o jogo e tente de novo	游戏没有标记 {0} 的位置。请保存游戏后重试
+{0} está longe. Saia deste carro e chame de novo	{0} 离您很远。请下车后重新呼叫
+Buscando o seu {0}…	正在取回您的 {0}…
+{0} saiu da garagem e chegou, com você dentro	{0} 已从车库送达，您已在车内
+{0} chegou, com você dentro	{0} 已送达，您已在车内
+Achei {0}, mas não consegui entrar nele	已找到 {0}，但无法上车
+{0} não estava onde o último save marcou. Salve o jogo e tente de novo	{0} 不在上次存档标记的位置。请保存游戏后重试
+Entre num carro primeiro	请先上车
+O jogo não tem peças de performance para este veículo	游戏中没有适用于此载具的性能部件
+motor	引擎
+câmbio	变速箱
+turbo	涡轮
+nitro	氮气
+freio esportivo	运动刹车
+O jogo não aceitou as peças neste carro	游戏不接受在这辆车上安装这些部件
+No máximo: {0}	已升至最高：{0}
+No máximo: {0}. Não aceitou: {1}	已升至最高：{0}。无法安装：{1}
+MINHA GARAGEM	我的车库
+CATÁLOGO	目录
+OPÇÕES	选项
+MUDANÇAS	更改
+Fora da garagem	不在车库
+Apreendido	已被扣押
+Garagem	车库
+Estacionado na rua	停在街上
+Colocar na garagem	存入车库
+Você escolhe qual carro quer pegar. O menu leva você até a garagem dele: é só entrar que este carro fica guardado e o outro vem para a sua mão.	选择您想开的车，菜单会带您前往它所在的车库：只要开进去，这辆车就会存好，您将换乘另一辆。
+Performance no talo	性能全满
+Troca as peças do carro pelas melhores que o jogo tem para ele: motor, câmbio, turbo, nitro e disco de freio esportivo. Pintura, rodas e lataria não mudam.	将车辆部件换成游戏中适用于它的最佳部件：引擎、变速箱、涡轮、氮气和运动刹车盘。喷漆、车轮和车身不变。
+Gasolina infinita	无限燃料
+O tanque fica sempre cheio.	油箱始终是满的。
+Carro blindado	车辆无敌
+Batida, tiro e explosão não amassam nem quebram o carro.	碰撞、枪击和爆炸都不会使车辆变形或损坏。
+Conserto automático	自动修理
+Se estragar, conserta sozinho na hora.	一有损坏，立即自动修好。
+Pneus que não furam	防爆轮胎
+Nem com tiro nem com prego.	子弹和钉子都扎不破。
+Potência do motor	引擎功率
+Força do motor. Setas para os lados mudam.	引擎的动力。按左右方向键更改。
+Velocidade final	最高速度
+Quanto a mais o carro corre. Setas para os lados mudam.	车辆额外提升的速度。按左右方向键更改。
+Consertar agora	立即修理
+Deixa o carro novo.	让车辆焕然一新。
+Encher o tanque	加满油箱
+Completa a gasolina.	补满燃料。
+Lavar o carro	清洗车辆
+Tira a sujeira.	去除污垢。
+Desvirar o carro	翻正车辆
+Põe as rodas no chão.	让车轮重新着地。
+Abrir as portas	打开车门
+Abre portas, capô e porta-malas.	打开车门、引擎盖和后备箱。
+Fechar as portas	关闭车门
+Fecha tudo.	全部关上。
+Entrar direto no carro chamado	直接进入呼叫的车
+Ao chamar um carro você já aparece dentro dele.	呼叫车辆时，您会直接出现在车内。
+Só um carro chamado por vez	一次只保留一辆呼叫的车
+Chamar outro tira o anterior da rua.	呼叫另一辆时，前一辆会从街上消失。
+Tirar o carro chamado	移除呼叫的车
+Some com o último carro que você chamou.	移除您最后呼叫的那辆车。
+Tirar as fotos que faltam	拍摄缺少的照片
+Fotografa todos os veículos do catálogo, com os extras. Você escolhe entre a pista do aeroporto e o lugar onde está. Dá para parar no meio e continuar depois.	拍摄目录中的所有载具，包括额外车辆。您可以选择机场跑道或当前位置。可以中途停止，稍后继续。
+Refazer todas as fotos	重拍所有照片
+Tira tudo de novo, por cima das fotos que já existem.	全部重新拍摄，并覆盖已有的照片。
+Fotografar os meus carros	拍摄我的车
+Tira a foto de cada carro seu como ele é, com a pintura e as peças dele.	按现有的喷漆和部件，为您的每辆车拍照。
+Foto nova quando o carro muda	车辆改变后拍新照片
+Depois de sair da oficina ou do Pay 'n' Spray com o carro diferente, tira uma foto rápida dele assim que você parar.	从改装店或喷漆室出来后，如果车辆外观有变，会在您停车时快速拍一张照片。
+Idioma do menu	菜单语言
+Automático usa o idioma do jogo. Setas para os lados mudam.	“自动”会使用游戏的语言。按左右方向键更改。
+Abrir pelo controle	用手柄打开
+Os botões que abrem este menu no controle. Setas para os lados mudam.	在手柄上打开此菜单的按键。按左右方向键更改。
+Registro detalhado	详细日志
+Anota mais coisas no registro do GD Garage. Ligue só para investigar um problema.	在 GD Garage 的日志中记录更多内容。仅在排查问题时开启。
+Juntar os registros	合并日志
+Junta os registros num arquivo só, para mandar a quem cuida do mod. O seu save não vai junto.	将日志合并为一个文件，方便发送给模组维护者。其中不包含您的存档。
+A sua garagem ainda não abriu	您的车库尚未打开
+Este é um carro chamado pelo menu. Só dá para guardar um carro seu	这是通过菜单呼叫的车。只能存放您自己的车
+O seu carro	您的车
+Vaga livre	空车位
+Vaga deste carro	这辆车的车位
+Nenhuma garagem sua neste save	此存档中没有您的车库
+Nenhum veículo guardado neste save	此存档中没有存放的载具
+Pronto: está em {0}	完成：位于 {0}
+O catálogo ainda não abriu	目录尚未打开
+Carro tirado da rua	已将车辆从街上移除
+Nenhum carro para tirar (saia de dentro dele antes)	没有可移除的车（请先下车）
+Carro consertado	车辆已修好
+Tanque cheio	油箱已满
+Carro lavado	车辆已清洗
+Carro desvirado	车辆已翻正
+Portas abertas	车门已打开
+Portas fechadas	车门已关闭
+Não deu para marcar: {0}	无法登记：{0}
+O GDGarage-Aplicar.exe não abriu. Rode ele na pasta GD Garage com o jogo fechado	GDGarage-Aplicar.exe 未能打开。请关闭游戏，然后在 GD Garage 文件夹中运行它
+{0} vai virar {1}. Salve e feche o jogo para aplicar	{0} 将变为 {1}。请保存并关闭游戏以应用更改
+Não consegui ler a ficha do carro original	无法读取原车的数据
+Este veículo não está mais no save	此载具已不在存档中
+{0}: guarde ele numa garagem e salve o jogo antes de restaurar	{0}：恢复之前，请先将其存入车库并保存游戏
+{0} vai voltar a ser {1}. Salve e feche o jogo para aplicar	{0} 将恢复为 {1}。请保存并关闭游戏以应用更改
+{0}: guarde ele numa garagem e salve o jogo antes de mudar a placa	{0}：更改车牌之前，请先将其存入车库并保存游戏
+Placa marcada. Salve e feche o jogo para ela ficar no carro	车牌已登记。请保存并关闭游戏，车牌便会装到车上
+CUIDADO: ele já derrubou o jogo. Salve antes e aperte de novo para continuar	注意：它曾导致游戏崩溃。请先保存，再按一次以继续
+Chamar	呼叫
+Tirar da garagem e chamar	开出车库并呼叫
+Traz o seu carro de verdade até você.	将您的车本身送到您面前。
+O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	车辆会离开车库并来到您身边，车位随之空出。请在任务之外使用。
+Trocar por outro veículo	更换为其他载具
+Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	从目录中选择。新车会停在同一车位，车牌不变。原车会被保留，可在“更改”标签页中恢复。
+Restaurar o carro original	恢复原车
+Volta a ser {0}, com as peças, a pintura e a placa de antes.	恢复为 {0}，包括之前的部件、喷漆和车牌。
+Mudar a placa	更改车牌
+Você escreve a placa e ela é gravada quando você salvar e fechar o jogo.	输入车牌，它会在您保存并关闭游戏后写入。
+Guardar o meu e pegar este	存放我的车并开这辆
+Dentro do seu carro: o menu leva você até a garagem, ele fica guardado e este vem para a sua mão.	请在您自己的车里使用：菜单会带您前往车库，存好您的车，并让您换乘这辆。
+Criar uma cópia	创建副本
+Cria uma cópia dele aqui, só para usar agora. A cópia não fica no save.	在此处创建一个副本，仅供现在使用。副本不会留在存档中。
+Tirar a foto dele	为它拍照
+Fotografa o carro com a pintura e as peças dele.	按现有的喷漆和部件为车辆拍照。
+Cancelado	已取消
+Não deu para cancelar: {0}	无法取消：{0}
+Save: {0}	存档：{0}
+LIGADO	开启
+DESLIGADO	关闭
+Original	原始
+Automático: {0}	自动：{0}
+Você está a pé	您正在步行
+Carro atual	当前车辆
+Lataria	车身
+Motor	引擎
+O carro em que você está	您所在的车
+Abrindo a sua garagem…	正在打开您的车库…
+Não consegui ler: {0}	无法读取：{0}
+Salve o jogo uma vez e aperte {0} para tentar de novo	请保存一次游戏，然后按 {0} 重试
+Nenhuma mudança marcada	没有待处理的更改
+Em Minha garagem, escolha um carro e depois Trocar por outro veículo	在“我的车库”中选择一辆车，然后选择“更换为其他载具”
+JÁ FEITAS	已完成
+APÓS REINICIAR O JOGO	重启游戏后
+vira	将变为
+virou	已变为
+volta a ser	恢复为
+placa nova	新车牌
+placa {0}	车牌 {0}
+Carro original	原车
+Agora é	现在是
+Lugar	地点
+Data	日期
+O original volta para a vaga onde o carro novo está, com as peças, a pintura e a placa de antes. O carro novo sai do save.	原车会回到新车所在的车位，并带有之前的部件、喷漆和车牌。新车将从存档中移除。
+Restaurar original	恢复原车
+no lugar de {0}	取代 {0}
+Agora salve o jogo e feche. A mudança é feita sozinha, com backup antes, e uma janelinha avisa quando terminar.	现在请保存并关闭游戏。系统会先备份，再自动完成更改，结束时会弹出小窗口通知您。
+Cancelar	取消
+Pesquisar	搜索
+Nenhum carro com "{0}"	没有与“{0}”匹配的车
+Categoria	类别
+Modelo	型号
+No lugar de	取代
+Versão especial.	特别版。
+Versão especial. A foto ainda é a do modelo comum.	特别版。照片仍是普通型号的。
+Atenção: já houve relato de o jogo fechar com este veículo.	注意：曾有报告称此载具会导致游戏崩溃。
+O jogo não guarda este tipo em garagem. Pode não caber ou não sair.	游戏不会将此类载具存入车库。它可能放不下或开不出来。
+Trocar {0} por este	将 {0} 换成这辆
+Chamar na rua para experimentar	呼叫到街上试用
+Trocar	更换
+Chamar aqui	呼叫到这里
+Placa nova	新车牌
+Placa	车牌
+Este ainda não é seu de vez: o jogo pode parar de guardar ele quando sair da garagem. Dá para criar uma cópia ou trocar por outro.	这辆车尚未真正归您所有：开出车库后，游戏可能不再保存它。您可以创建副本或更换为其他车。
+Ele está apreendido. Pegue de volta no pátio da polícia.	它已被扣押。请到警方扣押场取回。
+É o seu carro de verdade, o que aparece no mapa. Para trocar ou mudar a placa, guarde ele numa garagem e salve o jogo.	这就是您的车本身，会显示在地图上。要更换车辆或更改车牌，请将其存入车库并保存游戏。
+Você pode chamar, trocar por outro veículo, mudar a placa e mais.	您可以呼叫它、更换为其他载具、更改车牌等。
+A foto é de antes da última mudança.	照片拍摄于上次更改之前。
+A foto é a do modelo de fábrica. Dá para tirar a dele.	照片是原厂型号的。您可以为这辆车拍照。
+Vai virar {0}	将变为 {0}
+Placa nova marcada	新车牌待写入
+Na rua	在街上
+Tem vaga, mas está na rua	有车位，但目前停在街上
+Está guardado	已存放
+O que fazer com ele	要如何处理它
+CONFIRMAR TROCA	确认更换
+na mesma vaga	在同一车位
+A troca acontece quando você salvar e fechar o jogo. Antes dela é feito um backup.	更换会在您保存并关闭游戏后进行。在此之前会先备份。
+Voltar	返回
+ESCREVA A PLACA	输入车牌
+placa atual {0}	当前车牌 {0}
+Até 6 com o emblema no meio, ou 7 e 8 letras seguidas. Só letras e números.	中间带徽标时最多 6 个字符，连续书写可用 7 或 8 个。仅限字母和数字。
+Fica gravada no carro quando você salvar e fechar o jogo.	保存并关闭游戏后，车牌会写入车辆。
+Gravar	确认
+ONDE TIRAR AS FOTOS?	在哪里拍照？
+{0} fotos	{0} 张照片
+AEROPORTO	机场
+Leva você para a pista, tira os carros, aviões e pessoas, e segura a polícia. No fim volta para onde você estava.	带您前往跑道，清除车辆、飞机和行人，并让警察不来干扰。结束后会回到您原来的位置。
+ONDE EU ESTOU	我所在的位置
+Usa o lugar em que você está agora. Escolha um ponto aberto e plano, olhando para o espaço livre.	使用您当前所在的位置。请选择开阔平坦的地点，并面向空旷处。
+Sol e hora são arrumados sozinhos e devolvidos no fim.	阳光和时间会自动调整，并在结束时还原。
+QUAL CARRO VOCÊ QUER PEGAR?	您想开哪辆车？
+{0} fica guardado na vaga do carro que você escolher, e ele vem para a sua mão	{0} 会存放在您所选车辆的车位上，您将换乘所选的车
+Guardar aqui	存放在这里
+Tem mais carros abaixo	下方还有更多车辆
+Você vai junto, dentro do carro, até a porta. Use fora de missão.	您会坐在车里一同到达门口。请在任务之外使用。
+Espaço	空格键
+escrever	输入
+apagar	删除
+espaço	空格
+gravar	确认
+ver resultado	查看结果
+voltar	返回
+Setas	方向键
+mover	移动
+escolher	选择
+opções do carro	车辆选项
+fotografar todos	全部拍摄
+mudar aba	切换标签
+guardar e pegar outro	存车并换乘
+pesquisar	搜索
+refazer foto	重拍照片
+fechar	关闭
+{0} não aparece mais no save. Não salve por cima e carregue um save anterior	{0} 已不在存档中。请勿覆盖存档，并加载更早的存档
+{0} não mudou: {1}	{0} 未更改：{1}
+{0} agora tem a placa {1}	{0} 的车牌现在是 {1}
+{0} voltou a ser {1}	{0} 已恢复为 {1}
+{0} virou {1}	{0} 已变为 {1}
+Os seus carros ainda não têm foto própria. Quer tirar agora?	您的车还没有自己的照片。要现在拍摄吗？
+abre o menu	打开菜单
+{0} fotos empacotadas	已打包 {0} 张照片
+Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	游戏已保存。现在请关闭游戏，等待 GD Garage 的通知，然后重新打开，更改即会生效
+o save tem algo inesperado	存档中有意外内容
+{0}: placa {1}	{0}：车牌 {1}
+{0} voltou a ser {1}, placa {2}	{0} 已恢复为 {1}，车牌 {2}
+{0} virou {1}, placa {2}	{0} 已变为 {1}，车牌 {2}
+NÃO mudou: {0} ({1}) [{2}]	未更改：{0}（{1}）[{2}]
+A mudança foi feita, mas não entrou na lista de mudanças do menu ({0}).	更改已完成，但未能列入菜单的更改列表（{0}）。
+Já pode abrir o jogo.	现在可以打开游戏了。
+O save pode ter ficado pela metade. Antes de jogar, copie de volta os arquivos desta pasta:\n{0}\n\nMotivo: {1} ({2})	存档可能只写入了一半。开始游戏前，请将此文件夹中的文件复制回去：\n{0}\n\n原因：{1}（{2}）
+Nada foi mudado no seu save.\n\nMotivo: {0} ({1})	您的存档没有任何更改。\n\n原因：{0}（{1}）
+nao achei os saves deste emulador	找不到此模拟器的存档
+o save nao esta no formato esperado	存档格式与预期不符
+carro novo nao existe no catalogo	目录中没有这辆新车
+nao consegui gravar um arquivo	无法写入文件
+o backup nao confere	备份不一致
+o save mudou no meio da troca	存档在更换过程中发生了变化
+o jogo foi aberto antes da troca terminar	更换完成前游戏已被打开
+a conferencia final falhou	最终检查失败
+nao consegui abrir um arquivo	无法打开文件
+arquivo curto	文件过短
+LZ4 cortado	LZ4 数据被截断
+LZ4 invalido	LZ4 无效
+LZ4 tamanho errado	LZ4 大小错误
+nao e um save do jogo	不是游戏存档
+tipo de save desconhecido	未知的存档类型
+cabecalho do save danificado	存档文件头损坏
+tamanho do save errado	存档大小错误
+assinatura do save nao confere	存档签名不符
+preenchimento invalido	填充无效
+tamanho interno errado	内部大小错误
+conferencia do save novo falhou	新存档检查失败
+conteudo do save desconhecido	存档内容未知
+save com secoes demais	存档区段过多
+secao fora do lugar	区段位置错误
+JSON cortado	JSON 被截断
+JSON inesperado	意外的 JSON
+parte do save nao encontrada	找不到存档的一部分
+coluna inesperada	意外的列
+numero inesperado	意外的数字
+inventario vazio	物品栏为空
+inventario de outro personagem	其他角色的物品栏
+formato do inventario mudou	物品栏格式已改变
+colunas desiguais	各列长度不一致
+inventario danificado	物品栏损坏
+indice do inventario nao confere	物品栏索引不符
+ficha sem numero	载具记录没有编号
+ficha sem dados	载具记录没有数据
+catalogo danificado	目录损坏
+catalogo vazio	目录为空
+save sem garagem	存档中没有车库
+a placa so aceita letras sem acento, numeros e espaco	车牌仅限不带重音的字母、数字和空格
+essa placa o jogo usa como vazia. Escolha outra	游戏将此车牌视为空白。请另选一个
+a placa esta vazia	车牌为空
+a placa aceita ate 8 letras	车牌最多 8 个字符
+use so um espaco, no meio da placa	只能在车牌中间使用一个空格
+com espaco, sao ate 3 letras de cada lado	有空格时，每侧最多 3 个字符
+rastreamento inesperado	意外的追踪数据
+este veiculo esta em uso no jogo	此载具正在游戏中使用
+este veiculo e o ultimo que voce usou. Dirija outro carro, salve e tente de novo	这是您最后使用的载具。请驾驶另一辆车，保存后重试
+este veiculo nao esta mais no save	此载具已不在存档中
+este veiculo mudou no save	此载具在存档中已发生变化
+o veiculo precisa estar guardado numa garagem	载具必须存放在车库中
+garagem inesperada	意外的车库
+a ficha deste veiculo e usada por outro	此载具的记录被另一载具使用
+este veiculo tem algo que nao sei mover	此载具含有无法转移的内容
+ficha repetida	载具记录重复
+veiculo sem ficha	载具没有记录
+save sem lista de propriedades	存档中没有资产列表
+sem numeros livres no inventario	物品栏没有可用编号
+ficha nova invalida	新载具记录无效
+inventario cheio	物品栏已满
+nao sei mexer na placa deste veiculo	无法更改此载具的车牌
+conferencia falhou	检查失败
+conferencia falhou: outro carro mudou	检查失败：另一辆车发生了变化
+o carro original ainda existe neste save, entao nao ha o que restaurar	原车仍在此存档中，无需恢复
+o carro original guardado esta danificado	保留的原车数据已损坏
+nao consegui ler um arquivo	无法读取文件
+a copia gravada nao confere	写入的副本不一致
+nao consegui trocar um arquivo	无法替换文件
+o carro original guardado nao foi encontrado	找不到保留的原车
+nao consegui guardar o carro original, entao ele nao foi trocado	无法保留原车，因此未进行更换
+Super	超级跑车
+Esportivos	跑车
+Muscle	肌肉车
+Cupês	轿跑车
+Sedãs	轿车
+SUVs	SUV
+Off-road	越野车
+Picapes	皮卡
+Vans	厢型车
+Motos	摩托车
+Bicicletas	自行车
+Polícia e emergência	警车和特种车
+Militares	军用
+Aviões	飞机
+Helicópteros	直升机
+Barcos	船
+Caminhões	卡车
+Trabalho e serviço	工作和服务用车
+Reboques	拖车
+Outros	其他
+Carros extras	额外车辆

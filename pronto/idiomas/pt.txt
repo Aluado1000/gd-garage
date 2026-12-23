@@ -1,0 +1,55 @@
+# GD Garage - Português (Brasil)
+# o menu já é em português: aqui só as mensagens que no código estão sem acento
+# texto original <TAB> tradução. Não mude o lado esquerdo nem os {0}, {1}...
+nao achei os saves deste emulador	não achei os saves deste emulador
+o save nao esta no formato esperado	o save não está no formato esperado
+carro novo nao existe no catalogo	carro novo não existe no catálogo
+nao consegui gravar um arquivo	não consegui gravar um arquivo
+o backup nao confere	o backup não confere
+a conferencia final falhou	a conferência final falhou
+nao consegui abrir um arquivo	não consegui abrir um arquivo
+LZ4 invalido	LZ4 inválido
+nao e um save do jogo	não é um save do jogo
+cabecalho do save danificado	cabeçalho do save danificado
+assinatura do save nao confere	assinatura do save não confere
+preenchimento invalido	preenchimento inválido
+conferencia do save novo falhou	conferência do save novo falhou
+conteudo do save desconhecido	conteúdo do save desconhecido
+save com secoes demais	save com seções demais
+secao fora do lugar	seção fora do lugar
+parte do save nao encontrada	parte do save não encontrada
+numero inesperado	número inesperado
+inventario vazio	inventário vazio
+inventario de outro personagem	inventário de outro personagem
+formato do inventario mudou	formato do inventário mudou
+inventario danificado	inventário danificado
+indice do inventario nao confere	índice do inventário não confere
+ficha sem numero	ficha sem número
+catalogo danificado	catálogo danificado
+catalogo vazio	catálogo vazio
+a placa so aceita letras sem acento, numeros e espaco	a placa só aceita letras sem acento, números e espaço
+a placa esta vazia	a placa está vazia
+a placa aceita ate 8 letras	a placa aceita até 8 letras
+use so um espaco, no meio da placa	use só um espaço, no meio da placa
+com espaco, sao ate 3 letras de cada lado	com espaço, são até 3 letras de cada lado
+este veiculo esta em uso no jogo	este veículo está em uso no jogo
+este veiculo e o ultimo que voce usou. Dirija outro carro, salve e tente de novo	este veículo é o último que você usou. Dirija outro carro, salve e tente de novo
+este veiculo nao esta mais no save	este veículo não está mais no save
+este veiculo mudou no save	este veículo mudou no save
+o veiculo precisa estar guardado numa garagem	o veículo precisa estar guardado numa garagem
+a ficha deste veiculo e usada por outro	a ficha deste veículo é usada por outro
+este veiculo tem algo que nao sei mover	este veículo tem algo que não sei mover
+veiculo sem ficha	veículo sem ficha
+sem numeros livres no inventario	sem números livres no inventário
+ficha nova invalida	ficha nova inválida
+inventario cheio	inventário cheio
+nao sei mexer na placa deste veiculo	não sei mexer na placa deste veículo
+conferencia falhou	conferência falhou
+conferencia falhou: outro carro mudou	conferência falhou: outro carro mudou
+o carro original ainda existe neste save, entao nao ha o que restaurar	o carro original ainda existe neste save, então não há o que restaurar
+o carro original guardado esta danificado	o carro original guardado está danificado
+nao consegui ler um arquivo	não consegui ler um arquivo
+a copia gravada nao confere	a cópia gravada não confere
+nao consegui trocar um arquivo	não consegui trocar um arquivo
+o carro original guardado nao foi encontrado	o carro original guardado não foi encontrado
+nao consegui guardar o carro original, entao ele nao foi trocado	não consegui guardar o carro original, então ele não foi trocado

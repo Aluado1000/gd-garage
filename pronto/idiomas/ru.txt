@@ -1,0 +1,363 @@
+# GD Garage - Русский
+# primeira versão, ainda sem revisão de um falante nativo
+# texto original <TAB> tradução. Não mude o lado esquerdo nem os {0}, {1}...
+Não deu para chamar {0}	Не удалось вызвать: {0}
+{0} não carregou no jogo	Не удалось загрузить в игре: {0}
+O jogo não deixou chamar {0} aqui. Tente num lugar mais aberto	Игра не дает вызвать здесь {0}. Попробуйте на более открытом месте
+Cópia de {0} criada	Создана копия: {0}
+{0} chegou	{0} уже здесь
+sem foto	нет фото
+Procurando o trecho mais aberto da pista…	Поиск самого свободного участка полосы…
+Indo para a pista do aeroporto…	Перемещение на взлетную полосу…
+Esvaziando a pista…	Освобождаем полосу…
+Voltando para onde você estava…	Возвращаем вас на прежнее место…
+Saia do carro antes de tirar as fotos	Выйдите из машины, прежде чем делать фото
+Todas as fotos já foram tiradas	Все фото уже сделаны
+Fotos canceladas	Съемка отменена
+Não achei um trecho livre na pista. Escolha tirar onde você está	На полосе нет свободного участка. Выберите съемку там, где вы стоите
+faltam uns {0} min	осталось около {0} мин
+Foto {0} de {1}	Фото {0} из {1}
+{0} para parar	{0} – остановить
+Respirando um pouco…	Небольшая пауза…
+A câmera não ligou, então nenhuma foto foi tirada	Камера не включилась, поэтому ни одного фото не сделано
+1 foto nova	1 новое фото
+{0} fotos novas	Новых фото: {0}
+{0} não deram certo	Не получилось: {0}
+Parei no meio: mande tirar as que faltam para continuar	Съемка прервана: чтобы продолжить, запустите съемку недостающих фото
+Tirando a foto nova do seu {0}…	Делаем новое фото вашей машины: {0}…
+Foto nova do seu {0}	Новое фото вашей машины: {0}
+Entre no carro que você quer guardar	Сядьте в машину, которую хотите поставить в гараж
+Indo para {0}…	Место назначения: {0}…
+Não achei onde parar em {0}. Você voltou para onde estava	Негде остановиться: {0}. Вы вернулись на прежнее место
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado	Вы на месте: {0}. Заезжайте в гараж, и машина останется там
+Chegou em {0}. Entre com o carro na garagem: ele fica guardado e {1} vem para a sua mão	Вы на месте: {0}. Заезжайте в гараж: машина останется там, а вы получите {1}
+{0} ainda não é seu de vez. Se sair da garagem pelo menu, o jogo para de guardar ele	{0} пока не ваша собственность. Если забрать машину из гаража через меню, игра перестанет ее хранить
+Você já está nele	Вы уже в этой машине
+Tem alguém dirigindo {0} agora	Сейчас за рулем {0} кто-то другой
+Ainda não sei onde fica a porta da garagem de {0}	Пока неизвестно, где ворота гаража для {0}
+O jogo não marcou onde está {0}. Salve o jogo e tente de novo	Игра не отметила, где находится {0}. Сохраните игру и попробуйте снова
+{0} está longe. Saia deste carro e chame de novo	{0} далеко отсюда. Выйдите из этой машины и вызовите снова
+Buscando o seu {0}…	Доставляем вашу машину: {0}…
+{0} saiu da garagem e chegou, com você dentro	{0} уже не в гараже, и вы внутри
+{0} chegou, com você dentro	{0} уже здесь, и вы внутри
+Achei {0}, mas não consegui entrar nele	{0} на месте, но сесть внутрь не удалось
+{0} não estava onde o último save marcou. Salve o jogo e tente de novo	{0} не там, где указано в последнем сохранении. Сохраните игру и попробуйте снова
+Entre num carro primeiro	Сначала сядьте в машину
+O jogo não tem peças de performance para este veículo	В игре нет деталей для улучшения этого транспорта
+motor	двигатель
+câmbio	трансмиссия
+turbo	турбо
+nitro	закись азота
+freio esportivo	спортивные тормоза
+O jogo não aceitou as peças neste carro	Игра не приняла детали для этой машины
+No máximo: {0}	На максимуме: {0}
+No máximo: {0}. Não aceitou: {1}	На максимуме: {0}. Не принято: {1}
+MINHA GARAGEM	МОЙ ГАРАЖ
+CATÁLOGO	КАТАЛОГ
+OPÇÕES	ПАРАМЕТРЫ
+MUDANÇAS	ИЗМЕНЕНИЯ
+Fora da garagem	Не в гараже
+Apreendido	На штрафстоянке
+Garagem	Гараж
+Estacionado na rua	На улице
+Colocar na garagem	Поставить в гараж
+Você escolhe qual carro quer pegar. O menu leva você até a garagem dele: é só entrar que este carro fica guardado e o outro vem para a sua mão.	Вы выбираете, какую машину забрать. Меню перенесет вас к ее гаражу: просто заезжайте, и эта машина останется там, а вы получите другую.
+Performance no talo	Максимум мощности
+Troca as peças do carro pelas melhores que o jogo tem para ele: motor, câmbio, turbo, nitro e disco de freio esportivo. Pintura, rodas e lataria não mudam.	Ставит на машину лучшие детали, какие есть для нее в игре: двигатель, трансмиссию, турбо, закись азота и спортивные тормозные диски. Краска, колеса и кузов не меняются.
+Gasolina infinita	Бесконечный бензин
+O tanque fica sempre cheio.	Бак всегда полон.
+Carro blindado	Неуязвимая машина
+Batida, tiro e explosão não amassam nem quebram o carro.	Удары, пули и взрывы не мнут и не ломают машину.
+Conserto automático	Авторемонт
+Se estragar, conserta sozinho na hora.	Любая поломка чинится сразу же.
+Pneus que não furam	Непробиваемые шины
+Nem com tiro nem com prego.	Не боятся ни пуль, ни шипов.
+Potência do motor	Мощность двигателя
+Força do motor. Setas para os lados mudam.	Сила двигателя. Меняется стрелками вбок.
+Velocidade final	Максимальная скорость
+Quanto a mais o carro corre. Setas para os lados mudam.	Насколько быстрее едет машина. Меняется стрелками вбок.
+Consertar agora	Починить сейчас
+Deixa o carro novo.	Машина будет как новая.
+Encher o tanque	Заправить бак
+Completa a gasolina.	Заливает полный бак.
+Lavar o carro	Помыть машину
+Tira a sujeira.	Убирает грязь.
+Desvirar o carro	Поставить на колеса
+Põe as rodas no chão.	Ставит машину на землю.
+Abrir as portas	Открыть двери
+Abre portas, capô e porta-malas.	Открывает двери, капот и багажник.
+Fechar as portas	Закрыть двери
+Fecha tudo.	Закрывает все.
+Entrar direto no carro chamado	Сразу садиться в вызванную машину
+Ao chamar um carro você já aparece dentro dele.	При вызове машины вы сразу окажетесь внутри.
+Só um carro chamado por vez	Только одна вызванная машина
+Chamar outro tira o anterior da rua.	Новый вызов убирает предыдущую машину с улицы.
+Tirar o carro chamado	Убрать вызванную машину
+Some com o último carro que você chamou.	Убирает последнюю вызванную вами машину.
+Tirar as fotos que faltam	Сделать недостающие фото
+Fotografa todos os veículos do catálogo, com os extras. Você escolhe entre a pista do aeroporto e o lugar onde está. Dá para parar no meio e continuar depois.	Снимает весь транспорт из каталога, включая дополнительный. Можно выбрать взлетную полосу аэропорта или место, где вы стоите. Съемку можно прервать и продолжить позже.
+Refazer todas as fotos	Переснять все фото
+Tira tudo de novo, por cima das fotos que já existem.	Снимает все заново, заменяя уже сделанные фото.
+Fotografar os meus carros	Сфотографировать мои машины
+Tira a foto de cada carro seu como ele é, com a pintura e as peças dele.	Снимает каждую вашу машину такой, какая она есть, с ее краской и деталями.
+Foto nova quando o carro muda	Новое фото при изменении машины
+Depois de sair da oficina ou do Pay 'n' Spray com o carro diferente, tira uma foto rápida dele assim que você parar.	Если машина изменилась в автомастерской или Pay 'n' Spray, мод быстро сфотографирует ее, как только вы остановитесь.
+Idioma do menu	Язык меню
+Automático usa o idioma do jogo. Setas para os lados mudam.	«Авто» – это язык игры. Меняется стрелками вбок.
+Abrir pelo controle	Открытие с геймпада
+Os botões que abrem este menu no controle. Setas para os lados mudam.	Кнопки геймпада, открывающие это меню. Меняется стрелками вбок.
+Registro detalhado	Подробный журнал
+Anota mais coisas no registro do GD Garage. Ligue só para investigar um problema.	Пишет больше данных в журнал GD Garage. Включайте, только чтобы разобраться с проблемой.
+Juntar os registros	Объединить журналы
+Junta os registros num arquivo só, para mandar a quem cuida do mod. O seu save não vai junto.	Собирает журналы в один файл, чтобы отправить его автору мода. Ваше сохранение туда не входит.
+A sua garagem ainda não abriu	Ваш гараж еще не загрузился
+Este é um carro chamado pelo menu. Só dá para guardar um carro seu	Эта машина вызвана через меню. В гараж можно ставить только свою
+O seu carro	Ваша машина
+Vaga livre	Свободное место
+Vaga deste carro	Место этой машины
+Nenhuma garagem sua neste save	В этом сохранении у вас нет гаражей
+Nenhum veículo guardado neste save	В этом сохранении нет транспорта в гаражах
+Pronto: está em {0}	Готово. Место: {0}
+O catálogo ainda não abriu	Каталог еще не загрузился
+Carro tirado da rua	Машина убрана с улицы
+Nenhum carro para tirar (saia de dentro dele antes)	Нет машины, которую можно убрать (сначала выйдите из нее)
+Carro consertado	Машина отремонтирована
+Tanque cheio	Бак полон
+Carro lavado	Машина вымыта
+Carro desvirado	Машина стоит на колесах
+Portas abertas	Двери открыты
+Portas fechadas	Двери закрыты
+Não deu para marcar: {0}	Не удалось запланировать: {0}
+O GDGarage-Aplicar.exe não abriu. Rode ele na pasta GD Garage com o jogo fechado	GDGarage-Aplicar.exe не запустился. Закройте игру и откройте его в папке GD Garage
+{0} vai virar {1}. Salve e feche o jogo para aplicar	Замена: {0} на {1}. Сохраните и закройте игру, чтобы применить
+Não consegui ler a ficha do carro original	Не удалось прочитать данные исходной машины
+Este veículo não está mais no save	Этого транспорта больше нет в сохранении
+{0}: guarde ele numa garagem e salve o jogo antes de restaurar	{0}: чтобы восстановить, поставьте машину в гараж и сохраните игру
+{0} vai voltar a ser {1}. Salve e feche o jogo para aplicar	Вместо {0} вернется {1}. Сохраните и закройте игру, чтобы применить
+{0}: guarde ele numa garagem e salve o jogo antes de mudar a placa	{0}: чтобы сменить номер, поставьте машину в гараж и сохраните игру
+Placa marcada. Salve e feche o jogo para ela ficar no carro	Номер запланирован. Сохраните и закройте игру, чтобы он появился
+CUIDADO: ele já derrubou o jogo. Salve antes e aperte de novo para continuar	ОСТОРОЖНО: из-за этого транспорта игра уже вылетала. Сохранитесь и нажмите еще раз, чтобы продолжить
+Chamar	Вызвать
+Tirar da garagem e chamar	Забрать из гаража и вызвать
+Traz o seu carro de verdade até você.	Доставляет к вам вашу настоящую машину.
+O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	Машина покидает гараж, место освобождается, и она появляется рядом с вами. Используйте вне миссий.
+Trocar por outro veículo	Заменить на другой транспорт
+Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	Выберите в каталоге. Новая машина займет то же место и получит тот же номер. Исходная сохраняется, ее можно восстановить на вкладке «Изменения».
+Restaurar o carro original	Восстановить исходную машину
+Volta a ser {0}, com as peças, a pintura e a placa de antes.	Снова будет {0}, с прежними деталями, краской и номером.
+Mudar a placa	Сменить номер
+Você escreve a placa e ela é gravada quando você salvar e fechar o jogo.	Вы вводите номер, и он появится, когда вы сохраните и закроете игру.
+Guardar o meu e pegar este	Оставить свою и взять эту
+Dentro do seu carro: o menu leva você até a garagem, ele fica guardado e este vem para a sua mão.	Если вы в своей машине: меню перенесет вас к гаражу, она останется там, а вы получите эту.
+Criar uma cópia	Создать копию
+Cria uma cópia dele aqui, só para usar agora. A cópia não fica no save.	Создает здесь копию машины только на этот раз. Копия не попадет в сохранение.
+Tirar a foto dele	Сфотографировать
+Fotografa o carro com a pintura e as peças dele.	Снимает машину с ее краской и деталями.
+Cancelado	Отменено
+Não deu para cancelar: {0}	Не удалось отменить: {0}
+Save: {0}	Сохранение: {0}
+LIGADO	ВКЛ.
+DESLIGADO	ВЫКЛ.
+Original	Исходная
+Automático: {0}	Авто: {0}
+Você está a pé	Вы идете пешком
+Carro atual	Текущая машина
+Lataria	Кузов
+Motor	Двигатель
+O carro em que você está	Машина, в которой вы сидите
+Abrindo a sua garagem…	Загружаем ваш гараж…
+Não consegui ler: {0}	Не удалось прочитать: {0}
+Salve o jogo uma vez e aperte {0} para tentar de novo	Сохраните игру и нажмите {0}, чтобы попробовать снова
+Nenhuma mudança marcada	Нет запланированных изменений
+Em Minha garagem, escolha um carro e depois Trocar por outro veículo	Во вкладке «Мой гараж» выберите машину, затем «Заменить на другой транспорт»
+JÁ FEITAS	ВЫПОЛНЕНО
+APÓS REINICIAR O JOGO	ПОСЛЕ ПЕРЕЗАПУСКА ИГРЫ
+vira	станет
+virou	теперь
+volta a ser	снова
+placa nova	новый номер
+placa {0}	номер {0}
+Carro original	Исходная машина
+Agora é	Теперь это
+Lugar	Место
+Data	Дата
+O original volta para a vaga onde o carro novo está, com as peças, a pintura e a placa de antes. O carro novo sai do save.	Исходная машина вернется на место новой, с прежними деталями, краской и номером. Новая машина исчезнет из сохранения.
+Restaurar original	Восстановить исходную
+no lugar de {0}	вместо {0}
+Agora salve o jogo e feche. A mudança é feita sozinha, com backup antes, e uma janelinha avisa quando terminar.	Теперь сохраните игру и закройте ее. Изменение выполнится само, после резервного копирования, а по окончании появится окошко.
+Cancelar	Отмена
+Pesquisar	Поиск
+Nenhum carro com "{0}"	Нет машин по запросу «{0}»
+Categoria	Категория
+Modelo	Модель
+No lugar de	Вместо
+Versão especial.	Особая версия.
+Versão especial. A foto ainda é a do modelo comum.	Особая версия. На фото пока обычная модель.
+Atenção: já houve relato de o jogo fechar com este veículo.	Внимание: сообщалось о вылетах игры с этим транспортом.
+O jogo não guarda este tipo em garagem. Pode não caber ou não sair.	Игра не хранит такой транспорт в гараже. Он может не поместиться или не выехать.
+Trocar {0} por este	Заменить {0} на этот транспорт
+Chamar na rua para experimentar	Вызвать на улицу и испытать
+Trocar	Заменить
+Chamar aqui	Вызвать сюда
+Placa nova	Новый номер
+Placa	Номер
+Este ainda não é seu de vez: o jogo pode parar de guardar ele quando sair da garagem. Dá para criar uma cópia ou trocar por outro.	Эта машина пока не ваша собственность: игра может перестать ее хранить, когда она покинет гараж. Можно создать копию или заменить на другую.
+Ele está apreendido. Pegue de volta no pátio da polícia.	Машина на штрафстоянке. Заберите ее оттуда.
+É o seu carro de verdade, o que aparece no mapa. Para trocar ou mudar a placa, guarde ele numa garagem e salve o jogo.	Это ваша настоящая машина, та, что видна на карте. Чтобы заменить ее или сменить номер, поставьте ее в гараж и сохраните игру.
+Você pode chamar, trocar por outro veículo, mudar a placa e mais.	Можно вызвать, заменить на другой транспорт, сменить номер и не только.
+A foto é de antes da última mudança.	Фото сделано до последнего изменения.
+A foto é a do modelo de fábrica. Dá para tirar a dele.	На фото заводская модель. Можно снять саму машину.
+Vai virar {0}	Станет: {0}
+Placa nova marcada	Новый номер запланирован
+Na rua	На улице
+Tem vaga, mas está na rua	Место есть, но машина на улице
+Está guardado	Стоит в гараже
+O que fazer com ele	Что сделать с машиной
+CONFIRMAR TROCA	ПОДТВЕРДИТЕ ЗАМЕНУ
+na mesma vaga	на том же месте
+A troca acontece quando você salvar e fechar o jogo. Antes dela é feito um backup.	Замена произойдет, когда вы сохраните и закроете игру. Перед ней создается резервная копия.
+Voltar	Назад
+ESCREVA A PLACA	ВВЕДИТЕ НОМЕР
+placa atual {0}	текущий номер {0}
+Até 6 com o emblema no meio, ou 7 e 8 letras seguidas. Só letras e números.	До 6 знаков с эмблемой посередине или 7–8 знаков подряд. Только буквы и цифры.
+Fica gravada no carro quando você salvar e fechar o jogo.	Появится на машине, когда вы сохраните и закроете игру.
+Gravar	Готово
+ONDE TIRAR AS FOTOS?	ГДЕ ДЕЛАТЬ ФОТО?
+{0} fotos	Фото: {0}
+AEROPORTO	АЭРОПОРТ
+Leva você para a pista, tira os carros, aviões e pessoas, e segura a polícia. No fim volta para onde você estava.	Переносит вас на взлетную полосу, убирает машины, самолеты и людей и сдерживает полицию. В конце вы вернетесь на прежнее место.
+ONDE EU ESTOU	ТАМ, ГДЕ Я СТОЮ
+Usa o lugar em que você está agora. Escolha um ponto aberto e plano, olhando para o espaço livre.	Съемка там, где вы сейчас. Выберите открытое и ровное место и смотрите в сторону свободного пространства.
+Sol e hora são arrumados sozinhos e devolvidos no fim.	Солнце и время настроятся сами, а в конце вернутся обратно.
+QUAL CARRO VOCÊ QUER PEGAR?	КАКУЮ МАШИНУ ЗАБРАТЬ?
+{0} fica guardado na vaga do carro que você escolher, e ele vem para a sua mão	{0} займет место выбранной машины, а вы получите ее
+Guardar aqui	Поставить сюда
+Tem mais carros abaixo	Ниже есть еще машины
+Você vai junto, dentro do carro, até a porta. Use fora de missão.	Вы переместитесь вместе с машиной прямо к воротам. Используйте вне миссий.
+Espaço	Пробел
+escrever	ввод
+apagar	стереть
+espaço	пробел
+gravar	готово
+ver resultado	результат
+voltar	назад
+Setas	Стрелки
+mover	двигать
+escolher	выбрать
+opções do carro	действия с машиной
+fotografar todos	снять все
+mudar aba	вкладка
+guardar e pegar outro	оставить и взять другую
+pesquisar	поиск
+refazer foto	переснять
+fechar	закрыть
+{0} não aparece mais no save. Não salve por cima e carregue um save anterior	{0} больше нет в сохранении. Не перезаписывайте его и загрузите более раннее
+{0} não mudou: {1}	{0} без изменений: {1}
+{0} agora tem a placa {1}	{0} теперь с номером {1}
+{0} voltou a ser {1}	{0} – снова {1}
+{0} virou {1}	{0} – теперь {1}
+Os seus carros ainda não têm foto própria. Quer tirar agora?	У ваших машин еще нет своих фото. Сделать сейчас?
+abre o menu	открыть меню
+{0} fotos empacotadas	Упаковано фото: {0}
+Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	Игра сохранена. Теперь закройте ее, дождитесь сообщения GD Garage и запустите снова, чтобы изменение вступило в силу
+o save tem algo inesperado	в сохранении есть что-то неожиданное
+{0}: placa {1}	{0}: номер {1}
+{0} voltou a ser {1}, placa {2}	{0} – снова {1}, номер {2}
+{0} virou {1}, placa {2}	{0} – теперь {1}, номер {2}
+NÃO mudou: {0} ({1}) [{2}]	НЕ изменено: {0} ({1}) [{2}]
+A mudança foi feita, mas não entrou na lista de mudanças do menu ({0}).	Изменение выполнено, но не попало в список изменений в меню ({0}).
+Já pode abrir o jogo.	Можно запускать игру.
+O save pode ter ficado pela metade. Antes de jogar, copie de volta os arquivos desta pasta:\n{0}\n\nMotivo: {1} ({2})	Сохранение могло измениться лишь частично. Прежде чем играть, скопируйте обратно файлы из этой папки:\n{0}\n\nПричина: {1} ({2})
+Nada foi mudado no seu save.\n\nMotivo: {0} ({1})	В вашем сохранении ничего не изменено.\n\nПричина: {0} ({1})
+nao achei os saves deste emulador	сохранения этого эмулятора не найдены
+o save nao esta no formato esperado	неожиданный формат сохранения
+carro novo nao existe no catalogo	новой машины нет в каталоге
+nao consegui gravar um arquivo	не удалось записать файл
+o backup nao confere	резервная копия не совпадает
+o save mudou no meio da troca	сохранение изменилось во время замены
+o jogo foi aberto antes da troca terminar	игра была запущена до конца замены
+a conferencia final falhou	итоговая проверка не пройдена
+nao consegui abrir um arquivo	не удалось открыть файл
+arquivo curto	файл слишком короткий
+LZ4 cortado	данные LZ4 обрезаны
+LZ4 invalido	неверные данные LZ4
+LZ4 tamanho errado	неверный размер LZ4
+nao e um save do jogo	это не сохранение игры
+tipo de save desconhecido	неизвестный тип сохранения
+cabecalho do save danificado	заголовок сохранения поврежден
+tamanho do save errado	неверный размер сохранения
+assinatura do save nao confere	подпись сохранения не совпадает
+preenchimento invalido	неверное заполнение
+tamanho interno errado	неверный внутренний размер
+conferencia do save novo falhou	новое сохранение не прошло проверку
+conteudo do save desconhecido	неизвестное содержимое сохранения
+save com secoes demais	слишком много разделов в сохранении
+secao fora do lugar	раздел не на своем месте
+JSON cortado	JSON обрезан
+JSON inesperado	неожиданный JSON
+parte do save nao encontrada	часть сохранения не найдена
+coluna inesperada	неожиданный столбец
+numero inesperado	неожиданное число
+inventario vazio	инвентарь пуст
+inventario de outro personagem	инвентарь другого персонажа
+formato do inventario mudou	формат инвентаря изменился
+colunas desiguais	столбцы разной длины
+inventario danificado	инвентарь поврежден
+indice do inventario nao confere	индекс инвентаря не совпадает
+ficha sem numero	запись транспорта без номера
+ficha sem dados	запись транспорта без данных
+catalogo danificado	каталог поврежден
+catalogo vazio	каталог пуст
+save sem garagem	в сохранении нет гаража
+a placa so aceita letras sem acento, numeros e espaco	в номере допустимы только буквы без диакритики, цифры и пробел
+essa placa o jogo usa como vazia. Escolha outra	такой номер игра считает пустым. Выберите другой
+a placa esta vazia	номер пуст
+a placa aceita ate 8 letras	в номере может быть до 8 знаков
+use so um espaco, no meio da placa	только один пробел, в середине номера
+com espaco, sao ate 3 letras de cada lado	с пробелом – до 3 знаков с каждой стороны
+rastreamento inesperado	неожиданные данные отслеживания
+este veiculo esta em uso no jogo	этот транспорт сейчас используется в игре
+este veiculo e o ultimo que voce usou. Dirija outro carro, salve e tente de novo	это последний транспорт, на котором вы ездили. Прокатитесь на другой машине, сохраните игру и попробуйте снова
+este veiculo nao esta mais no save	этого транспорта больше нет в сохранении
+este veiculo mudou no save	этот транспорт изменился в сохранении
+o veiculo precisa estar guardado numa garagem	транспорт должен стоять в гараже
+garagem inesperada	неожиданный гараж
+a ficha deste veiculo e usada por outro	запись этого транспорта использует другой
+este veiculo tem algo que nao sei mover	в этом транспорте есть то, что мод не умеет переносить
+ficha repetida	повтор записи транспорта
+veiculo sem ficha	у транспорта нет записи
+save sem lista de propriedades	в сохранении нет списка недвижимости
+sem numeros livres no inventario	в инвентаре нет свободных номеров
+ficha nova invalida	новая запись транспорта неверна
+inventario cheio	инвентарь полон
+nao sei mexer na placa deste veiculo	мод не умеет менять номер этого транспорта
+conferencia falhou	проверка не пройдена
+conferencia falhou: outro carro mudou	проверка не пройдена: изменилась другая машина
+o carro original ainda existe neste save, entao nao ha o que restaurar	исходная машина еще есть в этом сохранении, восстанавливать нечего
+o carro original guardado esta danificado	сохраненная исходная машина повреждена
+nao consegui ler um arquivo	не удалось прочитать файл
+a copia gravada nao confere	записанная копия не совпадает
+nao consegui trocar um arquivo	не удалось заменить файл
+o carro original guardado nao foi encontrado	сохраненная исходная машина не найдена
+nao consegui guardar o carro original, entao ele nao foi trocado	не удалось сохранить исходную машину, поэтому замена не выполнена
+Super	Суперкары
+Esportivos	Спорткары
+Muscle	Маслкары
+Cupês	Купе
+Sedãs	Седаны
+SUVs	Внедорожники
+Off-road	Вездеходы
+Picapes	Пикапы
+Vans	Фургоны
+Motos	Мотоциклы
+Bicicletas	Велосипеды
+Polícia e emergência	Полиция и экстренные службы
+Militares	Военные
+Aviões	Самолеты
+Helicópteros	Вертолеты
+Barcos	Катера
+Caminhões	Грузовики
+Trabalho e serviço	Рабочие и служебные
+Reboques	Трейлеры
+Outros	Другие
+Carros extras	Дополнительные машины

@@ -1,5 +1,28 @@
 # Versões do GD Garage
 
+## 1.7.0 (23/12/2026)
+**Adicionado**
+- Chamar um carro que está na garagem: ele sai da vaga e vem até você.
+- Restaurar o carro original depois de uma troca, com as peças, a pintura e a placa de antes. Fica na aba Mudanças.
+- Foto de cada carro seu como ele é. Depois de sair da oficina com o carro diferente, a foto nova é tirada sozinha quando você para.
+- Aviso quando o jogo é salvo com uma mudança marcada, e um aviso para cada mudança na primeira vez que o jogo abre depois dela.
+- 13 idiomas: os mesmos do jogo, com o do jogo como padrão. As traduções ainda precisam da revisão de quem fala cada língua.
+- Botão em Minha garagem para fotografar todos os seus carros (R no teclado, Y no controle).
+- Controle para tudo: abrir o menu (RB + ↓, dá para mudar), escrever placa e pesquisar com um teclado na tela.
+- Registro próprio, em `GD Garage/logs`, com um código para cada falha e a opção de juntar tudo num arquivo.
+- Testes automáticos do save, das trocas, dos idiomas e das fotos, rodados pelo GitHub Actions.
+
+**Mudou**
+- Minha garagem e Chamar meu carro viraram uma aba só.
+- O jogo fica parado com o menu aberto, e o menu também abre na tela de pausa e no mapa. Fechar o menu volta para o jogo.
+- As teclas mostradas na tela mudam entre teclado e controle conforme o que você usa.
+
+**Corrigido**
+- Refazer uma foto que já apareceu no menu não funcionava, porque o arquivo antigo estava em uso.
+- Um carro novo podia receber o mesmo número do carro que saiu do save.
+- Se uma mudança era recusada e a gravação falhava depois, todas as mudanças marcadas se perdiam.
+- Com a janela de resultado ainda aberta, a troca seguinte não era feita.
+
 ## 1.6.0 (23/12/2026)
 **Adicionado**
 - Suporte ao Larp More Better, com o mesmo arquivo do VODKA. Cada um usa só o próprio save.
