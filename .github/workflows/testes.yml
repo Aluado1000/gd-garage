@@ -24,7 +24,7 @@ jobs:
         run: |
           curl -fsSL --retry 3 -o vicehook.zip https://github.com/0x000NULL/vicehook/releases/download/v0.31.0/ViceHook-0.31.0-windows-x64.zip
           echo "f28c4b142b94ff1127463a40ebeed7840bb9ad4f5985aed4bb51d05098b0f367 *vicehook.zip" | sha256sum -c -
-          unzip -q vicehook.zip 'SDK/*' -d vicehook
+          mkdir vicehook && "$SYSTEMROOT/System32/tar.exe" -xf vicehook.zip -C vicehook SDK  # o runner nao tem unzip
       - name: Compilar
         run: |
           g++ --version
