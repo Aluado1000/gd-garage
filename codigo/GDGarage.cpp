@@ -3,6 +3,7 @@
 #include "saves.hpp"
 #include "spawn/kerosene.h"
 #include "foto.hpp"
+#include "pacote.hpp"
 #include <atomic>
 #include <functional>
 #include <memory>
@@ -194,6 +195,7 @@ int photo(const std::string& m) {  // m: "opcao/modelo"; a foto do estudio prime
 void forget(const std::string& id) { for (auto i = tex.begin(); i != tex.end();) if (i->first.compare(0, id.size() + 1, id + "/") == 0) { if (i->second >= 0) releaseTexture(i->second); i = tex.erase(i); } else ++i; }
 std::string of(const gd::Car& c) { return c.id + "/" + c.model; }
 std::string ofModel(uint32_t h, const std::string& m) { return m.empty() ? "" : "m" + gd::hex8(h) + "/" + m; }
+std::string ofName(const std::string& m) { if (g_data) for (auto& q : g_data->cat.models) if (q.second.first == m) return ofModel(q.first, m); return "/" + m; }
 std::string ofPend(const std::string& car, const std::string& m) { return car + "/" + m; }
 void pic(const std::string& m, float x, float y, float w) {  // 16:9
     const float h = w * asp * 9 / 16; const int t = photo(m);
@@ -557,8 +559,8 @@ static void draw() {
     else if (!g_data->error.empty()) { txt("N\u00E3o consegui ler: " + g_data->error, 0.5f, 0.46f, 0.026f, kText, Bold, 1); txt("Salve o jogo uma vez e aperte Enter para tentar de novo", 0.5f, 0.50f, 0.020f, kDim, Semi, 1); }
     else if (g_tab == TPend) {
         if (g_pend.empty()) { txt("Nenhuma mudan\u00E7a marcada", 0.5f, 0.44f, 0.034f, kText, Bold, 1); txt("V\u00E1 em Minha garagem, escolha um ve\u00EDculo e depois o carro novo", 0.5f, 0.49f, 0.021f, kDim, Semi, 1); }
-        else { for (int i = 0; i < int(g_pend.size()) && i < 6; ++i) { auto& p = g_pend[size_t(i)]; const float ry = y + 0.112f * i, pw = 0.085f; const bool on = i == g_sel; if (on) hot(0.0472f, ry - 0.005f, 0.6456f, 0.110f, 0.013f); box(0.05f, ry, 0.64f, 0.100f, 0x2A1C42FF, 0.010f); pic(p.oldModel.empty() ? "" : "x/" + p.oldModel, 0.056f, ry + (0.100f - pw * asp * 9 / 16) / 2, pw); mid(cut(p.from, 0.17f, 0.024f, Bold), 0.150f, ry + 0.050f, 0.024f, kText, Bold); if (p.car.empty()) { mid("placa nova", 0.352f, ry + 0.050f, 0.020f, kSun, Bold, 1); mid(p.plate, 0.479f, ry + 0.050f, 0.028f, kText, Bold); } else { mid("vira", 0.352f, ry + 0.050f, 0.020f, kSun, Bold, 1); pic(ofPend(p.car, p.newModel), 0.385f, ry + (0.100f - pw * asp * 9 / 16) / 2, pw); mid(cut(p.to, 0.20f, 0.024f, Bold), 0.479f, ry + (p.plate.empty() ? 0.050f : 0.037f), 0.024f, kText, Bold); if (!p.plate.empty()) mid("placa " + p.plate, 0.479f, ry + 0.065f, 0.0185f, kSun); } hit(0.05f, ry, 0.64f, 0.1f, [i](bool) { g_sel = i; }); }
-            auto& p = g_pend[size_t(std::min(g_sel, int(g_pend.size()) - 1))]; side(ofPend(p.car, p.newModel), p.car.empty() ? p.from : p.to, p.car.empty() ? "placa " + p.plate : "no lugar de " + p.from, {}, "Agora salve o jogo e feche. A mudan\u00E7a \u00E9 feita sozinha, com backup antes, e uma janelinha avisa quando terminar.", "Cancelar"); }
+        else { for (int i = 0; i < int(g_pend.size()) && i < 6; ++i) { auto& p = g_pend[size_t(i)]; const float ry = y + 0.112f * i, pw = 0.085f; const bool on = i == g_sel; if (on) hot(0.0472f, ry - 0.005f, 0.6456f, 0.110f, 0.013f); box(0.05f, ry, 0.64f, 0.100f, 0x2A1C42FF, 0.010f); pic(ofName(p.oldModel), 0.056f, ry + (0.100f - pw * asp * 9 / 16) / 2, pw); mid(cut(p.from, 0.17f, 0.024f, Bold), 0.150f, ry + 0.050f, 0.024f, kText, Bold); if (p.car.empty()) { mid("placa nova", 0.352f, ry + 0.050f, 0.020f, kSun, Bold, 1); mid(p.plate, 0.479f, ry + 0.050f, 0.028f, kText, Bold); } else { mid("vira", 0.352f, ry + 0.050f, 0.020f, kSun, Bold, 1); pic((p.car.empty() ? ofName(p.newModel) : ofPend(p.car, p.newModel)), 0.385f, ry + (0.100f - pw * asp * 9 / 16) / 2, pw); mid(cut(p.to, 0.20f, 0.024f, Bold), 0.479f, ry + (p.plate.empty() ? 0.050f : 0.037f), 0.024f, kText, Bold); if (!p.plate.empty()) mid("placa " + p.plate, 0.479f, ry + 0.065f, 0.0185f, kSun); } hit(0.05f, ry, 0.64f, 0.1f, [i](bool) { g_sel = i; }); }
+            auto& p = g_pend[size_t(std::min(g_sel, int(g_pend.size()) - 1))]; side((p.car.empty() ? ofName(p.newModel) : ofPend(p.car, p.newModel)), p.car.empty() ? p.from : p.to, p.car.empty() ? "placa " + p.plate : "no lugar de " + p.from, {}, "Agora salve o jogo e feche. A mudan\u00E7a \u00E9 feita sozinha, com backup antes, e uma janelinha avisa quando terminar.", "Cancelar"); }
     } else if (g_tab == TCat) {
         const float cw = 0.150f; box(0.05f, y, cw, 0.044f, g_typing ? 0x4A2A6EFF : 0x2B1E40FF, 0.010f); if (g_typing) box(0.05f, y, cw, 0.044f, kPink, kViolet, true, 0.010f, 0.0025f);
         std::string q = g_find.empty() && !g_typing ? "Pesquisar (F)" : g_find; if (g_typing && fmod(now(), 1.0) < 0.55) q += "|"; txt(q, 0.060f, y + 0.0115f, 0.0205f, g_find.empty() && !g_typing ? kLow : kText); hit(0.05f, y, cw, 0.044f, [](bool k) { if (k) g_typing = true; });
@@ -604,7 +606,7 @@ static void draw() {
     // rodape
     float kx = 0.05f; auto hint = [&](const std::string& k, const std::string& t) { const float w = tw(k, 0.0175f, Bold) + 0.012f; box(kx, 0.899f, w, 0.030f, 0xFFFFFF26, 0.006f); mid(k, kx + w / 2, 0.914f, 0.0175f, kText, Bold, 1); kx += w + 0.005f; mid(t, kx, 0.914f, 0.0175f, kDim); kx += tw(t, 0.0175f) + 0.016f; };
     hint("Setas", "mover"); hint("Enter", g_typing ? "ver resultado" : "escolher"); hint("Q  E", "mudar aba"); if (g_tab == TMine) hint("P", "mudar placa"); if (g_tab == TCat) hint("F", "pesquisar"); if (g_tab == TCat && !g_inCats) hint("R", "refazer foto"); hint("Backspace", g_typing ? "apagar" : "voltar"); hint(keyName(), "fechar");
-    if (!g_status.empty() && now() - g_statusAt < 5) { const std::string s = cut(g_status, 0.42f, 0.021f, Bold); const float w = tw(s, 0.021f, Bold) + 0.026f; hot(0.95f - w, 0.895f, w, 0.038f); mid(s, 0.95f - w / 2, 0.914f, 0.021f, kText, Bold, 1); }
+    if (!g_status.empty() && now() - g_statusAt < 5) { const std::string s = cut(g_status, 0.42f, 0.021f, Bold); const float w = tw(s, 0.021f, Bold) + 0.026f; hot(0.95f - w, 0.942f, w, 0.038f); mid(s, 0.95f - w / 2, 0.961f, 0.021f, kText, Bold, 1); }
     // ponteiro
     static float mx = -1, my = -1; static uint32_t was = 0; static int32_t wheel = 0; VhMouse m{}; m.size = sizeof m;
     if (getMouseState(&m) && m.inside) {
@@ -640,9 +642,13 @@ static void key(DWORD k) {
     }
 }
 static void scriptMain() {
+    gd::Unpacker pack; bool packing = true; pack.start(g_dir);
     loadOpts(); readFalls(); g_pend = gd::readPending(g_dir); reload(); if (!g_pend.empty()) startHelper();
     { const std::wstring r = g_dir + L"resultado.txt"; if (GetFileAttributesW(r.c_str()) != INVALID_FILE_ATTRIBUTES) { try { util::log("ultima troca: %s", gd::readFile(r).c_str()); } catch (const std::exception&) {} DeleteFileW(r.c_str()); } }
     util::log("pronto (ViceHook %06X)", getHookVersion()); toast("abre o menu", keyName());
+    if (GetFileAttributesW((g_dir + L"exportar-fotos.txt").c_str()) != INVALID_FILE_ATTRIBUTES) {  // junta as fotos em pacotes, para mandar com o mod
+        DeleteFileW((g_dir + L"exportar-fotos.txt").c_str()); try { toast(std::to_string(gd::packPhotos(g_dir)) + " fotos empacotadas"); } catch (const std::exception& e) { util::log("empacotar: %s", e.what()); }
+    } else for (auto& f : gd::listFiles(g_dir + L"exportar-*.pak")) DeleteFileW((g_dir + f).c_str());  // sobras da ultima exportacao
     for (;;) {
         try {
         takeLoaded(); std::vector<DWORD> ks; ks.swap(g_keys); for (DWORD k : ks) key(k);
@@ -650,6 +656,7 @@ static void scriptMain() {
         else drawNote();
         if (g_later) { auto f = std::move(g_later); g_later = nullptr; f(); }
         tickOpts(); vspawn::tickLate(now());
+        if (packing && !(packing = pack.step(6)) && pack.made) { g_shot.clear(); for (auto i = ui::tex.begin(); i != ui::tex.end();) i = i->second < 0 ? ui::tex.erase(i) : std::next(i); util::log("%d fotos que vieram com o mod", pack.made); }
         } catch (const std::exception& e) { util::log("erro: %s", e.what()); g_open = false; }
         scriptWait(0);
     }
