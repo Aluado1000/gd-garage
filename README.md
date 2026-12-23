@@ -159,7 +159,7 @@ O mod chama cada veículo, põe a câmera no lugar, ajusta o zoom ao tamanho del
 
 ### Mudanças
 
-- **Marcadas:** o que vai entrar quando você salvar e fechar o jogo. Dá para cancelar antes disso.
+- **Após reiniciar o jogo:** o que vai entrar quando você salvar e fechar o jogo. Dá para cancelar antes disso.
 - **Já feitas:** as trocas que aconteceram. **Restaurar original** traz o carro antigo de volta para a mesma vaga.
 
 O mod avisa quando o jogo é salvo e, na primeira vez que ele abre depois, diz qual carro virou qual.
@@ -178,7 +178,7 @@ O mod avisa quando o jogo é salvo e, na primeira vez que ele abre depois, diz q
 | **G** | Guarda o seu carro e pega outro, em Minha garagem |
 | **C** | Cria uma cópia, em Minha garagem |
 | **F** | Pesquisa, no Catálogo |
-| **R** | Refaz a foto, no Catálogo |
+| **R** | Refaz a foto, no Catálogo. Fotografa todos os seus carros, em Minha garagem |
 | **Backspace** | Volta |
 
 No controle, **RB + ↓** abre o menu, e os botões de cada tela aparecem embaixo. Dá para mudar a combinação em Opções. O mouse também funciona. Para trocar a tecla de abrir, edite `GD Garage/GDGarage.ini`:

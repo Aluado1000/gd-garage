@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	Zapisz grę i naciśnij {0
 Nenhuma mudança marcada	Brak zaplanowanych zmian
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	W zakładce Mój garaż wybierz auto, a potem Zamień na inny pojazd
 JÁ FEITAS	WYKONANE
-MARCADAS	ZAPLANOWANE
+APÓS REINICIAR O JOGO	PO PONOWNYM URUCHOMIENIU GRY
 vira	zmieni się w
 virou	to teraz
 volta a ser	to znowu

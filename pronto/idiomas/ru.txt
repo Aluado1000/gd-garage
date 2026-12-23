@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	Сохраните игр�
 Nenhuma mudança marcada	Нет запланированных изменений
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	Во вкладке «Мой гараж» выберите машину, затем «Заменить на другой транспорт»
 JÁ FEITAS	ВЫПОЛНЕНО
-MARCADAS	ЗАПЛАНИРОВАНО
+APÓS REINICIAR O JOGO	ПОСЛЕ ПЕРЕЗАПУСКА ИГРЫ
 vira	станет
 virou	теперь
 volta a ser	снова

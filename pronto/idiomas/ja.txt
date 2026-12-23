@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	一度ゲームをセー�
 Nenhuma mudança marcada	予約中の変更はない
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	「マイガレージ」で車を選び、「別の乗り物と交換」を選ぼう
 JÁ FEITAS	適用済み
-MARCADAS	予約中
+APÓS REINICIAR O JOGO	ゲーム再起動後
 vira	変更予定
 virou	変更後
 volta a ser	復元先

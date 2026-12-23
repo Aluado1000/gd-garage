@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	请保存一次游戏，�
 Nenhuma mudança marcada	没有待处理的更改
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	在“我的车库”中选择一辆车，然后选择“更换为其他载具”
 JÁ FEITAS	已完成
-MARCADAS	待处理
+APÓS REINICIAR O JOGO	重启游戏后
 vira	将变为
 virou	已变为
 volta a ser	恢复为

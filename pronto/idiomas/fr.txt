@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	Sauvegardez une fois et ap
 Nenhuma mudança marcada	Aucune modification programmée
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	Dans Mon garage, choisissez une voiture puis Remplacer par un autre véhicule
 JÁ FEITAS	EFFECTUÉES
-MARCADAS	PROGRAMMÉES
+APÓS REINICIAR O JOGO	APRÈS REDÉMARRAGE DU JEU
 vira	devient
 virou	est devenu
 volta a ser	redevient

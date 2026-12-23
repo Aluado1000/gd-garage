@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	게임을 한 번 저장�
 Nenhuma mudança marcada	예약된 변경 없음
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	내 차고에서 차를 고른 다음 다른 차량으로 교체를 선택하십시오
 JÁ FEITAS	완료됨
-MARCADAS	예약됨
+APÓS REINICIAR O JOGO	게임 재시작 후
 vira	변경 예정:
 virou	변경됨:
 volta a ser	복원:

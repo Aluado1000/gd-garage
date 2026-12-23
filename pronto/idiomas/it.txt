@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	Salva la partita una volta
 Nenhuma mudança marcada	Nessuna modifica in attesa
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	In Il mio garage, scegli un'auto e poi Sostituisci con un altro veicolo
 JÁ FEITAS	FATTE
-MARCADAS	IN ATTESA
+APÓS REINICIAR O JOGO	DOPO IL RIAVVIO DEL GIOCO
 vira	diventa
 virou	ora è
 volta a ser	torna a essere

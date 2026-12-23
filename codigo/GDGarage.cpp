@@ -25,7 +25,7 @@ double now() { return double(GetTickCount64()) / 1000.0; }
 }
 using util::fmt; using util::now;
 // ---- codigos das falhas (iguais em todos os idiomas; aparecem na tela e no log)
-// MENU-01 erro inesperado no menu         MENU-02 nao consegui sair da pausa do jogo   MENU-03 nao gravei as opcoes ou os registros
+// MENU-01 erro inesperado no menu         MENU-02 nao consegui sair da pausa do jogo   MENU-04 a pausa ficou em 1%   MENU-03 nao gravei as opcoes ou os registros
 // SAVE-01 nao li o save                   TROCA-20 nao marquei a mudanca               TROCA-21 o Aplicar nao abriu
 // TROCA-22 ficha do carro original ilegivel  (TROCA-01 a 19 e SAVE-10 em diante sao do Aplicar)
 // CHAMAR-01 modelo nao carregou           CHAMAR-02 o jogo nao criou o carro           CHAMAR-03 o carro de verdade nao estava la
@@ -868,14 +868,14 @@ static void drawNote() {
     screenShape(); const float in = std::clamp(float(t / 0.32), 0.f, 1.f), e = 1 - (1 - in) * (1 - in) * (1 - in), a = std::min(e, std::clamp(float((life - t) / 0.45), 0.f, 1.f));
     auto k = [a](uint32_t c) { return (c & 0xFFFFFF00u) | uint32_t(float(c & 0xFF) * a); };
     const float fs = 0.0215f, u = 1 / asp, pad = 0.014f, badge = 0.056f, tx0 = pad * u + badge * u + 0.013f * u, maxw = 0.40f * u;  // medidas em altura de tela: igual em qualquer monitor
-    const std::vector<std::string> caps = noteCaps(g_note.cap); const float capGap = 0.006f * u; float capw = 0; for (auto& c : caps) capw += tw(c, 0.0185f, Bold) + 0.016f * u + (capw > 0 ? capGap : 0); const std::vector<std::string> ls = wrap(g_note.msg, maxw, fs);
+    const std::vector<std::string> caps = noteCaps(g_note.cap); const float capGap = tw("+", 0.0185f, Bold) + 0.010f * u; float capw = 0; for (auto& c : caps) capw += tw(c, 0.0185f, Bold) + 0.016f * u + (capw > 0 ? capGap : 0); const std::vector<std::string> ls = wrap(g_note.msg, maxw, fs);
     float wide = tw("GD GARAGE", 0.0175f, Bold); for (auto& l : ls) wide = std::max(wide, tw(l, fs) + (capw > 0 ? capw + 0.008f * u : 0));
     const float w = tx0 + wide + 0.020f * u, h = std::max(badge + 2 * pad, 0.038f + 0.026f * float(ls.size()) + pad), x = 0.026f * u - (1 - e) * 0.06f, y = 0.735f - h;  // logo acima do mapa
     box(x, y, w, h, k(0x2B1C45F0u), k(0x120B20F0u), false, 0.012f); box(x, y, w, h, k(0xFF4D9D90u), k(0x9B5CFF90u), true, 0.012f, 0.0018f);
     const float by = y + (h - badge) / 2; box(x + pad * u, by, badge * u, badge, k(kPink), k(kViolet), true, 0.010f); mid("GD", x + (pad + badge / 2) * u, by + badge / 2, 0.033f, k(kText), Bold, 1);
     const float cap = 0.0123f, gap = 0.011f, first = capw > 0 ? 0.028f : 0.0155f, rest = 0.026f * float(ls.size() - 1), tx = x + tx0, top = y + (h - cap - gap - first - rest) / 2;  // titulo + espaco + linhas, medidos pela letra e nao pela caixa da fonte
     mid("GD GARAGE", tx, top + cap / 2, 0.0175f, k(kPink), Bold); float cy = top + cap + gap + first / 2, lx = tx;
-    for (auto& c : caps) { const float cw = tw(c, 0.0185f, Bold) + 0.016f * u; box(lx, cy - 0.014f, cw, 0.028f, k(0xFFFFFF2Eu), 0.006f); mid(c, lx + cw / 2, cy, 0.0185f, k(kText), Bold, 1); lx += cw + capGap; } if (capw > 0) lx += 0.008f * u - capGap;
+    for (auto& c : caps) { const float cw = tw(c, 0.0185f, Bold) + 0.016f * u; if (&c != &caps[0]) mid("+", lx - capGap / 2, cy, 0.0185f, k(kText), Bold, 1); box(lx, cy - 0.014f, cw, 0.028f, k(0xFFFFFF2Eu), 0.006f); mid(c, lx + cw / 2, cy, 0.0185f, k(kText), Bold, 1); lx += cw + capGap; } if (capw > 0) lx += 0.008f * u - capGap;
     for (auto& l : ls) { mid(l, lx, cy, fs, k(kText)); cy += 0.026f; }
 }
 static void draw() {
@@ -887,6 +887,10 @@ static void draw() {
     float tx = 0.05f; for (int i = 0; i < TCount; ++i) {
         std::string t = T(kTabs[i]); if (i == TPend && !g_pend.empty()) t += "  " + std::to_string(g_pend.size()); const float w = tw(t, 0.0225f, Bold) + 0.024f;
         if (i == g_tab) hot(tx, 0.136f, w, 0.040f, 0.008f); else box(tx, 0.136f, w, 0.040f, 0xFFFFFF12, 0.008f); mid(t, tx + w / 2, 0.156f, 0.0225f, i == g_tab ? kText : kDim, Bold, 1); hit(tx, 0.136f, w, 0.040f, [i](bool k) { if (k) go(i); }); tx += w + 0.007f;
+    }
+    if (g_tab == TMine && g_data && g_data->error.empty() && !g_data->mine.empty()) {  // fotografa todos desta aba; a pergunta do lugar e a de sempre
+        const std::string t = T("Fotografar os meus carros"); const float kw = g_pad ? tw(btn("VIEW"), 0.026f * 0.58f, Bold) + 0.012f : tw("R", 0.026f * 0.58f, Bold) + 0.012f, w = kw + tw(t, 0.0205f, Bold) + 0.026f, x = 0.95f - w;
+        box(x, 0.136f, w, 0.040f, 0x4A2A6EFF, 0.008f); keycap("R", "VIEW", x + 0.009f, 0.156f, 0.026f); mid(t, x + 0.009f + kw + 0.007f, 0.156f, 0.0205f, kText, Bold); hit(x, 0.136f, w, 0.040f, [](bool k) { if (k) shootMine(true); });
     }
     const float y = 0.215f, h = 0.655f;
     if (g_tab == TOpt) {
@@ -912,7 +916,7 @@ static void draw() {
         else {
             constexpr int vis = 5; const int n = int(ls.size()), top = std::clamp(g_sel - vis / 2, 0, std::max(0, n - vis)); float ry = y; const float pw = 0.085f, ph = pw * asp * 9 / 16; int last = -1;
             for (int i = top; i < std::min(n, top + vis); ++i) {
-                const PLine l = ls[size_t(i)]; if (last != int(l.done)) { last = int(l.done); txt(l.done ? T("J\u00C1 FEITAS") : T("MARCADAS"), 0.052f, ry, 0.0195f, kSun, Bold); ry += 0.030f; } const bool on = i == g_sel; if (on) hot(0.0472f, ry - 0.005f, 0.6456f, 0.100f, 0.013f); box(0.05f, ry, 0.64f, 0.090f, 0x2A1C42FF, 0.010f); const float my = ry + 0.045f, py = ry + (0.090f - ph) / 2;
+                const PLine l = ls[size_t(i)]; if (last != int(l.done)) { last = int(l.done); txt(l.done ? T("J\u00C1 FEITAS") : T("AP\u00D3S REINICIAR O JOGO"), 0.052f, ry, 0.0195f, kSun, Bold); ry += 0.030f; } const bool on = i == g_sel; if (on) hot(0.0472f, ry - 0.005f, 0.6456f, 0.100f, 0.013f); box(0.05f, ry, 0.64f, 0.090f, 0x2A1C42FF, 0.010f); const float my = ry + 0.045f, py = ry + (0.090f - ph) / 2;
                 std::string a, b, pa, pb, w = T("vira"), plate; if (l.done) { const gd::Change& c = g_done[l.i]; const gd::Original* o = original(c.original); a = o ? o->label : c.from; b = c.to; const gd::Stored* s = stored(c.guid); pa = ofOriginal(c.original, c.oldModel); pb = s ? ofStored(*s) : ofPend(c.car, c.newModel); w = T("virou"); if (c.kind == 1 && s) b = s->name; }
                 else { const gd::Pending& p = g_pend[l.i]; a = p.from; b = p.to; const gd::Stored* s = stored(p.guid); pa = s ? ofStored(*s) : ofName(p.oldModel); pb = p.car.compare(0, 2, "o:") ? ofPend(p.car, p.newModel) : ofOriginal(p.car.substr(2), p.newModel); plate = p.plate; if (!p.car.compare(0, 2, "o:")) w = T("volta a ser"); if (p.car.empty()) { b = plate; pb.clear(); w = T("placa nova"); plate.clear(); } }
                 pic(pa, 0.056f, py, pw); mid(cut(a, 0.165f, 0.024f, Bold), 0.150f, my, 0.024f, kText, Bold); mid(cut(w, 0.080f, 0.019f, Bold), 0.357f, my, 0.019f, kSun, Bold, 1); if (!pb.empty()) pic(pb, 0.400f, py, pw); mid(cut(b, 0.185f, 0.024f, Bold), pb.empty() ? 0.410f : 0.494f, plate.empty() ? my : my - 0.012f, 0.024f, kText, Bold); if (!plate.empty()) mid(T("placa {0}", plate), 0.494f, my + 0.016f, 0.0185f, kSun);
@@ -1045,7 +1049,8 @@ static void key(DWORD k) {
     case 'P': if (g_tab == TMine && !pop) askPlate(); break;
     case 'C': if (g_tab == TMine && !pop && g_data && g_sel < int(g_data->mine.size())) callStored(g_data->mine[size_t(g_sel)]); break;
     case 'G': if (g_tab == TMine && !pop) askGarage(g_data && g_sel < int(g_data->mine.size()) ? g_data->mine[size_t(g_sel)].guid : 0); break;
-    case 'R': if (g_tab == TCat && !pop && !g_inCats && g_data && g_sel < int(list().size())) shoot({*list()[size_t(g_sel)]}); break;
+    case VK_GAMEPAD_VIEW: if (g_tab == TMine) key('R'); break;
+    case 'R': if (g_tab == TMine && !pop) shootMine(true); else if (g_tab == TCat && !pop && !g_inCats && g_data && g_sel < int(list().size())) shoot({*list()[size_t(g_sel)]}); break;
     default: break;
     }
 }
@@ -1058,9 +1063,20 @@ static void tickPad() {
     static int dir = 0; static double next = 0; const int x = p.thumbLX, y = p.thumbLY; const bool away = std::max(std::abs(x), std::abs(y)) > (dir ? 13000 : 18000); const int d = !away ? 0 : std::abs(x) > std::abs(y) ? (x < 0 ? 1 : 2) : (y > 0 ? 3 : 4);
     if (d != dir) { dir = d; next = now() + 0.38; if (d) { useDevice(true); move(d == 1 ? -1 : d == 2 ? 1 : 0, d == 3 ? -1 : d == 4 ? 1 : 0); } } else if (d && now() >= next) { next = now() + 0.11; move(d == 1 ? -1 : d == 2 ? 1 : 0, d == 3 ? -1 : d == 4 ? 1 : 0); }
 }
-// ---- pausa: com o menu aberto o tempo do jogo fica em zero. SET_GAME_PAUSED nao serve: para os scripts e o proprio menu junto
-static bool g_frozen = false;
-static void freeze(bool on) { if (on) { MISC::SET_TIME_SCALE(0.f); g_frozen = true; } else if (g_frozen) { MISC::SET_TIME_SCALE(1.f); g_frozen = false; } }
+// ---- pausa: com o menu aberto o tempo do jogo para. SET_GAME_PAUSED nao serve: para os scripts e o proprio menu junto.
+// SET_TIME_SCALE(0) sozinho vira camera lenta (1%), porque o jogo tem um tempo minimo por quadro (1/3000 s). Enquanto o menu esta aberto esse minimo
+// fica em 1/1000000 s. Nao e zero porque o jogo divide por ele. O lugar e achado pelo codigo em volta e so vale se o valor for o esperado: senao, fica nos 1%
+static bool g_frozen = false; static float* g_minStep = nullptr; constexpr uint32_t kMinStep = 0x39AEC33E;
+static void findMinStep() {
+    int n = 0; auto* p = static_cast<uint8_t*>(patternFind("C5 FA 10 1D ? ? ? ? C5 F2 C2 CB 01 C4 E3 79 4A C3 10 C5 FA 59 C2", &n)); int32_t rel = 0; uint32_t v = 0; size_t size = 0; auto* img = static_cast<uint8_t*>(getGameImage(&size));
+    if (p && n == 1 && img && memRead(p + 4, &rel, sizeof rel)) { uint8_t* q = p + 8 + rel; if (q >= img && q + sizeof v <= img + size && memRead(q, &v, sizeof v) && v == kMinStep) g_minStep = reinterpret_cast<float*>(q); }
+    reg::escreve(g_minStep ? reg::Info : reg::Aviso, "menu", g_minStep ? "" : "MENU-04", g_minStep ? "pausa completa disponivel" : "tempo minimo do jogo nao encontrado (%d, %08x): com o menu aberto o jogo fica a 1%%", n, v);
+}
+static void minStep(uint32_t bits) { if (g_minStep && !memWrite(g_minStep, &bits, sizeof bits)) { static bool dito = false; if (!dito) reg::linha(reg::Aviso, "menu", "MENU-04", "nao consegui mudar o tempo minimo do jogo"); dito = true; } }
+static void freeze(bool on) {
+    if (on) { MISC::SET_TIME_SCALE(0.f); minStep(0x358637BD); g_frozen = true; }  // 0.000001f
+    else if (g_frozen) { minStep(kMinStep); MISC::SET_TIME_SCALE(1.f); g_frozen = false; }
+}
 // ---- vigia: outra thread, porque na tela de pausa do jogo os scripts (e o menu) param.
 // Se a tecla do menu for apertada la, ele fecha a tela de pausa com Esc e o menu abre em seguida, com a pausa do mod. Tambem percebe quando a pessoa salva
 static std::atomic<ULONGLONG> g_tick{0}; static std::atomic<bool> g_busy{false}, g_ready{false}, g_wantOpen{false}, g_wantPad{false}, g_quit{false}; static HANDLE g_watch = nullptr;
@@ -1100,7 +1116,7 @@ static void askPhotos() {  // so na primeira vez que o menu abre. Depois, um car
 static void scriptMain() {
     { const uint32_t g = getGameVersion(), h = getHookVersion(); const bool vodka = GetFileAttributesW((gd::upDir(gd::upDir(g_dir)) + L"vodka.exe").c_str()) != INVALID_FILE_ATTRIBUTES; if (!reg::iniciar(g_dir, L"gdgarage", fmt("GD Garage %s | ViceHook %06X | jogo %u | %s", kVersao, h, g, vodka ? "VODKA" : "larp"))) logLine("[GD Garage] nao consegui criar o registro em GD Garage\\logs"); else logLine((std::string("[GD Garage] ") + kVersao + ": registro proprio em GD Garage\\logs").c_str()); }
     gd::Unpacker pack; bool packing = true; pack.start(g_dir);
-    loadOpts(); { const uint32_t h = uint32_t(LOCALIZATION::GET_CURRENT_LANGUAGE()); g_gameLang = idioma::doJogo(h); if (g_gameLang < 0) reg::escreve(reg::Aviso, "menu", "", "idioma do jogo desconhecido: %08x", h); } loadLang(); readFalls(); readMine(); g_pend = gd::readPending(g_dir); markSaved(); g_watch = CreateThread(nullptr, 0, watcher, nullptr, 0, nullptr); reload(); if (!g_pend.empty()) startHelper();
+    loadOpts(); { const uint32_t h = uint32_t(LOCALIZATION::GET_CURRENT_LANGUAGE()); g_gameLang = idioma::doJogo(h); if (g_gameLang < 0) reg::escreve(reg::Aviso, "menu", "", "idioma do jogo desconhecido: %08x", h); } loadLang(); findMinStep(); readFalls(); readMine(); g_pend = gd::readPending(g_dir); markSaved(); g_watch = CreateThread(nullptr, 0, watcher, nullptr, 0, nullptr); reload(); if (!g_pend.empty()) startHelper();
     { const std::wstring r = g_dir + L"resultado.txt"; if (GetFileAttributesW(r.c_str()) != INVALID_FILE_ATTRIBUTES) { try { util::log("ultima troca: %s", gd::readFile(r).c_str()); } catch (const std::exception&) {} DeleteFileW(r.c_str()); } }
     util::log("pronto (ViceHook %06X)", getHookVersion()); { VhPad p{}; if (getPadState(&p)) useDevice(true); } toast(T("abre o menu"), kOpenCap);  // com controle ligado comeca por ele; a tecla do aviso muda sozinha com o que for usado
     if (GetFileAttributesW((g_dir + L"exportar-fotos.txt").c_str()) != INVALID_FILE_ATTRIBUTES) {  // junta as fotos em pacotes, para mandar com o mod

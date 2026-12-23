@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	Speichere das Spiel einmal
 Nenhuma mudança marcada	Keine Änderungen vorgemerkt
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	Wähle in Meine Garage ein Auto und dann Durch anderes Fahrzeug ersetzen
 JÁ FEITAS	ERLEDIGT
-MARCADAS	VORGEMERKT
+APÓS REINICIAR O JOGO	NACH DEM NEUSTART DES SPIELS
 vira	wird zu
 virou	wurde zu
 volta a ser	wird wieder zu

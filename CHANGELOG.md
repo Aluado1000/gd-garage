@@ -7,6 +7,7 @@
 - Foto de cada carro seu como ele é. Depois de sair da oficina com o carro diferente, a foto nova é tirada sozinha quando você para.
 - Aviso quando o jogo é salvo com uma mudança marcada, e um aviso para cada mudança na primeira vez que o jogo abre depois dela.
 - 13 idiomas: os mesmos do jogo, com o do jogo como padrão. As traduções ainda precisam da revisão de quem fala cada língua.
+- Botão em Minha garagem para fotografar todos os seus carros (R no teclado, View no controle).
 - Controle para tudo: abrir o menu (RB + ↓, dá para mudar), escrever placa e pesquisar com um teclado na tela.
 - Registro próprio, em `GD Garage/logs`, com um código para cada falha e a opção de juntar tudo num arquivo.
 - Testes automáticos do save, das trocas, dos idiomas e das fotos, rodados pelo GitHub Actions.

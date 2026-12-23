@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	Save the game once and pre
 Nenhuma mudança marcada	No changes scheduled
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	In My garage, choose a car and then Replace with another vehicle
 JÁ FEITAS	DONE
-MARCADAS	SCHEDULED
+APÓS REINICIAR O JOGO	AFTER RESTARTING THE GAME
 vira	becomes
 virou	became
 volta a ser	goes back to being

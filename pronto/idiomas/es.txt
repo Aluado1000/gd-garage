@@ -171,7 +171,7 @@ Salve o jogo uma vez e aperte {0} para tentar de novo	Guarda la partida una vez 
 Nenhuma mudança marcada	Ningún cambio pendiente
 Em Minha garagem, escolha um carro e depois Trocar por outro veículo	En Mi garaje, elige un coche y luego Cambiar por otro vehículo
 JÁ FEITAS	HECHOS
-MARCADAS	PENDIENTES
+APÓS REINICIAR O JOGO	DESPUÉS DE REINICIAR EL JUEGO
 vira	pasa a ser
 virou	ha pasado a ser
 volta a ser	vuelve a ser
