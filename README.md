@@ -12,24 +12,12 @@
 </p>
 
 <p align="center">
-  <b><a href="#instalar">Instalar</a></b> · <a href="#funções">Funções</a> · <a href="#teclas">Teclas</a> · <a href="#seu-save-e-os-backups">Backups</a> · <a href="CHANGELOG.md">Versões</a> · <a href="#créditos">Créditos</a>
+  <b><a href="#instalar">Instalar</a></b> · <a href="#funções">Funções</a> · <a href="#teclas">Teclas</a> · <a href="#seu-save-e-os-backups">Backups</a> · <a href="https://github.com/Aluado1000/gd-garage/releases">Versões</a> · <a href="#créditos">Créditos</a>
 </p>
 
 <p align="center">
   <img src="imagens/minha-garagem.jpg" alt="Aba Minha garagem, com os carros guardados e suas fotos" width="100%">
 </p>
-
-## Novo na 1.7.0
-
-- **Chamar da garagem:** o carro guardado sai da vaga e vem até você.
-- **Restaurar o original:** desfaça uma troca e receba o carro de volta como ele era.
-- **Fotos dos seus carros**, com a pintura e as peças deles.
-- **Controle para tudo**, até para escrever a placa. As teclas na tela mudam conforme o que você usa.
-- **O jogo fica parado** com o menu aberto, e o menu abre também na tela de pausa e no mapa.
-- **13 idiomas**, começando pelo do seu jogo.
-- **Avisos** quando o jogo é salvo e quando a mudança acontece.
-
-Tudo o que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md).
 
 ## Instalar
 
@@ -66,7 +54,7 @@ Na primeira vez, o mod abre os pacotes de fotos sozinho. Isso leva alguns segund
 
 ### Minha garagem
 
-Mostra os seus veículos, com foto, lugar e placa. **Enter** abre o que dá para fazer com cada um: chamar, trocar, mudar a placa, criar uma cópia, tirar a foto ou restaurar o original.
+Mostra os seus veículos, com foto, lugar e placa. **Enter** abre as opções de cada um: chamar, trocar, mudar a placa, criar uma cópia, tirar a foto ou restaurar o original. **R** fotografa todos, com a pintura e as peças deles.
 
 **Chamar** traz o carro de verdade, nunca uma cópia:
 
@@ -168,20 +156,24 @@ O mod avisa quando o jogo é salvo e, na primeira vez que ele abre depois, diz q
 
 ## Teclas
 
-| Tecla | O que faz |
-|---|---|
-| **Delete** | Abre e fecha o menu |
-| **Setas** | Movem |
-| **Enter** | Escolhe |
-| **Q** e **E** | Mudam de aba |
-| **P** | Muda a placa, em Minha garagem |
-| **G** | Guarda o seu carro e pega outro, em Minha garagem |
-| **C** | Cria uma cópia, em Minha garagem |
-| **F** | Pesquisa, no Catálogo |
-| **R** | Refaz a foto, no Catálogo. Fotografa todos os seus carros, em Minha garagem |
-| **Backspace** | Volta |
+| Teclado | Controle | O que faz |
+|---|---|---|
+| **Delete** | **RB + ↓** | Abre e fecha o menu |
+| **Setas** | **Analógico** ou **setas** | Movem |
+| **Enter** | **A** | Escolhe. Em Minha garagem, abre as opções do carro |
+| **Q** e **E** | **LB** e **RB** | Mudam de aba |
+| **G** | **X** | Guarda o seu carro e pega outro, em Minha garagem |
+| **R** | **Y** | Fotografa todos os seus carros, em Minha garagem. Refaz a foto, no Catálogo |
+| **F** | **X** | Pesquisa, no Catálogo |
+| **P** | nas opções do carro | Muda a placa, em Minha garagem |
+| **C** | nas opções do carro | Cria uma cópia, em Minha garagem |
+| **Backspace** | **B** | Volta |
 
-No controle, **RB + ↓** abre o menu, e os botões de cada tela aparecem embaixo. Dá para mudar a combinação em Opções. O mouse também funciona. Para trocar a tecla de abrir, edite `GD Garage/GDGarage.ini`:
+- As teclas na tela mudam entre teclado e controle conforme o que você usa. O mouse também funciona.
+- O jogo fica parado com o menu aberto. O menu também abre na tela de pausa e no mapa, e fechar volta para o jogo.
+- No controle, a placa e a pesquisa usam um teclado na tela. Em Opções, dá para mudar os botões que abrem o menu.
+
+Para trocar a tecla de abrir, edite `GD Garage/GDGarage.ini`:
 
 ```ini
 [teclas]
@@ -211,7 +203,7 @@ Trocas e placas mexem no arquivo do save. Por isso:
 
 ### O que já foi testado
 
-- **No Larp More Better 0.8.1, dentro do jogo:** as novidades da 1.7.0, com o controle, e os 13 idiomas na aba Opções.
+- **No Larp More Better 0.8.1, com o ViceHook 0.31.0, dentro do jogo:** a 1.7.0, com o controle, e os 13 idiomas na aba Opções.
 - **No VODKA, dentro do jogo:** as funções que já existiam até a 1.5.0.
 - **Falta testar no jogo:** a 1.7.0 no VODKA, e a foto nova saindo de uma oficina de verdade. O teste mudou as peças por comando.
 
@@ -226,7 +218,7 @@ Achou um erro? Abra uma [issue](https://github.com/Aluado1000/gd-garage/issues) 
 | [`testes`](testes) | Os testes automáticos e a [lista do que testar no jogo](testes/NO-JOGO.md) |
 | [`imagens`](imagens) | As imagens desta página |
 
-As telas de Minha garagem, Opções e Mudanças foram tiradas dentro do jogo, na 1.7.0. As outras são da 1.6.0, geradas fora do jogo, e as teclas de baixo podem ser diferentes.
+As telas de Minha garagem, Opções e Mudanças foram tiradas dentro do jogo, na 1.7.0. As outras são da 1.6.0, geradas fora do jogo. As teclas de baixo podem estar diferentes das de hoje.
 
 ## Créditos
 
