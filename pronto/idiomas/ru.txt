@@ -257,7 +257,6 @@ fechar	закрыть
 {0} voltou a ser {1}	{0} – снова {1}
 {0} virou {1}	{0} – теперь {1}
 Os seus carros ainda não têm foto própria. Quer tirar agora?	У ваших машин еще нет своих фото. Сделать сейчас?
-abre o menu. No controle: {0}	открыть меню. На геймпаде: {0}
 abre o menu	открыть меню
 {0} fotos empacotadas	Упаковано фото: {0}
 Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	Игра сохранена. Теперь закройте ее, дождитесь сообщения GD Garage и запустите снова, чтобы изменение вступило в силу

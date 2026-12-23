@@ -257,7 +257,6 @@ fechar	cerrar
 {0} voltou a ser {1}	{0} volvió a ser {1}
 {0} virou {1}	{0} se convirtió en {1}
 Os seus carros ainda não têm foto própria. Quer tirar agora?	Tus autos todavía no tienen foto propia. ¿Quieres tomarlas ahora?
-abre o menu. No controle: {0}	abre el menú. En el control: {0}
 abre o menu	abre el menú
 {0} fotos empacotadas	{0} fotos empaquetadas
 Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	Partida guardada. Ahora cierra el juego, espera el aviso de GD Garage y vuelve a abrirlo para que se haga el cambio

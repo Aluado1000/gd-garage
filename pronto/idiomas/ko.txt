@@ -257,7 +257,6 @@ fechar	닫기
 {0} voltou a ser {1}	{0} 자리에 {1} 복원됨
 {0} virou {1}	{0} 대신 {1} 배치됨
 Os seus carros ainda não têm foto própria. Quer tirar agora?	내 차들의 사진이 아직 없습니다. 지금 찍으시겠습니까?
-abre o menu. No controle: {0}	메뉴 열기. 컨트롤러: {0}
 abre o menu	메뉴 열기
 {0} fotos empacotadas	사진 {0}장 묶음 완료
 Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	저장되었습니다. 이제 게임을 종료하고 GD Garage 알림을 기다린 뒤 다시 실행하면 변경이 적용됩니다

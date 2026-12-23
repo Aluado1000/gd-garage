@@ -257,7 +257,6 @@ fechar	关闭
 {0} voltou a ser {1}	{0} 已恢复为 {1}
 {0} virou {1}	{0} 已变为 {1}
 Os seus carros ainda não têm foto própria. Quer tirar agora?	您的车还没有自己的照片。要现在拍摄吗？
-abre o menu. No controle: {0}	打开菜单。手柄：{0}
 abre o menu	打开菜单
 {0} fotos empacotadas	已打包 {0} 张照片
 Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	游戏已保存。现在请关闭游戏，等待 GD Garage 的通知，然后重新打开，更改即会生效

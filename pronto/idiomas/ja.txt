@@ -257,7 +257,6 @@ fechar	閉じる
 {0} voltou a ser {1}	{0}は{1}に戻った
 {0} virou {1}	{0}は{1}に変わった
 Os seus carros ainda não têm foto própria. Quer tirar agora?	自分の車の写真がまだない。今すぐ撮影する？
-abre o menu. No controle: {0}	でメニューを開く。コントローラー: {0}
 abre o menu	でメニューを開く
 {0} fotos empacotadas	写真{0}枚をまとめた
 Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	セーブ完了。ゲームを閉じ、GD Garageの通知を待ってから開き直すと、変更が適用される

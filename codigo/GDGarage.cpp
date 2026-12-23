@@ -857,20 +857,25 @@ static void side(const std::string& model, const std::string& title, const std::
     if (!button.empty()) { const float by = y + 0.655f - 0.062f; hot(x + 0.012f, by, w - 0.024f, 0.046f); mid(button, x + w / 2, by + 0.023f, 0.0225f, kText, Bold, 1); hit(x + 0.012f, by, w - 0.024f, 0.046f, [](bool k) { if (k) enter(); }); }
 }
 static void screenShape() { RECT r; HWND h = GetForegroundWindow(); if (h && GetClientRect(h, &r) && r.right > 0 && r.bottom > 0) ui::asp = std::clamp(float(r.right) / float(r.bottom), 1.2f, 3.6f); }
+static const char* const kOpenCap = "\x01";  // no aviso: a tecla ou os botoes que abrem o menu, conforme o aparelho em uso naquele momento
+static std::vector<std::string> noteCaps(const std::string& c) {
+    if (c.empty()) return {}; if (c != kOpenCap) return {c}; if (!g_pad || !kCombos[g_o.combo].hold) return {keyName()};
+    const std::string s = comboName(); const size_t a = s.find(" + "); return {s.substr(0, a), s.substr(a + 3)};
+}
 static void drawNote() {
     using namespace ui; if (g_note.msg.empty()) { if (g_notes.empty()) return; g_note = g_notes.front(); g_notes.pop_front(); } if (g_note.at < 0) { if (!game::exists(me())) return; g_note.at = now(); }
     const double t = now() - g_note.at, life = 5.5 + 0.03 * double(g_note.msg.size()); if (t > life) { g_note.msg.clear(); return; }
     screenShape(); const float in = std::clamp(float(t / 0.32), 0.f, 1.f), e = 1 - (1 - in) * (1 - in) * (1 - in), a = std::min(e, std::clamp(float((life - t) / 0.45), 0.f, 1.f));
     auto k = [a](uint32_t c) { return (c & 0xFFFFFF00u) | uint32_t(float(c & 0xFF) * a); };
     const float fs = 0.0215f, u = 1 / asp, pad = 0.014f, badge = 0.056f, tx0 = pad * u + badge * u + 0.013f * u, maxw = 0.40f * u;  // medidas em altura de tela: igual em qualquer monitor
-    const float capw = g_note.cap.empty() ? 0 : tw(g_note.cap, 0.0185f, Bold) + 0.016f * u; const std::vector<std::string> ls = wrap(g_note.msg, maxw, fs);
+    const std::vector<std::string> caps = noteCaps(g_note.cap); const float capGap = 0.006f * u; float capw = 0; for (auto& c : caps) capw += tw(c, 0.0185f, Bold) + 0.016f * u + (capw > 0 ? capGap : 0); const std::vector<std::string> ls = wrap(g_note.msg, maxw, fs);
     float wide = tw("GD GARAGE", 0.0175f, Bold); for (auto& l : ls) wide = std::max(wide, tw(l, fs) + (capw > 0 ? capw + 0.008f * u : 0));
     const float w = tx0 + wide + 0.020f * u, h = std::max(badge + 2 * pad, 0.038f + 0.026f * float(ls.size()) + pad), x = 0.026f * u - (1 - e) * 0.06f, y = 0.735f - h;  // logo acima do mapa
     box(x, y, w, h, k(0x2B1C45F0u), k(0x120B20F0u), false, 0.012f); box(x, y, w, h, k(0xFF4D9D90u), k(0x9B5CFF90u), true, 0.012f, 0.0018f);
     const float by = y + (h - badge) / 2; box(x + pad * u, by, badge * u, badge, k(kPink), k(kViolet), true, 0.010f); mid("GD", x + (pad + badge / 2) * u, by + badge / 2, 0.033f, k(kText), Bold, 1);
     const float cap = 0.0123f, gap = 0.011f, first = capw > 0 ? 0.028f : 0.0155f, rest = 0.026f * float(ls.size() - 1), tx = x + tx0, top = y + (h - cap - gap - first - rest) / 2;  // titulo + espaco + linhas, medidos pela letra e nao pela caixa da fonte
     mid("GD GARAGE", tx, top + cap / 2, 0.0175f, k(kPink), Bold); float cy = top + cap + gap + first / 2, lx = tx;
-    if (capw > 0) { box(tx, cy - 0.014f, capw, 0.028f, k(0xFFFFFF2Eu), 0.006f); mid(g_note.cap, tx + capw / 2, cy, 0.0185f, k(kText), Bold, 1); lx += capw + 0.008f * u; }
+    for (auto& c : caps) { const float cw = tw(c, 0.0185f, Bold) + 0.016f * u; box(lx, cy - 0.014f, cw, 0.028f, k(0xFFFFFF2Eu), 0.006f); mid(c, lx + cw / 2, cy, 0.0185f, k(kText), Bold, 1); lx += cw + capGap; } if (capw > 0) lx += 0.008f * u - capGap;
     for (auto& l : ls) { mid(l, lx, cy, fs, k(kText)); cy += 0.026f; }
 }
 static void draw() {
@@ -1047,6 +1052,7 @@ static void key(DWORD k) {
 // ---- controle: a combinacao que abre o menu e o analogico, com repeticao
 static void tickPad() {
     VhPad p{}; if (!getPadState(&p)) return; static bool both = false; const Combo& c = kCombos[g_o.combo];
+    if (p.buttons || p.leftTrigger > 40 || p.rightTrigger > 40 || std::max({std::abs(int(p.thumbLX)), std::abs(int(p.thumbLY)), std::abs(int(p.thumbRX)), std::abs(int(p.thumbRY))}) > 13000) { if (!g_pad) useDevice(true); }  // vale tambem com o menu fechado
     if (!g_open) { const bool b = c.hold && (p.buttons & (c.hold | c.press)) == (c.hold | c.press); if (c.hold && (p.buttons & c.hold) == c.hold) holdPad(c.press); if (b && !both) { useDevice(true); openMenu(); } both = b; return; }
     both = true; holdPad(0xF3EF | VH_PADMASK_LT | VH_PADMASK_RT | VH_PADMASK_LEFT_STICK | VH_PADMASK_RIGHT_STICK);  // tudo menos Start, que o jogo nao larga
     static int dir = 0; static double next = 0; const int x = p.thumbLX, y = p.thumbLY; const bool away = std::max(std::abs(x), std::abs(y)) > (dir ? 13000 : 18000); const int d = !away ? 0 : std::abs(x) > std::abs(y) ? (x < 0 ? 1 : 2) : (y > 0 ? 3 : 4);
@@ -1096,7 +1102,7 @@ static void scriptMain() {
     gd::Unpacker pack; bool packing = true; pack.start(g_dir);
     loadOpts(); { const uint32_t h = uint32_t(LOCALIZATION::GET_CURRENT_LANGUAGE()); g_gameLang = idioma::doJogo(h); if (g_gameLang < 0) reg::escreve(reg::Aviso, "menu", "", "idioma do jogo desconhecido: %08x", h); } loadLang(); readFalls(); readMine(); g_pend = gd::readPending(g_dir); markSaved(); g_watch = CreateThread(nullptr, 0, watcher, nullptr, 0, nullptr); reload(); if (!g_pend.empty()) startHelper();
     { const std::wstring r = g_dir + L"resultado.txt"; if (GetFileAttributesW(r.c_str()) != INVALID_FILE_ATTRIBUTES) { try { util::log("ultima troca: %s", gd::readFile(r).c_str()); } catch (const std::exception&) {} DeleteFileW(r.c_str()); } }
-    util::log("pronto (ViceHook %06X)", getHookVersion()); toast(kCombos[g_o.combo].hold ? T("abre o menu. No controle: {0}", comboName()) : T("abre o menu"), keyName());
+    util::log("pronto (ViceHook %06X)", getHookVersion()); { VhPad p{}; if (getPadState(&p)) useDevice(true); } toast(T("abre o menu"), kOpenCap);  // com controle ligado comeca por ele; a tecla do aviso muda sozinha com o que for usado
     if (GetFileAttributesW((g_dir + L"exportar-fotos.txt").c_str()) != INVALID_FILE_ATTRIBUTES) {  // junta as fotos em pacotes, para mandar com o mod
         DeleteFileW((g_dir + L"exportar-fotos.txt").c_str()); try { toast(T("{0} fotos empacotadas", gd::packPhotos(g_dir))); } catch (const std::exception& e) { util::log("empacotar: %s", e.what()); }
     } else for (auto& f : gd::listFiles(g_dir + L"exportar-*.pak")) DeleteFileW((g_dir + f).c_str());  // sobras da ultima exportacao

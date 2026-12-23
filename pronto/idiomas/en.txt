@@ -257,7 +257,6 @@ fechar	close
 {0} voltou a ser {1}	{0} went back to being {1}
 {0} virou {1}	{0} became {1}
 Os seus carros ainda não têm foto própria. Quer tirar agora?	Your cars don't have their own photos yet. Want to take them now?
-abre o menu. No controle: {0}	opens the menu. On controller: {0}
 abre o menu	opens the menu
 {0} fotos empacotadas	{0} photos packed
 Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudança acontecer	Game saved. Now close the game, wait for the GD Garage notice and open it again for the change to happen
