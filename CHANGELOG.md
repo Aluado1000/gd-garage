@@ -1,5 +1,14 @@
 # Versões do GD Garage
 
+## 1.5.0 (23/12/2026)
+**Adicionado**
+- 592 fotos já vêm com o mod, em pacotes que ele abre sozinho. Foto que você já tirou nunca é trocada.
+- Página do projeto com imagens e explicação de cada função.
+
+**Corrigido**
+- O aviso de baixo cobria a tecla Delete no Catálogo.
+- O carro antigo aparecia sem foto em Mudanças marcadas.
+
 ## 1.4.1 (22/12/2026)
 **Corrigido**
 - Textos fora do centro no aviso do canto, abas, botões, teclas, listas e janela da placa.
