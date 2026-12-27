@@ -66,6 +66,7 @@ inline Result aplicar(const std::wstring& dir, const Hooks& h = Hooks()) {
     const char* code = "SAVE-19"; bool halfway = false;
     try {
         code = "SAVE-10"; h.stage("catalogo"); const Catalog cat = loadCatalog(readFile(dir + L"catalogo.txt"));
+        Fit fit; try { fit = loadFit(readFile(dir + L"encaixes.txt")); } catch (const std::exception& e) { fit = Fit(); say(Aviso, "troca", "", std::string("encaixes.txt: ") + e.what() + ". A tunagem nao vai junto"); }
         code = "SAVE-11"; const auto saves = findSaves(dir); need(!saves.empty(), "nao achei os saves deste emulador");
         code = "SAVE-12"; h.stage("ler"); const SaveFile& s = saves[0]; say(Info, "save", "", "save escolhido: " + utf8(s.dir.substr(upDir(upDir(s.dir)).size())) + " (" + s.title + "), de " + std::to_string(saves.size()));
         const Bytes raw = readFile(s.dir + L"0"), hdr = readFile(s.dir + L"1"); need(saveGameHeader(raw) == hdr, "o save nao esta no formato esperado");
@@ -86,8 +87,9 @@ inline Result aplicar(const std::wstring& dir, const Hooks& h = Hooks()) {
                     // trocas seguidas (A vira B, B vira C): o original continua sendo o A
                     for (size_t i = hist.size() + news.size(); i-- && c.original.empty();) { const Change& q = i < hist.size() ? hist[i] : news[i - hist.size()]; if (q.ok && q.kind == 0 && q.guid == p.guid && q.key == p.key && !q.original.empty()) { try { loadOriginal(dir, q.original); c.original = q.original; } catch (const std::exception& e) { say(Aviso, "troca", "TROCA-06", q.original + ": " + e.what()); } break; } }
                     if (c.original.empty()) { const Original o = takeOriginal(now, cat, p.guid, p.key); c.original = c.id; for (int k = 2; GetFileAttributesW(originalPath(dir, c.original).c_str()) != INVALID_FILE_ATTRIBUTES; ++k) c.original = c.id + "-" + std::to_string(k); h.stage("original"); saveOriginal(dir, c.original, o); made.push_back(c.original); mine = true; say(Info, "troca", "", "original guardado: " + c.original); }
-                    now = swapCar(now, cat, {p.guid, p.key, p.car, p.plate}, &c.guid, &c.key);
+                    Carried got; now = swapCar(now, cat, {p.guid, p.key, p.car, p.plate}, &c.guid, &c.key, fit.parts.empty() ? nullptr : &fit, &got); say(Info, "troca", "", "tunagem do carro antigo: " + std::to_string(got.in) + " pecas foram, " + std::to_string(got.out) + " sairam, " + std::to_string(got.left) + " nao servem");
                     msg += (p.plate.empty() ? T("{0} virou {1}", p.from, p.to) : T("{0} virou {1}, placa {2}", p.from, p.to, plateShown(p.plate))) + "\n";
+                    if (fit.parts.empty()) msg += T("Falta o arquivo encaixes.txt na pasta GD Garage, ent\u00E3o a tunagem n\u00E3o foi junto.") + "\n"; else if (got.left) msg += T("Foi junto a tunagem que serve neste carro.") + "\n"; else if (got.in || got.out) msg += T("A tunagem e as cores do carro antigo foram junto.") + "\n";
                 }
                 c.ok = true; ++r.done; say(Info, "troca", "", "pronta: " + what);
             } catch (const std::exception& e) {

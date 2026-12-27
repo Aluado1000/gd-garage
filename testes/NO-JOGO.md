@@ -10,6 +10,8 @@ O GitHub testa sozinho o save, as trocas, os idiomas e os pacotes de fotos. O qu
 
 **Carros**
 - [ ] Chamar um carro da rua e um da garagem. Salvar: ele continua no save, uma vez só
+- [x] Trocar um carro tunado por outra versão do mesmo modelo: cores, rodas e motor vão junto
+- [ ] Trocar um carro tunado por outro modelo: vai o que serve, e o carro aparece inteiro
 - [ ] Trocar dois carros e mudar uma placa. Salvar: aparece o aviso de jogo salvo
 - [ ] Fechar o jogo: a janela diz o que mudou. Abrir: um aviso por mudança, só na primeira vez
 - [ ] Restaurar um original: volta com a pintura, as peças e a placa de antes
@@ -19,6 +21,8 @@ O GitHub testa sozinho o save, as trocas, os idiomas e os pacotes de fotos. O qu
 - [ ] Num carro comum: a lista tem peças de mais de uma oficina. Sem a Ultimate Edition, as de Donks e as pinturas à mão não aparecem; com ela, aparecem
 - [ ] O menu da oficina fica aberto até você sair (a 1ª versão tirava o carro depois de 10 s)
 - [ ] Oficina pelo menu: tudo a $0, o Pneu Rimbalzo de corrida liberado, a peça entra e o dinheiro não muda
+- [x] Oficina aberta pelo menu: comprar uma peça, uma pintura e uma roda. O dinheiro não muda
+- [ ] Comet S2 na oficina: entra sem travar (em 27/12 ainda engasgava, a uns 10 quadros por segundo). O registro mostra "entrando" com os quadros lentos
 - [ ] Marshall: kit de roda, pintura, envelopamento, janela e pneu sem "Esgotado", e a peça fica no carro depois de sair
 - [ ] Depois, numa oficina normal: os preços e as travas voltaram
 - [ ] Comprar uma peça, sair: o carro volta para onde estava. Depois, entrar numa oficina normalmente: ela recusa o Marshall como antes

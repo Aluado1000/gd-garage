@@ -17,7 +17,7 @@ template <class F> static std::string erro(F f) { try { f(); } catch (const Err&
 #define RECUSA(f, m) do { const std::string e_ = erro([&] { f; }); check(e_ == (m), std::string(#f) + " deu \"" + e_ + "\", esperado \"" + (m) + "\"", __LINE__); } while (0)
 static void skip(const std::string& m) { ++g_skips; printf("  PULADO [%s]: %s\n", g_group.c_str(), m.c_str()); }
 template <class F> static void group(const char* n, F f) { g_group = n; const int c = g_checks, x = g_fails; const ULONGLONG t = GetTickCount64(); try { f(); } catch (const std::exception& e) { check(false, std::string("erro solto: ") + e.what(), 0); } printf("%-42s %6d conferencias, %d falhas, %llu ms\n", n, g_checks - c, g_fails - x, (unsigned long long)(GetTickCount64() - t)); fflush(stdout); }
-static std::wstring g_root, g_tmp; static Catalog g_cat;
+static std::wstring g_root, g_tmp; static Catalog g_cat; static Fit g_fit;
 
 // ---------------------------------------------------------------- um save falso, minimo e valido
 constexpr uint64_t kHi = 0x12345678ull;
@@ -95,7 +95,7 @@ static void pasta(const std::wstring& p) { for (size_t a = p.find(L'\\', 3); a !
 static bool existe(const std::wstring& p) { return GetFileAttributesW(p.c_str()) != INVALID_FILE_ATTRIBUTES; }
 struct Jogo {  // <tmp>\nome\mods\GD Garage\ e <tmp>\nome\data\...
     std::wstring dir, save; Bytes raw, hdr;
-    explicit Jogo(const wchar_t* n, const Bytes& asav = falso().asav()) { const std::wstring b = g_tmp + n + L"\\"; apaga(b); dir = b + L"mods\\GD Garage\\"; save = b + L"data\\PERFIL01\\saves\\0009\\usuario\\SARC0001~abc\\v7\\"; pasta(dir); pasta(save); writeFile(dir + L"catalogo.txt", readFile(g_root + L"pronto\\catalogo.txt")); grava(asav); writeFile(save + L"manifest", "manifesto"); }
+    explicit Jogo(const wchar_t* n, const Bytes& asav = falso().asav()) { const std::wstring b = g_tmp + n + L"\\"; apaga(b); dir = b + L"mods\\GD Garage\\"; save = b + L"data\\PERFIL01\\saves\\0009\\usuario\\SARC0001~abc\\v7\\"; pasta(dir); pasta(save); writeFile(dir + L"catalogo.txt", readFile(g_root + L"pronto\\catalogo.txt")); writeFile(dir + L"encaixes.txt", readFile(g_root + L"pronto\\encaixes.txt")); grava(asav); writeFile(save + L"manifest", "manifesto"); }
     void grava(const Bytes& a) { raw = a; hdr = saveGameHeader(a); writeFile(save + L"0", raw); writeFile(save + L"1", hdr); }
     Bytes js() const { return decodeAsav(readFile(save + L"0")); }
     bool intacto() const { return readFile(save + L"0") == raw && readFile(save + L"1") == hdr && !existe(save + L"0.gdtmp") && !existe(save + L"1.gdtmp"); }
@@ -125,6 +125,28 @@ static void tNucleo() {
 static void confereTroca(const Bytes& js, const Bytes& out, int64_t g0, uint32_t k0, int64_t g, uint32_t k, const Car& c) {
     const Foto a = foto(js), b = foto(out); CHECKM(restoIgual(a, b, g0, k0, g, k), c.id); CHECKM(!b.rows.count(g0) && !b.recs.count(k0) && b.recs.count(k), c.id); const auto v = listStored(out, g_cat); const Stored* s = acha(v, g); size_t kids = 0; for (auto& q : c.kids) kids += !q.skip;
     CHECKM(s && s->key == k && s->model == rd32(c.raw, 20) && s->parked && !s->out, c.id); CHECKM(debaixo(b, g).size() == 1 + kids, c.id);
+}
+// a tunagem que foi junto: a ficha continua valida, cada encaixe inteiro e de um dos dois carros, e o que o dono mudou esta no carro novo
+typedef std::map<uint32_t, std::set<uint32_t>> Enc;
+static Enc encaixes(const std::vector<uint32_t>& w) { std::set<uint32_t> placa; for (uint32_t x : g_cat.plateWords) if (g_fit.slot(x)) placa.insert(g_fit.slot(x)); Enc o; for (uint32_t x : w) if (const uint32_t s = g_fit.slot(x)) if (!placa.count(s) && !g_cat.plateWords.count(x)) o[s].insert(x); return o; }
+static void confereTunagem(const Stored& a, const Stored& b, const Car& novo, const std::string& n) {
+    const Car *f = nullptr, *p = nullptr; for (auto& c : g_cat.cars) if (c.hash == a.model) { if (c.preset == a.preset) f = &c; if (!c.preset) p = &c; } if (!f) f = p;
+    const Enc velho = encaixes(a.parts), agora = encaixes(b.parts), fab = encaixes(f ? words(f->raw) : std::vector<uint32_t>()), dele = encaixes(words(novo.raw)); auto em = [](const Enc& e, uint32_t s) { auto q = e.find(s); return q == e.end() ? std::set<uint32_t>() : q->second; };
+    CHECKM(std::set<uint32_t>(b.parts.begin(), b.parts.end()).size() == b.parts.size(), n + ": peca repetida");
+    for (auto& q : agora) CHECKM(em(velho, q.first) == q.second || em(dele, q.first) == q.second, n + ": o encaixe " + hex8(q.first) + " nao e de nenhum dos dois");
+    if (a.model == novo.hash) { std::set<uint32_t> s; for (const Enc* e : {&velho, &fab, &dele, &agora}) for (auto& q : *e) s.insert(q.first); for (uint32_t x : s) { const bool mudou = em(velho, x) != em(fab, x); CHECKM(em(agora, x) == em(mudou ? velho : dele, x), n + (mudou ? ": ficou para tras " : ": o que era so de fabrica foi junto ") + hex8(x)); } }
+}
+static void tLeva() {
+    group("a tunagem vai junto na troca", [] {
+        const Car *base = g_cat.byId("m440851d8"), *dura = g_cat.byId("s440851d825fd8a86"); CHECK(base && dura); constexpr uint32_t kCor = 0xfdb508cb, kTeto = 0xbc96a7e5; auto em = [&](const Bytes& r, uint32_t s) { for (uint32_t w : words(r)) if (g_fit.slot(w) == s) return w; return 0u; };
+        uint32_t cor = 0; for (auto& q : g_fit.parts) if (q.second.slot == kCor && q.first != em(base->raw, kCor) && q.first != em(dura->raw, kCor) && g_fit.lists(q.first, "comet7")) cor = q.first; CHECK(cor);
+        std::vector<uint32_t> w; for (uint32_t x : words(base->raw)) w.push_back(g_fit.slot(x) == kCor ? cor : x); const Bytes velho = setWords(base->raw, w); CHECK(plateAt(velho) > 0 && words(velho) == w && setWords(base->raw, words(base->raw)) == base->raw);
+        Carried n; const Bytes novo = carryTuning(dura->raw, velho, 0, g_cat, *dura, g_fit, &n); CHECK(n.in == 1 && !n.out && !n.left && em(novo, kCor) == cor && em(novo, kTeto) == em(dura->raw, kTeto) && plateAt(novo) > 0); CHECK(em(dura->raw, kTeto) != em(base->raw, kTeto));
+        CHECK(carryTuning(dura->raw, base->raw, 0, g_cat, *dura, g_fit, &n) == dura->raw && !n.in && !n.out && !n.left);  // sem tunagem nada muda
+        CHECK(carryTuning(base->raw, dura->raw, dura->preset, g_cat, *base, g_fit, &n) == base->raw);
+        size_t i = 0; for (auto& c : g_cat.cars) { const Car& d = g_cat.cars[(i * 131 + 7) % g_cat.cars.size()]; ++i; const Bytes x = carryTuning(c.raw, d.raw, d.preset ^ 1, g_cat, c, g_fit, &n); CHECKM(plateAt(x) > 0 && rd32(x, 20) == c.hash, c.id); std::vector<uint32_t> y = words(x); CHECKM(std::set<uint32_t>(y.begin(), y.end()).size() == y.size(), c.id); }
+        RECUSA(loadFit("nada"), "arquivo de encaixes danificado"); RECUSA(loadFit("M|a,b\nS|00000001|0|00000002:5\n"), "arquivo de encaixes danificado"); RECUSA(loadFit("M|a\nS|00000001|0|00000002,00000002\n"), "arquivo de encaixes danificado");
+    });
 }
 static void tTroca() {
     const Bytes js = falso().jsav();
@@ -316,7 +338,9 @@ static void tReal() {
         for (size_t i = 0; i < s.size(); ++i) { const Bytes raw = readFile(s[i].dir + L"0"), js = decodeAsav(raw); CHECK(saveGameHeader(raw) == readFile(s[i].dir + L"1")); CHECK(decodeAsav(encodeAsav(js, raw)) == js);
             for (auto& c : listStored(js, g_cat)) if (c.parked) { ++carros; const std::string n = "save " + std::to_string(i) + " carro " + std::to_string(carros); int64_t g = 0; uint32_t k = 0; Bytes t; const Car& novo = g_cat.cars[size_t(carros * 37) % g_cat.cars.size()];
                 const std::string m = erro([&] { t = swapCar(js, g_cat, {c.guid, c.key, novo.id, ""}, &g, &k); }); if (!m.empty()) { if (!strcmp(failCode(m), "TROCA-08")) ++uso; else { ++outros[m]; CHECKM(false, n + ": " + m); } continue; } ++trocas;
-                const Original o = unpackOriginal(packOriginal(takeOriginal(js, g_cat, c.guid, c.key))); confereTroca(js, t, c.guid, c.key, g, k, novo); volta(js, t, c.guid, c.key, g, k, o, n); int64_t g2 = 0; uint32_t k2 = 0; const Bytes t2 = swapCar(t, g_cat, {g, k, g_cat.cars[3].id, ""}, &g2, &k2); volta(js, t2, c.guid, c.key, g2, k2, o, n + " (duas trocas)");
+                const Original o = unpackOriginal(packOriginal(takeOriginal(js, g_cat, c.guid, c.key))); confereTroca(js, t, c.guid, c.key, g, k, novo); volta(js, t, c.guid, c.key, g, k, o, n);
+                std::vector<const Car*> alvos{&novo}; for (auto& q : g_cat.cars) if (q.hash == c.model) alvos.push_back(&q); for (const Car* q : alvos) { int64_t g3 = 0; uint32_t k3 = 0; Carried got; const Bytes u = swapCar(js, g_cat, {c.guid, c.key, q->id, ""}, &g3, &k3, &g_fit, &got); confereTroca(js, u, c.guid, c.key, g3, k3, *q); const auto lu = listStored(u, g_cat); const Stored* b = acha(lu, g3); CHECK(b != nullptr); if (b) confereTunagem(c, *b, *q, n + " -> " + q->label); volta(js, u, c.guid, c.key, g3, k3, o, n + " com tunagem"); if (!i) printf("  %s -> %s: %d foram, %d sairam, %d nao servem\n", c.name.c_str(), q->label.c_str(), got.in, got.out, got.left); }
+                int64_t g2 = 0; uint32_t k2 = 0; const Bytes t2 = swapCar(t, g_cat, {g, k, g_cat.cars[3].id, ""}, &g2, &k2); volta(js, t2, c.guid, c.key, g2, k2, o, n + " (duas trocas)");
                 if (erro([&] { setPlate(js, g_cat, {c.guid, c.key, "", "TESTE1"}); }).empty()) ++placas; } }
         printf("  %zu saves, %d carros em garagem, %d trocados e restaurados, %d recusados por estarem em uso, %d placas\n", s.size(), carros, trocas, uso, placas);
         if (s.empty()) return; Jogo j(L"real", readFile(s[0].dir + L"0")); const Bytes js = j.js(); std::vector<Pending> p; for (auto& c : listStored(js, g_cat)) if (c.parked) p.push_back(troca(c.guid, c.key, outro(11))); if (p.empty()) return; writePending(j.dir, p); Result r = j.roda(); CHECK(r.ok); const auto h = readChanges(j.dir); std::vector<Pending> b; for (auto& c : h) if (c.ok) b.push_back(troca(c.guid, c.key, "o:" + c.original)); writePending(j.dir, b); r = j.roda(); CHECK(r.ok && r.refused == 0 && r.done == int(b.size()));
@@ -325,7 +349,7 @@ static void tReal() {
 }
 int main() {
     SetConsoleOutputCP(CP_UTF8); wchar_t b[MAX_PATH] = {}; GetCurrentDirectoryW(MAX_PATH, b); g_root = std::wstring(b) + L"\\"; if (!existe(g_root + L"pronto\\catalogo.txt")) { fprintf(stderr, "rode na raiz do repositorio (codigo/build.sh testes)\n"); return 2; }
-    g_tmp = g_root + L"build\\teste-tmp\\"; apaga(g_tmp); pasta(g_tmp); try { g_cat = loadCatalog(readFile(g_root + L"pronto\\catalogo.txt")); } catch (const std::exception& e) { fprintf(stderr, "catalogo.txt: %s\n", e.what()); return 1; }
-    tNucleo(); tTroca(); tOriginal(); tCatalogo(); tArquivos(); tAplicar(); tPacotes(); tTunagem(); tTextos(); tReal(); apaga(g_tmp);
+    g_tmp = g_root + L"build\\teste-tmp\\"; apaga(g_tmp); pasta(g_tmp); try { g_cat = loadCatalog(readFile(g_root + L"pronto\\catalogo.txt")); g_fit = loadFit(readFile(g_root + L"pronto\\encaixes.txt")); } catch (const std::exception& e) { fprintf(stderr, "catalogo.txt: %s\n", e.what()); return 1; }
+    tNucleo(); tLeva(); tTroca(); tOriginal(); tCatalogo(); tArquivos(); tAplicar(); tPacotes(); tTunagem(); tTextos(); tReal(); apaga(g_tmp);
     printf("\n%s: %d conferencias, %d falhas, %d grupo(s) pulado(s)\n", g_fails ? "FALHOU" : "PASSOU", g_checks, g_fails, g_skips); return g_fails ? 1 : 0;
 }

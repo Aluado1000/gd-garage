@@ -142,7 +142,7 @@ Tirar da garagem e chamar	ガレージから出して呼ぶ
 Traz o seu carro de verdade até você.	自分の車そのものを手元に呼ぶ。
 O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	車がガレージを出て手元に来る。スペースは空く。ミッション中は使わないこと。
 Trocar por outro veículo	別の乗り物と交換
-Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	カタログから選ぶ。新しい車は同じスペースに入り、ナンバーも同じ。元の車は保存され、「変更」タブで復元できる。
+Escolha no catálogo. O carro novo fica nesta mesma vaga, com a mesma placa e a tunagem que servir nele. O original fica guardado e pode ser restaurado na aba Mudanças.	カタログから選ぶ。新しい車は同じスペースに入り、ナンバーも同じで、合うチューニングも引き継ぐ。元の車は保存され、「変更」タブで復元できる。
 Restaurar o carro original	元の車を復元
 Volta a ser {0}, com as peças, a pintura e a placa de antes.	{0}に戻す。パーツ、塗装、ナンバーも以前のものになる。
 Mudar a placa	ナンバーを変更
@@ -553,3 +553,6 @@ Não consegui entrar na oficina: a tunagem abriu aqui mesmo	工場に入れな�
 arraste para ver o carro	ドラッグで視点を回す
 Solte o reboque antes de tunar	チューニングの前にトレーラーを外してください
 A oficina do jogo não abriu. Usei a tela do GD Garage	ゲームの工場が開かなかったため、GD Garageの画面を使います
+Falta o arquivo encaixes.txt na pasta GD Garage, então a tunagem não foi junto.	GD Garageフォルダーにencaixes.txtがないため、チューニングは引き継がれなかった。
+Foi junto a tunagem que serve neste carro.	この車に合うチューニングを引き継いだ。
+A tunagem e as cores do carro antigo foram junto.	元の車のチューニングと色を引き継いだ。

@@ -142,7 +142,7 @@ Tirar da garagem e chamar	Sortir du garage et appeler
 Traz o seu carro de verdade até você.	Fait venir votre vraie voiture jusqu'à vous.
 O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	La voiture sort du garage, sa place se libère et elle vient jusqu'à vous. À utiliser hors mission.
 Trocar por outro veículo	Remplacer par un autre véhicule
-Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	Choisissez dans le catalogue. La nouvelle voiture prend la même place et garde la même plaque. L'originale est conservée et peut être restaurée dans l'onglet Modifications.
+Escolha no catálogo. O carro novo fica nesta mesma vaga, com a mesma placa e a tunagem que servir nele. O original fica guardado e pode ser restaurado na aba Mudanças.	Choisissez dans le catalogue. La nouvelle voiture prend la même place, avec la même plaque et les modifications compatibles. L'originale est conservée et peut être restaurée dans l'onglet Modifications.
 Restaurar o carro original	Restaurer la voiture d'origine
 Volta a ser {0}, com as peças, a pintura e a placa de antes.	Redevient {0}, avec ses pièces, sa peinture et sa plaque d'avant.
 Mudar a placa	Changer la plaque
@@ -553,3 +553,6 @@ Não consegui entrar na oficina: a tunagem abriu aqui mesmo	Impossible d'entrer 
 arraste para ver o carro	glisser pour voir la voiture
 Solte o reboque antes de tunar	Détachez la remorque avant le tuning
 A oficina do jogo não abriu. Usei a tela do GD Garage	L'atelier du jeu ne s'est pas ouvert. L'écran de GD Garage est utilisé
+Falta o arquivo encaixes.txt na pasta GD Garage, então a tunagem não foi junto.	Le fichier encaixes.txt manque dans le dossier GD Garage : les modifications n'ont pas été reprises.
+Foi junto a tunagem que serve neste carro.	Les modifications compatibles avec cette voiture ont été reprises.
+A tunagem e as cores do carro antigo foram junto.	Les modifications et les couleurs de l'ancienne voiture ont été reprises.

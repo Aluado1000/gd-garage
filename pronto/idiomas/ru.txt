@@ -142,7 +142,7 @@ Tirar da garagem e chamar	Забрать из гаража и вызвать
 Traz o seu carro de verdade até você.	Доставляет к вам вашу настоящую машину.
 O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	Машина покидает гараж, место освобождается, и она появляется рядом с вами. Используйте вне миссий.
 Trocar por outro veículo	Заменить на другой транспорт
-Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	Выберите в каталоге. Новая машина займет то же место и получит тот же номер. Исходная сохраняется, ее можно восстановить на вкладке «Изменения».
+Escolha no catálogo. O carro novo fica nesta mesma vaga, com a mesma placa e a tunagem que servir nele. O original fica guardado e pode ser restaurado na aba Mudanças.	Выберите в каталоге. Новая машина займет то же место, получит тот же номер и подходящий тюнинг. Исходная сохраняется, ее можно восстановить на вкладке «Изменения».
 Restaurar o carro original	Восстановить исходную машину
 Volta a ser {0}, com as peças, a pintura e a placa de antes.	Снова будет {0}, с прежними деталями, краской и номером.
 Mudar a placa	Сменить номер
@@ -553,3 +553,6 @@ Não consegui entrar na oficina: a tunagem abriu aqui mesmo	Не удалось 
 arraste para ver o carro	тяните, чтобы осмотреть машину
 Solte o reboque antes de tunar	Отцепите прицеп перед тюнингом
 A oficina do jogo não abriu. Usei a tela do GD Garage	Мастерская игры не открылась. Используется экран GD Garage
+Falta o arquivo encaixes.txt na pasta GD Garage, então a tunagem não foi junto.	В папке GD Garage нет файла encaixes.txt, поэтому тюнинг не перенесен.
+Foi junto a tunagem que serve neste carro.	Перенесен тюнинг, который подходит этой машине.
+A tunagem e as cores do carro antigo foram junto.	Тюнинг и цвета прежней машины перенесены.

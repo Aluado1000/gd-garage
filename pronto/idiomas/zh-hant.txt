@@ -142,7 +142,7 @@ Tirar da garagem e chamar	開出車庫並叫來
 Traz o seu carro de verdade até você.	把您的車本身送到您面前。
 O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	車輛會離開車庫來到您身邊，車位也會空出來。請勿在任務中使用。
 Trocar por outro veículo	換成其他載具
-Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	從目錄中選擇。新車會停在同一個車位，車牌不變。原車會保留下來，可在「變更」分頁中還原。
+Escolha no catálogo. O carro novo fica nesta mesma vaga, com a mesma placa e a tunagem que servir nele. O original fica guardado e pode ser restaurado na aba Mudanças.	從目錄中選擇。新車會停在同一個車位，車牌不變，並保留適用的改裝。原車會保留下來，可在「變更」分頁中還原。
 Restaurar o carro original	還原原車
 Volta a ser {0}, com as peças, a pintura e a placa de antes.	變回 {0}，包括之前的零件、烤漆和車牌。
 Mudar a placa	更換車牌
@@ -553,3 +553,6 @@ Não consegui entrar na oficina: a tunagem abriu aqui mesmo	無法進入改裝�
 arraste para ver o carro	拖曳查看車輛
 Solte o reboque antes de tunar	改裝前請先卸下拖車
 A oficina do jogo não abriu. Usei a tela do GD Garage	遊戲的改裝店沒有開啟，已改用 GD Garage 的畫面
+Falta o arquivo encaixes.txt na pasta GD Garage, então a tunagem não foi junto.	GD Garage 資料夾中缺少 encaixes.txt，因此改裝未能轉移。
+Foi junto a tunagem que serve neste carro.	已轉移適用於這輛車的改裝。
+A tunagem e as cores do carro antigo foram junto.	已轉移舊車的改裝和顏色。

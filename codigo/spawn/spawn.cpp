@@ -639,7 +639,7 @@ static void pathSeen(NativeCtx* c) { InterlockedIncrement(&g_pathSeen); g_pathWa
 constexpr uint32_t kCash = 0x7C407083u; static const uint32_t kPaidLocks[] = {0xB8B5876Au, 0xD0107523u, 0x8AFA2756u, 0x688D55F4u, 0x35FBEA7Bu};  // Ultimate (2), o outro pacote (2) e o modo de jogo que o script pergunta junto
 struct Hooked { uint32_t rva; uint8_t was[22]; void* to; void** old; int id; };
 static Handler g_costWas = nullptr, g_cost2Was = nullptr, g_costsWas = nullptr, g_openWas = nullptr, g_stockWas = nullptr;
-static SRWLOCK g_freeLock = SRWLOCK_INIT; static std::vector<uint32_t> g_locks, g_paidItems, g_denied, g_opened, g_costTypes; static std::vector<std::pair<uint64_t, int32_t>> g_priceWas;
+static SRWLOCK g_freeLock = SRWLOCK_INIT; static std::vector<uint32_t> g_locks, g_paidItems, g_denied, g_opened; static std::vector<std::pair<uint64_t, int32_t>> g_priceWas;
 static volatile LONG g_free = 0, g_zeroed = 0, g_sharedPrice = -1;
 static bool in(const std::vector<uint32_t>& v, uint32_t x) { return std::find(v.begin(), v.end(), x) != v.end(); }
 static bool paidLock(uint32_t h) { return std::find(std::begin(kPaidLocks), std::end(kPaidLocks), h) != std::end(kPaidLocks); }
@@ -649,8 +649,8 @@ static bool list(uint64_t p, uint32_t least, uint32_t* n, uint32_t* step) { if (
 // um custo do banco: +0x10 lista de {moeda, quanto}, +0x18 lista de travas
 static bool ownedLock(uint32_t h) { uint64_t a[2] = {h, 0}, r[2] = {}; NativeCtx c{a, r, 2}; g_openWas(&c); return (r[0] & 0xFF) != 0; }  // a resposta do jogo, sem o gancho
 static void freeCost(uint32_t item, uint64_t cost) {
-    uint32_t n = 0, step = 0; const uint64_t locks = rd64(cost + 0x18), money = rd64(cost + 0x10); const uint32_t kind = rd32(cost); bool closed = false; if (list(locks, 4, &n, &step)) for (uint32_t i = 0; i < n; ++i) { const uint32_t h = rd32(locks + 0x28 + uint64_t(i) * step); closed = closed || (paidLock(h) && !ownedLock(h)); }
-    AcquireSRWLockExclusive(&g_freeLock); if (kind && !in(g_costTypes, kind) && g_costTypes.size() < 256) g_costTypes.push_back(kind);
+    uint32_t n = 0, step = 0; const uint64_t locks = rd64(cost + 0x18), money = rd64(cost + 0x10); bool closed = false; if (list(locks, 4, &n, &step)) for (uint32_t i = 0; i < n; ++i) { const uint32_t h = rd32(locks + 0x28 + uint64_t(i) * step); closed = closed || (paidLock(h) && !ownedLock(h)); }
+    AcquireSRWLockExclusive(&g_freeLock);
     if (list(locks, 4, &n, &step)) { if (closed) { if (!in(g_paidItems, item)) g_paidItems.push_back(item); } else for (uint32_t i = 0; i < n; ++i) { const uint32_t h = rd32(locks + 0x28 + uint64_t(i) * step); if (h && !in(g_locks, h)) g_locks.push_back(h); } }
     if (list(money, 8, &n, &step)) for (uint32_t i = 0; i < n; ++i) { const uint64_t at = money + 0x28 + uint64_t(i) * step; int32_t v = 0; if (rd32(at) != kCash || !memRead(reinterpret_cast<void*>(at + 4), &v, 4) || v <= 0) continue; if (g_sharedPrice) g_priceWas.push_back({at + 4, v}); *reinterpret_cast<int32_t*>(at + 4) = 0; InterlockedIncrement(&g_zeroed); }
     ReleaseSRWLockExclusive(&g_freeLock);
@@ -673,37 +673,34 @@ static void openIt(NativeCtx* c, Handler was) {  // (o que, ...)
     was(c); if (!g_free || !c || c->count < 0 || (c->ret[0] & 0xFF)) return; const uint32_t h = uint32_t(c->args[0]); if (!h || paidLock(h) || !fromShop()) return;
     AcquireSRWLockShared(&g_freeLock); const bool paid = in(g_paidItems, h), lock = in(g_locks, h); ReleaseSRWLockShared(&g_freeLock);
     const bool yes = !paid && (lock || (askGame(kIsItem, h) && askGame(kIsVisible, h))); if (yes) c->ret[0] = 1;
-    AcquireSRWLockExclusive(&g_freeLock); auto& l = yes ? g_opened : g_denied; if (l.size() < 512 && !in(l, h)) l.push_back(h); ReleaseSRWLockExclusive(&g_freeLock);
+    AcquireSRWLockExclusive(&g_freeLock); auto& l = yes ? g_opened : g_denied; if (l.size() < 4096 && !in(l, h)) l.push_back(h); ReleaseSRWLockExclusive(&g_freeLock);
 }
 // A tela da oficina roda na biblioteca comum dos scripts (08D17348): por isso fromShop aceita as duas.
-// O preco zerado so muda a tela: quem desconta e o jogo, pelo tipo de custo que vai no pedido de compra (+0 dos campos; o item fica em +0xC). Os presentes do
-// jogo usam o mesmo pedido com tipo 0. O gancho faz a compra virar um presente (visto em 27/12/2026: tela "GRATIS" e $580 a menos).
 static void openAll(NativeCtx* c) { openIt(c, g_openWas); }    // UNLOCK_IS_UNLOCKED
 static void stockAll(NativeCtx* c) { openIt(c, g_stockWas); }  // 0xF79734D90E203BC7, "tem para vender": se nao, a loja diz "Esgotado no momento" (Marshall, 27/12/2026)
-static Handler g_checkWas = nullptr, g_buyWas = nullptr, g_batchWas = nullptr; static volatile LONG g_gifts = 0, g_asked = 0, g_refused = 0, g_bought = 0;
-static bool isBuy(uint64_t obj) { const uint64_t type = rd64(obj); return readable(type, 0x18) && rd64(type + 0x10) == 0x23D1470118D0F6ADull; }
-static void giftOne(uint64_t obj) {
-    if (!readable(obj, 0x28)) return; if (!isBuy(obj)) return; uint32_t f[7]; memcpy(f, reinterpret_cast<const void*>(obj + 8), sizeof f);
-    AcquireSRWLockShared(&g_freeLock); const bool cost = f[0] && in(g_costTypes, f[0]); ReleaseSRWLockShared(&g_freeLock); if (cost && f[3] != kCash) { *reinterpret_cast<uint32_t*>(obj + 8) = 0; InterlockedIncrement(&g_gifts); }
-    if (f[0] && InterlockedIncrement(&g_asked) <= 12) util::log("oficina do jogo: pedido item %08X x%d, custo %08X%s, %08X %08X %08X", f[3], int(f[4]), f[0], cost ? " (tirado)" : " (desconhecido, ficou)", f[1], f[2], f[5]);
+// O preco zerado so muda a tela. Quem compra e o jogo por dentro: toda compra (peca avulsa ou em lote) confere o "liberado" em 2EC3CA0 e cobra em 2ED29C0,
+// lendo o preco de novo do banco. Os dois ganchos ficam nesses dois pontos (visto em 27/12/2026: tela "GRATIS" e o dinheiro indo embora).
+using Charge = uint64_t (*)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);  // (?, item, ?, &custo, quantos, &carteira, pedido, ?, ?)
+using Allowed = uint64_t (*)(uint64_t, uint64_t, uint64_t);  // (trava ou item, &tipo, pedido)
+static Charge g_chargeWas = nullptr; static Allowed g_allowedWas = nullptr; static Handler g_checkWas = nullptr; static volatile LONG g_gifts = 0, g_passed = 0, g_kept = 0, g_refused = 0;
+static uint64_t chargeNone(uint64_t a, uint64_t item, uint64_t b, uint64_t cost, uint64_t n, uint64_t from, uint64_t ask, uint64_t c, uint64_t d) {
+    if (!g_free || !readable(cost, 0x30)) return g_chargeWas(a, item, b, cost, n, from, ask, c, d); AcquireSRWLockShared(&g_freeLock); const bool paid = in(g_paidItems, uint32_t(item)); ReleaseSRWLockShared(&g_freeLock); if (paid) return g_chargeWas(a, item, b, cost, n, from, ask, c, d);
+    alignas(16) uint8_t mine[0x30]; memcpy(mine, reinterpret_cast<const void*>(cost), sizeof mine); uint16_t coins; memcpy(&coins, mine + 0x18, 2); if (coins && InterlockedIncrement(&g_gifts) <= 12) util::log("oficina do jogo: item %08X sem cobrar", uint32_t(item));
+    memset(mine + 0x18, 0, 2); return g_chargeWas(a, item, b, reinterpret_cast<uint64_t>(mine), n, from, ask, c, d);  // uma copia do preco com a lista de moedas vazia, como nos itens sem custo do proprio jogo. O banco nao muda
 }
-// A conferencia do pedido devolve 0 (pode) ou o motivo. Para carros que as oficinas nao vendem (Marshall) ela pode recusar a peca, e a tela diz "Esgotado".
-// O gancho aceita por ela; a compra de verdade ainda passa pelo jogo, que so guarda o que ele mesmo aceitar. "Ja tem o maximo" continua valendo.
-static void checkBuy(NativeCtx* c) {
-    uint32_t n = 0, step = 0; const bool ours = g_free && c && c->count >= 0 && fromShop() && list(c->args[1], 8, &n, &step) && step == 8; const uint64_t l = ours ? c->args[1] : 0; bool gift = ours;
-    for (uint32_t i = 0; ours && i < n; ++i) { const uint64_t o = rd64(l + 0x28 + uint64_t(i) * 8); giftOne(o); if (!readable(o, 0x28)) { gift = false; continue; } const uint32_t item = rd32(o + 0x14); AcquireSRWLockShared(&g_freeLock); gift = gift && isBuy(o) && !rd32(o + 8) && item != kCash && !in(g_paidItems, item); ReleaseSRWLockShared(&g_freeLock); }
-    g_checkWas(c); const uint32_t no = ours ? uint32_t(c->ret[0]) : 0; if (!no) return; const bool force = gift && no != 0x18F226CBu && no != 0x59CD03F1u; if (force) c->ret[0] = 0;
-    if (InterlockedIncrement(&g_refused) <= 12) { const uint64_t o = rd64(l + 0x28); util::log("oficina do jogo: pedido recusado %08X (item %08X)%s", no, readable(o, 0x28) ? rd32(o + 0x14) : 0, force ? ", aceito assim mesmo" : ""); }
+static uint64_t allowedToo(uint64_t what, uint64_t kind, uint64_t ask) {  // so o que a tela ja mostrou como liberado: o que e pago nunca entra em g_opened nem em g_locks
+    const uint64_t r = g_allowedWas(what, kind, ask); const uint32_t h = uint32_t(what); if (!g_free || (r & 0xFF) || !h || paidLock(h)) return r;
+    AcquireSRWLockShared(&g_freeLock); const bool yes = !in(g_paidItems, h) && (in(g_opened, h) || in(g_locks, h)); ReleaseSRWLockShared(&g_freeLock);
+    if (yes) { InterlockedIncrement(&g_passed); return 1; } if (InterlockedIncrement(&g_kept) <= 12) util::log("oficina do jogo: a compra parou em %08X (tipo %d)", h, readable(kind, 1) ? int(*reinterpret_cast<const uint8_t*>(kind)) : -1); return r;
 }
-static void buyOne(NativeCtx* c) {
-    const bool ours = g_free && c && c->count >= 0 && fromShop(); const uint64_t o = ours ? c->args[1] : 0; if (ours) giftOne(o); g_buyWas(c);
-    if (ours && InterlockedIncrement(&g_bought) <= 20) util::log("oficina do jogo: compra do item %08X, resposta %08X", readable(o, 0x28) ? rd32(o + 0x14) : 0, uint32_t(c->ret[0]));
+static void checkBuy(NativeCtx* c) {  // a conferencia do pedido devolve 0 (pode) ou o motivo. So para o registro: e o que a tela mostra como "Esgotado"
+    g_checkWas(c); uint32_t n = 0, step = 0; if (!g_free || !c || c->count < 0 || !uint32_t(c->ret[0]) || !fromShop()) return; if (InterlockedIncrement(&g_refused) > 20) return;
+    const uint64_t l = c->args[1], o = list(l, 8, &n, &step) && step == 8 ? rd64(l + 0x28) : 0, type = readable(o, 0x28) ? rd64(o) : 0; util::log("oficina do jogo: pedido recusado %08X (%u no pedido, tipo %llX, %08X %08X %08X %08X)", uint32_t(c->ret[0]), n, (unsigned long long)(readable(type, 0x18) ? rd64(type + 0x10) : 0), type ? rd32(o + 0x14) : 0, type ? rd32(o + 0x18) : 0, type ? rd32(o + 0x1C) : 0, type ? rd32(o + 0x24) : 0);
 }
-static void buyBatch(NativeCtx* c) { if (g_free && c && c->count >= 0 && fromShop()) giftOne(c->args[1]); g_batchWas(c); }
 static Hooked g_freeHooks[] = {
     {0x3E8B970, {0x56, 0x57, 0x48, 0x83, 0xEC, 0x28, 0x83, 0x79, 0x10, 0x00, 0x48, 0x89, 0xCE, 0x78, 0x34, 0x48, 0x8D, 0x3D, 0x5A, 0x8B, 0xC4, 0x06}, reinterpret_cast<void*>(&checkBuy), reinterpret_cast<void**>(&g_checkWas), 0},
-    {0x3E8B4D0, {0x56, 0x48, 0x83, 0xEC, 0x30, 0x83, 0x79, 0x10, 0x00, 0x48, 0x89, 0xCE, 0x0F, 0x88, 0x92, 0x00, 0x00, 0x00, 0x48, 0x8D, 0x0D, 0xF7}, reinterpret_cast<void*>(&buyOne), reinterpret_cast<void**>(&g_buyWas), 0},
-    {0x3E89A60, {0x56, 0x48, 0x83, 0xEC, 0x30, 0x83, 0x79, 0x10, 0x00, 0x48, 0x89, 0xCE, 0x0F, 0x88, 0x92, 0x00, 0x00, 0x00, 0x48, 0x8D, 0x0D, 0x67}, reinterpret_cast<void*>(&buyBatch), reinterpret_cast<void**>(&g_batchWas), 0},
+    {0x2ED29C0, {0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x55, 0x53, 0x48, 0x81, 0xEC, 0xD8, 0x01, 0x00, 0x00, 0xC5, 0xF8, 0x29}, reinterpret_cast<void*>(&chargeNone), reinterpret_cast<void**>(&g_chargeWas), 0},
+    {0x2EC3CA0, {0x41, 0x56, 0x56, 0x57, 0x53, 0x48, 0x81, 0xEC, 0x98, 0x00, 0x00, 0x00, 0x4C, 0x8B, 0x35, 0xDD, 0xF2, 0xA5, 0x07, 0x89, 0xCF, 0x48}, reinterpret_cast<void*>(&allowedToo), reinterpret_cast<void**>(&g_allowedWas), 0},
     {0x3E8CFD0, {0x56, 0x57, 0x48, 0x83, 0xEC, 0x28, 0x83, 0x79, 0x10, 0x00, 0x48, 0x89, 0xCE, 0x78, 0x45, 0x48, 0x8D, 0x3D, 0xFA, 0x74, 0xC4, 0x06}, reinterpret_cast<void*>(&costA), reinterpret_cast<void**>(&g_costWas), 0},
     {0x3E8DA70, {0x56, 0x57, 0x48, 0x83, 0xEC, 0x38, 0x83, 0x79, 0x10, 0x00, 0x48, 0x89, 0xCE, 0x78, 0x4E, 0x48, 0x8D, 0x3D, 0x5A, 0x6A, 0xC4, 0x06}, reinterpret_cast<void*>(&costB), reinterpret_cast<void**>(&g_cost2Was), 0},
     {0x3E8CB50, {0x56, 0x57, 0x48, 0x83, 0xEC, 0x28, 0x83, 0x79, 0x10, 0x00, 0x48, 0x89, 0xCE, 0x78, 0x39, 0x48, 0x8D, 0x3D, 0x7A, 0x79, 0xC4, 0x06}, reinterpret_cast<void*>(&costAll), reinterpret_cast<void**>(&g_costsWas), 0},
@@ -711,13 +708,13 @@ static Hooked g_freeHooks[] = {
     {0x44CB870, {0x56, 0x57, 0x48, 0x83, 0xEC, 0x28, 0x83, 0x79, 0x10, 0x00, 0x48, 0x89, 0xCE, 0x78, 0x34, 0x48, 0x8D, 0x3D, 0x5A, 0x8C, 0x60, 0x06}, reinterpret_cast<void*>(&openAll), reinterpret_cast<void**>(&g_openWas), 0}};
 static bool shopFree(HMODULE mod, const std::vector<uint32_t>& paid) {
     static const uint8_t kHead[] = {0x56, 0x57, 0x48, 0x83, 0xEC, 0x28, 0x83, 0x79, 0x10, 0x00, 0x48, 0x89, 0xCE, 0x78, 0x34}; for (uint32_t r : {kIsItem, kIsVisible}) { uint8_t b[sizeof kHead] = {}; if (!memRead(reinterpret_cast<void*>(g_imgLo + r), b, sizeof b) || memcmp(b, kHead, sizeof b)) return false; }
-    g_paidItems = paid; g_locks.clear(); g_denied.clear(); g_opened.clear(); g_priceWas.clear(); g_zeroed = 0; g_uiProg = 0; g_sharedPrice = -1; g_costTypes.clear(); g_gifts = g_asked = g_refused = g_bought = 0; bool ok = true;
+    g_paidItems = paid; g_locks.clear(); g_denied.clear(); g_opened.clear(); g_priceWas.clear(); g_zeroed = 0; g_uiProg = 0; g_sharedPrice = -1; g_gifts = g_passed = g_kept = g_refused = 0; bool ok = true;
     for (auto& h : g_freeHooks) { if (!h.id) h.id = hookInstall(mod, reinterpret_cast<void*>(g_imgLo + h.rva), h.to, h.old, h.was, int(sizeof h.was)); ok = ok && h.id; } g_free = ok; return ok;
 }
 static void shopFreeEnd() {
     const bool was = g_free; g_free = 0; for (auto& h : g_freeHooks) { if (h.id) hookRemove(h.id); h.id = 0; } if (!was) return;
     if (g_sharedPrice == 1) for (auto it = g_priceWas.rbegin(); it != g_priceWas.rend(); ++it) { int32_t v = -1; if (memRead(reinterpret_cast<void*>(it->first), &v, 4) && v == 0) *reinterpret_cast<int32_t*>(it->first) = it->second; }
-    auto few = [](const std::vector<uint32_t>& v) { std::string s; for (size_t i = 0; i < v.size() && i < 12; ++i) s += util::fmt(" %08X", v[i]); return s; }; util::log("oficina do jogo: precos zerados: %ld (programa %08X), liberados: %zu%s", long(g_zeroed), unsigned(g_uiProg), g_opened.size(), few(g_opened).c_str()); util::log("oficina do jogo: continuam presos: %zu%s; compras de graca: %ld, tipos de custo:%s", g_denied.size(), few(g_denied).c_str(), long(g_gifts), few(g_costTypes).c_str()); g_priceWas.clear();
+    auto few = [](const std::vector<uint32_t>& v) { std::string s; for (size_t i = 0; i < v.size() && i < 12; ++i) s += util::fmt(" %08X", v[i]); return s; }; util::log("oficina do jogo: precos zerados: %ld (programa %08X), liberados: %zu%s", long(g_zeroed), unsigned(g_uiProg), g_opened.size(), few(g_opened).c_str()); util::log("oficina do jogo: continuam presos: %zu%s; cobrancas tiradas: %ld, travas abertas na compra: %ld, paradas: %ld, recusas: %ld", g_denied.size(), few(g_denied).c_str(), long(g_gifts), long(g_passed), long(g_kept), long(g_refused)); g_priceWas.clear();
 }
 bool shopHook(HMODULE mod, bool ultimate, const std::vector<uint32_t>& paid, std::string* why) {
     if (!imageRange()) { *why = "game image not found"; return false; } g_menuSeen = g_pathSeen = 0;
@@ -726,12 +723,12 @@ bool shopHook(HMODULE mod, bool ultimate, const std::vector<uint32_t>& paid, std
     if (!g_partsHook || !g_pathHook) { *why = util::fmt("the game's functions are not the known ones (%d, %d)", g_partsHook, g_pathHook); shopClose(); return false; } g_shopAll = ultimate ? 2 : 1; if (!shopFree(mod, paid)) { shopFreeEnd(); util::log("oficina do jogo: precos e travas ficam os do jogo (funcoes diferentes)"); } return true;
 }
 // o script da oficina so existe perto dela e muda de endereco. Procura um pedaco da memoria dos scripts por quadro. 1: trocado, 0: ainda nao, -1: outro codigo
-int shopPatch() {
+int shopPatch(int most) {
     static uint64_t cur = 0, end = 0; uint8_t b[sizeof kGateWas] = {}; const uint64_t prog = currentProgram(); if (!prog) return 0; if (cur >= end) { cur = prog & ~0xFFFFFFFFull; end = cur + 0x100000000ull; }
-    for (int looks = 0; looks < 6000 && cur < end;) {
+    for (int looks = 0; looks < most && cur < end;) {
         MEMORY_BASIC_INFORMATION mi; if (!VirtualQuery(reinterpret_cast<void*>(cur), &mi, sizeof mi)) { cur = end; break; } const uint64_t hi = std::min(end, reinterpret_cast<uint64_t>(mi.BaseAddress) + mi.RegionSize); ++looks;
         if (mi.State != MEM_COMMIT || mi.Protect != PAGE_READWRITE) { cur = hi; continue; }
-        for (cur = (cur + 0xFFF) & ~0xFFFull; cur < hi && looks < 6000; cur += 0x1000, ++looks) {
+        for (cur = (cur + 0xFFF) & ~0xFFFull; cur < hi && looks < most; cur += 0x1000, ++looks) {
             uint32_t id = 0; if (!memRead(reinterpret_cast<void*>(cur + 0x10), &id, 4) || id != kShopProg || !looksLikeProgram(cur)) continue;
             if (!memRead(reinterpret_cast<void*>(cur + kShopGate), b, sizeof b)) continue; if (!memcmp(b, kGateYes, sizeof kGateYes)) { g_gate = cur + kShopGate; return 1; } if (memcmp(b, kGateWas, sizeof b)) { util::log("oficina do jogo: script em %llX com outro codigo", (unsigned long long)cur); return -1; }
             if (!memWrite(reinterpret_cast<void*>(cur + kShopGate), kGateYes, sizeof kGateYes)) return -1; g_gate = cur + kShopGate; util::log("oficina do jogo: script em %llX, aceita qualquer carro", (unsigned long long)cur); cur = end; return 1;

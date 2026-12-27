@@ -142,7 +142,7 @@ Tirar da garagem e chamar	Sacar del garaje y traer
 Traz o seu carro de verdade até você.	Te trae tu coche de verdad.
 O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	El coche sale del garaje, la plaza queda libre y llega hasta ti. Úsalo fuera de las misiones.
 Trocar por outro veículo	Cambiar por otro vehículo
-Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	Elige en el catálogo. El coche nuevo se queda en esta misma plaza y con la misma matrícula. El original queda a salvo y se puede restaurar en la pestaña Cambios.
+Escolha no catálogo. O carro novo fica nesta mesma vaga, com a mesma placa e a tunagem que servir nele. O original fica guardado e pode ser restaurado na aba Mudanças.	Elige en el catálogo. El coche nuevo se queda en esta misma plaza, con la misma matrícula y el tuning que le sirva. El original queda a salvo y se puede restaurar en la pestaña Cambios.
 Restaurar o carro original	Restaurar el coche original
 Volta a ser {0}, com as peças, a pintura e a placa de antes.	Vuelve a ser {0}, con las piezas, la pintura y la matrícula de antes.
 Mudar a placa	Cambiar matrícula
@@ -553,3 +553,6 @@ Não consegui entrar na oficina: a tunagem abriu aqui mesmo	No pude entrar al ta
 arraste para ver o carro	arrastra para ver el coche
 Solte o reboque antes de tunar	Suelta el remolque antes de personalizar
 A oficina do jogo não abriu. Usei a tela do GD Garage	El taller del juego no se abrió. Se usó la pantalla de GD Garage
+Falta o arquivo encaixes.txt na pasta GD Garage, então a tunagem não foi junto.	Falta el archivo encaixes.txt en la carpeta GD Garage, así que el tuning no se ha pasado.
+Foi junto a tunagem que serve neste carro.	Se ha pasado el tuning que sirve en este coche.
+A tunagem e as cores do carro antigo foram junto.	El tuning y los colores del coche anterior se han pasado al nuevo.

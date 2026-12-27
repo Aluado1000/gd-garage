@@ -1,5 +1,22 @@
 # Versões do GD Garage
 
+## 1.9.0 (27/12/2026)
+**Adicionado**
+- Trocar um carro por outro leva a tunagem: pintura, rodas, motor, adesivos e o resto que servir no carro novo. O que não serve fica de fora, e o carro novo sai de fábrica nessas partes.
+- Entre versões do mesmo modelo vai tudo, menos o que é daquela versão. Exemplo: um Comet S2 que vira a versão de teto de outra cor fica com o teto dela.
+- Arquivo novo na pasta GD Garage: `encaixes.txt`, com as peças que servem em cada modelo.
+
+**Corrigido**
+- A oficina aberta pelo menu mostrava as peças como grátis, mas o jogo cobrava. Agora a compra não desconta. Conferido no jogo com o Comet S2.
+- "Esgotado no momento" no DriveShaft Marshall: a compra também passa a aceitar as peças liberadas, e não só a tela. Ainda não foi conferido no jogo.
+
+**Mudou**
+- O registro anota a entrada do carro na oficina, as compras e o motivo de uma compra recusada.
+- Página do GitHub com telas novas do menu.
+
+**Problemas conhecidos**
+- A imagem engasga por uns 15 segundos enquanto o jogo leva o carro até a vaga da oficina. O menu ficou mais leve nessa hora, mas isso não resolveu.
+
 ## 1.8.0 (27/12/2026)
 **Adicionado**
 - Tunar: abre a oficina do próprio jogo para qualquer carro seu, até os que ela não aceita. Se ela não abrir, há uma tela de tunagem do menu. Rodas, pneus, cores, adesivos, lataria, luzes, vidros, interior e motor.

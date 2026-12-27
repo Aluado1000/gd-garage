@@ -4,7 +4,8 @@
 
 <p align="center">
   Menu de garagem para o modo história do <b>GTA VI</b>, feito em cima do <b>ViceHook</b>.<br>
-  Troque os carros guardados, escreva a placa e chame qualquer veículo, tudo com foto.
+  Troque os carros guardados sem perder a tunagem, tune qualquer um na oficina do jogo,<br>
+  escreva a placa e chame qualquer veículo, tudo com foto.
 </p>
 
 <p align="center">
@@ -42,6 +43,7 @@ mods/
     ├── GDGarage-Aplicar.exe
     ├── catalogo.txt
     ├── tunagem.txt
+    ├── encaixes.txt
     ├── LEIA-ME.txt
     ├── idiomas/
     └── fotos-padrao-01.pak ... fotos-padrao-12.pak
@@ -66,11 +68,24 @@ Mostra os seus veículos, com foto, lugar e placa. **Enter** abre as opções de
 
 **Trocar** põe no lugar qualquer veículo do catálogo:
 
-<img src="imagens/troca.jpg" alt="Janela de confirmar a troca" width="100%">
+<img src="imagens/trocar-com-tunagem.jpg" alt="Opções do Comet S2, com Trocar por outro veículo marcado" width="100%">
+
+<img src="imagens/troca.jpg" alt="Janela de confirmar a troca do Comet S2 pela versão de capota rígida" width="100%">
 
 - O carro novo fica na mesma vaga e com a mesma placa.
 - O carro antigo fica guardado em `GD Garage/originais`, com as peças, a pintura, a placa e o porta-malas. Dá para trazer ele de volta na aba **Mudanças**.
 - A troca entra **depois que você salva e fecha o jogo**.
+
+**A tunagem vai junto.** Pintura, rodas, motor, adesivos e tudo que servir no carro novo:
+
+| Troca | O que acontece |
+|---|---|
+| Outra versão do mesmo modelo | Vai quase tudo. O que é próprio da versão nova, como o teto, fica o dela |
+| Outro modelo | Vão as peças que o jogo aceita nos dois carros. O resto fica de fábrica |
+
+Este é um Comet S2 que virou Comet S2 capota rígida, fotografado pelo mod dentro do jogo. Na troca, 108 mudanças do carro antigo foram junto. Depois ele ainda passou pela oficina:
+
+<img src="imagens/comet-depois.jpg" alt="Comet S2 capota rígida no jogo, com a pintura, as rodas, os para-choques e o aerofólio" width="100%">
 
 ### Colocar na garagem
 
@@ -97,11 +112,13 @@ Em Minha garagem, aperte **P** e escreva. A janela mostra como a placa vai ficar
 
 O carro vai para a oficina do próprio jogo, com o menu, a câmera e as barras dela. Ela passa a aceitar também os carros que recusa, como o DriveShaft Marshall.
 
+<img src="imagens/tunar.jpg" alt="Opções do Comet S2, com Tunar marcado" width="100%">
+
 - Em Minha garagem, **Enter** no carro e **Tunar**. Se você não estiver dentro, ele vem até você.
 - Ou, dentro de qualquer carro parado, em **Opções > Tunar este carro**.
 - A lista soma as peças de todas as oficinas comuns do jogo. As das oficinas da Ultimate Edition só aparecem se o jogo disser que você tem a edição.
 - As peças presas por corridas ou missões ficam liberadas. Vale só na oficina aberta pelo menu.
-- **Atenção ao dinheiro:** a tela mostra os preços como grátis, mas o jogo ainda cobra as peças. Salve antes de tunar.
+- **De graça:** aberta pelo menu, a oficina não cobra as peças. Nas oficinas normais, os preços são os do jogo.
 - O carro volta para onde estava quando você termina. Se a oficina do jogo não abrir, aparece a tela de tunagem do GD Garage (TUNAR-07).
 - Arraste com o mouse, fora da lista, para girar a câmera; a rodinha aproxima. No controle: analógico direito e gatilhos. **R** devolve a vista da peça.
 - Cada peça tem a sua vista: roda, frente, traseira, motor com o capô aberto, volante e bancos por dentro.
@@ -213,9 +230,8 @@ Trocas e placas mexem no arquivo do save. Por isso:
 
 ## Problemas conhecidos
 
-- **Preço na oficina:** aberta pelo menu, ela mostra as peças como grátis, mas o jogo ainda cobra. Vai ser corrigido.
-- **Marshall na oficina:** pintura, envelopamento, kit de roda, janela e pneus apareciam como "Esgotado no momento". A correção está na 1.8.0, mas ainda não foi conferida no jogo.
-- **Carro travando ao entrar na oficina:** aconteceu com o Comet S2.
+- **Marshall na oficina:** pintura, envelopamento, kit de roda, janela e pneus apareciam como "Esgotado no momento". A correção está na 1.9.0, mas ainda não foi conferida no jogo.
+- **Entrada na oficina engasgando:** a imagem trava um pouco por uns 15 segundos, enquanto o jogo leva o carro até a vaga. Depois volta ao normal.
 - **Cargobob:** pode derrubar o jogo ao ser criado. O menu avisa antes, e ele é o único sem foto.
 - **"Precisa estar guardado numa garagem":** o carro estava na rua quando você salvou. Guarde, salve e tente de novo.
 - **Performance no talo:** nem todo carro tem todas as peças, e o aviso na tela diz quais entraram. O jogo não tem suspensão por nível.
@@ -229,8 +245,9 @@ Trocas e placas mexem no arquivo do save. Por isso:
 
 - **No Larp More Better 0.8.1, com o ViceHook 0.31.0, dentro do jogo:** a 1.7.0, com o controle, e os 13 idiomas na aba Opções.
 - **No Larp More Better 0.8.1, com o ViceHook 0.27.0, dentro do jogo:** na 1.8.0, abrir a oficina do jogo com o Growler, o Marshall e o Comet S2, sair e achar a tunagem do Growler e do Comet S2 no save.
+- **No mesmo Larp, dentro do jogo, a 1.9.0:** trocar um Comet S2 tunado pela versão de capota rígida, com a tunagem junto, e comprar peças na oficina sem o dinheiro baixar.
 - **No VODKA, dentro do jogo:** as funções que já existiam até a 1.5.0.
-- **Falta testar no jogo:** a 1.8.0 no VODKA; na tela reserva da tunagem, a câmera de cada peça, as barras e as peças novas da lista; a 1.7.0 no VODKA, e a foto nova saindo de uma oficina de verdade. O teste mudou as peças por comando.
+- **Falta testar no jogo:** a tunagem na troca entre modelos diferentes; o Marshall na oficina da 1.9.0; a 1.8.0 e a 1.9.0 no VODKA; na tela reserva da tunagem, a câmera de cada peça, as barras e as peças novas da lista; a 1.7.0 no VODKA, e a foto nova saindo de uma oficina de verdade. O teste mudou as peças por comando.
 
 Achou um erro? Abra uma [issue](https://github.com/Aluado1000/gd-garage/issues) e mande o arquivo que **Opções > Juntar os registros** cria em `GD Garage/logs`. Se aparecer um código, como `TROCA-02`, escreva junto.
 

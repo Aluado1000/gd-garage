@@ -142,7 +142,7 @@ Tirar da garagem e chamar	차고에서 꺼내 호출
 Traz o seu carro de verdade até você.	실제 내 차를 현재 위치로 가져옵니다.
 O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	차가 차고에서 나와 내게 오고 자리는 비워집니다. 임무 중에는 사용하지 마십시오.
 Trocar por outro veículo	다른 차량으로 교체
-Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	카탈로그에서 고르십시오. 새 차는 같은 자리에 같은 번호판으로 들어갑니다. 원래 차는 따로 보관되며 변경 사항 탭에서 복원할 수 있습니다.
+Escolha no catálogo. O carro novo fica nesta mesma vaga, com a mesma placa e a tunagem que servir nele. O original fica guardado e pode ser restaurado na aba Mudanças.	카탈로그에서 고르십시오. 새 차는 같은 자리에 같은 번호판으로 들어가며, 맞는 튜닝도 함께 옮겨집니다. 원래 차는 따로 보관되며 변경 사항 탭에서 복원할 수 있습니다.
 Restaurar o carro original	원래 차량 복원
 Volta a ser {0}, com as peças, a pintura e a placa de antes.	이전 부품, 도색, 번호판 그대로 {0} 복원.
 Mudar a placa	번호판 변경
@@ -553,3 +553,6 @@ Não consegui entrar na oficina: a tunagem abriu aqui mesmo	정비소에 들어�
 arraste para ver o carro	드래그해서 둘러보기
 Solte o reboque antes de tunar	튜닝하기 전에 트레일러를 분리하세요
 A oficina do jogo não abriu. Usei a tela do GD Garage	게임 정비소가 열리지 않아 GD Garage 화면을 사용합니다
+Falta o arquivo encaixes.txt na pasta GD Garage, então a tunagem não foi junto.	GD Garage 폴더에 encaixes.txt 파일이 없어 튜닝을 옮기지 못했습니다.
+Foi junto a tunagem que serve neste carro.	이 차에 맞는 튜닝을 옮겼습니다.
+A tunagem e as cores do carro antigo foram junto.	이전 차의 튜닝과 색상을 옮겼습니다.

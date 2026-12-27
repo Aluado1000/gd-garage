@@ -142,7 +142,7 @@ Tirar da garagem e chamar	Take out of garage and call
 Traz o seu carro de verdade até você.	Brings your actual car to you.
 O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	The car leaves the garage, its spot is freed up and it comes to you. Use it outside missions.
 Trocar por outro veículo	Replace with another vehicle
-Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	Choose from the catalog. The new car takes this same spot and keeps the same plate. The original is kept safe and can be restored in the Changes tab.
+Escolha no catálogo. O carro novo fica nesta mesma vaga, com a mesma placa e a tunagem que servir nele. O original fica guardado e pode ser restaurado na aba Mudanças.	Choose from the catalog. The new car takes this same spot, with the same plate and any tuning that fits it. The original is kept safe and can be restored in the Changes tab.
 Restaurar o carro original	Restore the original car
 Volta a ser {0}, com as peças, a pintura e a placa de antes.	Goes back to being {0}, with its previous parts, paint and plate.
 Mudar a placa	Change plate
@@ -553,3 +553,6 @@ Não consegui entrar na oficina: a tunagem abriu aqui mesmo	Couldn't get into th
 arraste para ver o carro	drag to look around
 Solte o reboque antes de tunar	Detach the trailer before tuning
 A oficina do jogo não abriu. Usei a tela do GD Garage	The game's workshop didn't open. Using the GD Garage screen instead
+Falta o arquivo encaixes.txt na pasta GD Garage, então a tunagem não foi junto.	The file encaixes.txt is missing from the GD Garage folder, so the tuning was not carried over.
+Foi junto a tunagem que serve neste carro.	The tuning that fits this car was carried over.
+A tunagem e as cores do carro antigo foram junto.	The old car's tuning and colors were carried over.

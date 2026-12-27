@@ -142,7 +142,7 @@ Tirar da garagem e chamar	Wyjmij z garażu i wezwij
 Traz o seu carro de verdade até você.	Sprowadza do ciebie twoje prawdziwe auto.
 O carro sai da garagem, a vaga fica livre e ele vem até você. Use fora de missão.	Auto opuszcza garaż, zwalnia miejsce i trafia do ciebie. Używaj poza misjami.
 Trocar por outro veículo	Zamień na inny pojazd
-Escolha no catálogo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudanças.	Wybierz z katalogu. Nowe auto zajmie to samo miejsce i dostanie tę samą tablicę. Oryginał zostaje zachowany i można go przywrócić w zakładce Zmiany.
+Escolha no catálogo. O carro novo fica nesta mesma vaga, com a mesma placa e a tunagem que servir nele. O original fica guardado e pode ser restaurado na aba Mudanças.	Wybierz z katalogu. Nowe auto zajmie to samo miejsce, dostanie tę samą tablicę i pasujący tuning. Oryginał zostaje zachowany i można go przywrócić w zakładce Zmiany.
 Restaurar o carro original	Przywróć oryginalne auto
 Volta a ser {0}, com as peças, a pintura e a placa de antes.	Znów będzie tu {0}, z dawnymi częściami, lakierem i tablicą.
 Mudar a placa	Zmień tablicę
@@ -553,3 +553,6 @@ Não consegui entrar na oficina: a tunagem abriu aqui mesmo	Nie udało się wjec
 arraste para ver o carro	przeciągnij, aby obejrzeć auto
 Solte o reboque antes de tunar	Odczep przyczepę przed tuningiem
 A oficina do jogo não abriu. Usei a tela do GD Garage	Warsztat gry się nie otworzył. Użyto ekranu GD Garage
+Falta o arquivo encaixes.txt na pasta GD Garage, então a tunagem não foi junto.	W folderze GD Garage brakuje pliku encaixes.txt, więc tuning nie został przeniesiony.
+Foi junto a tunagem que serve neste carro.	Przeniesiono tuning, który pasuje do tego auta.
+A tunagem e as cores do carro antigo foram junto.	Przeniesiono tuning i kolory poprzedniego auta.

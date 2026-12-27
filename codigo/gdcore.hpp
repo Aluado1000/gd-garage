@@ -582,6 +582,43 @@ inline uint32_t fresh(const std::string& seed, std::set<uint32_t>& taken) {
     for (int k = 0;; ++k) { uint32_t x = joaat(seed + ":" + std::to_string(k)); if (x && x != 0xFFFFFFFFu && taken.insert(x).second) return x; }
 }
 
+// ---------------------------------------------------------------- a tunagem que vai junto na troca (encaixes.txt)
+// Cada peca de um carro ocupa um encaixe (o jogo poe duas em poucos deles: vao juntas). So vai o que o dono mudou: o que o carro antigo tinha de fabrica fica com ele,
+// senao o carro novo perderia o que tem de proprio (a capota rigida do Comet S2, por exemplo).
+struct Fit {
+    std::vector<std::string> models; std::vector<std::vector<uint32_t>> groups{{}}; struct P { uint32_t slot, group; }; std::map<uint32_t, P> parts; std::set<uint32_t> common;  // common: encaixes de uso geral, com pecas que servem em varios modelos
+    uint32_t slot(uint32_t w) const { auto f = parts.find(w); return f == parts.end() ? 0 : f->second.slot; }
+    bool lists(uint32_t w, const std::string& model) const { auto f = parts.find(w); if (f != parts.end()) for (uint32_t m : groups[f->second.group]) if (models[m] == model) return true; return false; }
+};
+inline Fit loadFit(const Bytes& txt) {
+    static const char* const bad = "arquivo de encaixes danificado"; Fit o; for (auto& l0 : split(txt, '\n')) {
+        std::string l = l0; if (!l.empty() && l.back() == '\r') l.pop_back(); if (l.size() < 3 || l[1] != '|') continue;
+        if (l[0] == 'M') o.models = split(l.substr(2), ',');
+        else if (l[0] == 'G') { o.groups.emplace_back(); for (auto& x : split(l.substr(2), ',')) { const uint32_t m = hx(x); need(m < o.models.size(), bad); o.groups.back().push_back(m); } }
+        else if (l[0] == 'S') { auto f = split(l, '|'); need(f.size() == 4, bad); const uint32_t s = hx(f[1]); need(s, bad); if (f[2] == "1") o.common.insert(s); for (auto& x : split(f[3], ',')) { need(x.size() == 8 || (x.size() > 9 && x[8] == ':'), bad); const uint32_t w = hx(x.substr(0, 8)), g = x.size() > 9 ? hx(x.substr(9)) : 0; need(w && g < o.groups.size() && o.parts.insert({w, {s, g}}).second, bad); } }
+    }
+    need(!o.models.empty() && !o.parts.empty(), bad); return o;
+}
+inline Bytes setWords(const Bytes& r, const std::vector<uint32_t>& w) {
+    const size_t was = words(r).size(); need(r.size() >= 54 && w.size() < 1000, "ficha nova invalida"); Bytes mid; for (uint32_t x : w) mid.append(reinterpret_cast<const char*>(&x), 4);
+    Bytes o = r.substr(0, 42) + mid + r.substr(42 + 4*was); wr32(o, 0, uint32_t(o.size())); wr32(o, 30, uint32_t(4*w.size() + 4)); o[38] = char(w.size()); o[39] = char(w.size() >> 8); return o;
+}
+struct Carried { int in = 0, out = 0, left = 0; };  // pecas que foram, que sairam (o dono tinha tirado) e que nao servem no carro novo
+inline Bytes carryTuning(const Bytes& fresh, const Bytes& old, uint32_t preset, const Catalog& k, const Car& car, const Fit& fit, Carried* n) {
+    const uint32_t hash = rd32(old, 20); const Car *stock = nullptr, *plain = nullptr; for (auto& c : k.cars) if (c.hash == hash) { if (c.preset == preset) stock = &c; if (!c.preset) plain = &c; } if (!stock) stock = plain;
+    std::set<uint32_t> skip; for (uint32_t w : k.plateWords) if (fit.slot(w)) skip.insert(fit.slot(w));  // a placa tem o proprio caminho, em putCar
+    typedef std::set<uint32_t> Set; auto bySlot = [&](const std::vector<uint32_t>& v) { std::map<uint32_t, Set> o; for (uint32_t w : v) { const uint32_t s = fit.slot(w); if (s && !skip.count(s) && !k.plateWords.count(w)) o[s].insert(w); } return o; };
+    const auto was = bySlot(stock ? words(stock->raw) : std::vector<uint32_t>()), now = bySlot(words(old)); const bool same = hash == car.hash;
+    Set has; for (auto& c : k.cars) if (c.hash == car.hash) for (uint32_t w : words(c.raw)) has.insert(fit.slot(w));  // os encaixes que este modelo usa, em alguma versao
+    auto fits = [&](uint32_t s, uint32_t w) { const auto& g = fit.groups[fit.parts.at(w).group]; return same || fit.lists(w, car.model) || (has.count(s) && fit.common.count(s) && (g.empty() || g.size() >= 5)); };
+    std::map<uint32_t, Set> put; Set drop; Carried q;
+    for (auto& p : now) { auto f = was.find(p.first); if (f != was.end() && f->second == p.second) continue; if (std::all_of(p.second.begin(), p.second.end(), [&](uint32_t w) { return fits(p.first, w); })) put[p.first] = p.second; else ++q.left; }
+    if (same && stock) for (auto& p : was) if (!now.count(p.first)) drop.insert(p.first);
+    std::vector<uint32_t> w; Set mine; for (uint32_t x : words(fresh)) { const uint32_t s = fit.slot(x); auto f = put.find(s); if (s && drop.count(s)) { ++q.out; continue; } if (s && f != put.end()) { if (f->second.count(x)) mine.insert(x); else continue; } w.push_back(x); }
+    for (auto& p : put) { bool any = false; for (uint32_t x : p.second) if (!mine.count(x)) { w.push_back(x); any = true; } q.in += any; }
+    if (n) *n = q; return q.in || q.out ? setWords(fresh, w) : fresh;
+}
+
 // O carro que entra na vaga: do catalogo (swapCar) ou o original guardado (restoreCar). A troca em si e uma so (putCar).
 struct Part { int parent = -1; int num = 0; std::vector<std::string> col; };  // parent: -1 = o carro, ou o indice de outra peca (sempre anterior). num: ordem na numeracao. col: colunas 2 em diante, como no save
 struct Entry { uint32_t hash = 0; Bytes raw; std::vector<std::string> col; std::vector<Part> parts; int flags = 0; bool original = false; };  // col: colunas 2 a 18 do veiculo (a vaga, a serie, a ficha e a garagem sao preenchidas na troca)
@@ -688,9 +725,11 @@ inline Bytes putCar(const Bytes& jsav, const Catalog& k, const Swap& sw, const E
     if (newKey) *newKey = key;
     return out;
 }
-inline Bytes swapCar(const Bytes& jsav, const Catalog& k, const Swap& sw, int64_t* newGuid = nullptr, uint32_t* newKey = nullptr) {
+// fit: leva junto a tunagem do carro que sai
+inline Bytes swapCar(const Bytes& jsav, const Catalog& k, const Swap& sw, int64_t* newGuid = nullptr, uint32_t* newKey = nullptr, const Fit* fit = nullptr, Carried* n = nullptr) {
     const Car* car = k.byId(sw.car); need(car, "carro novo nao existe no catalogo"); Entry e; e.hash = car->hash; e.raw = car->raw; e.flags = car->flags;
     e.col = {std::to_string(car->item), "", "1", "false", "0", "", "", "0", "0", "", "32", "0", "", "0", std::to_string(int32_t(car->preset)), "true", "0"};
+    if (fit) { const Target g = openCar(jsav, sw.guid, sw.key); const Bytes& old = g.recs[size_t(g.rec)].raw; need(old.size() >= 54, "veiculo sem ficha"); e.raw = carryTuning(car->raw, old, uint32_t(num(g.v.list[1][16].tok[size_t(g.old.pos)])), k, *car, *fit, n); }
     for (size_t i = 0; i < car->kids.size(); ++i) { auto& c = car->kids[i]; if (!c.skip) e.parts.push_back({-1, int(i) + 1, {std::to_string(c.item), std::to_string(c.slot), "1", c.eq ? "true" : "false"}}); }
     return putCar(jsav, k, sw, e, newGuid, newKey);
 }

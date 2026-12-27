@@ -15,7 +15,7 @@
 #include <memory>
 
 // ============================================================ utilidades
-constexpr const char* kVersao = "1.8.0";
+constexpr const char* kVersao = "1.9.0";
 static HMODULE g_mod; static std::wstring g_dir, g_photos, g_new;  // g_photos: as antigas, por modelo; g_new: as do estudio, uma por opcao do catalogo
 namespace util {
 std::string fmt(const char* f, ...) { char b[2048]; va_list a; va_start(a, f); vsnprintf(b, sizeof b, f, a); va_end(a); return b; }
@@ -791,7 +791,7 @@ static void askActions() {
     if (!g_data || g_sel >= int(g_data->mine.size())) return; const gd::Stored s = g_data->mine[size_t(g_sel)]; g_actCar = s; g_acts.clear(); g_actSel = 0; const bool street = s.where == "Fora da garagem", held = inPound(s);
     if (!held && s.owned) g_acts.push_back({street ? T("Chamar") : T("Tirar da garagem e chamar"), street ? T("Traz o seu carro de verdade at\u00E9 voc\u00EA.") : T("O carro sai da garagem, a vaga fica livre e ele vem at\u00E9 voc\u00EA. Use fora de miss\u00E3o."), [s] { g_open = false; g_later = [s] { callReal(s); }; }});
     if (!held && s.owned) g_acts.push_back({T("Tunar"), street ? T("Abre a oficina do menu com ele. Se voc\u00EA n\u00E3o estiver dentro, ele vem at\u00E9 voc\u00EA. Fica no carro quando voc\u00EA salvar o jogo.") : T("O carro sai da garagem, vem at\u00E9 voc\u00EA e a oficina do menu abre. Fica no carro quando voc\u00EA salvar o jogo."), [s] { g_open = false; g_later = [s] { tuneStored(s); }; }});
-    if (s.parked) g_acts.push_back({T("Trocar por outro ve\u00EDculo"), T("Escolha no cat\u00E1logo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudan\u00E7as."), [s] { go(TCat); g_swap = s.guid; }});
+    if (s.parked) g_acts.push_back({T("Trocar por outro ve\u00EDculo"), T("Escolha no cat\u00E1logo. O carro novo fica nesta mesma vaga, com a mesma placa e a tunagem que servir nele. O original fica guardado e pode ser restaurado na aba Mudan\u00E7as."), [s] { go(TCat); g_swap = s.guid; }});
     if (const gd::Change* c = changeOf(s.guid)) { const gd::Change k = *c; const gd::Original* o = original(k.original); g_acts.push_back({T("Restaurar o carro original"), T("Volta a ser {0}, com as pe\u00E7as, a pintura e a placa de antes.", o ? o->label : k.from), [k] { restore(k); }}); }
     if (s.parked) g_acts.push_back({T("Mudar a placa"), T("Voc\u00EA escreve a placa e ela \u00E9 gravada quando voc\u00EA salvar e fechar o jogo."), [] { askPlate(); }});
     if (s.parked && !s.out) g_acts.push_back({T("Guardar o meu e pegar este"), T("Dentro do seu carro: o menu leva voc\u00EA at\u00E9 a garagem, ele fica guardado e este vem para a sua m\u00E3o."), [s] { askGarage(s.guid); }});
@@ -1164,7 +1164,7 @@ static bool g_shopHere = false;  // a tela reserva fica na rua: dentro de uma of
 static bool shopGame(const Vehicle& v, const Dim& d) {  // true: o menu do jogo abriu (e ja fechou)
     std::string why; if (!has(0xB7CB1BED799F158Eull)) return false; std::vector<uint32_t> paid; if (g_tun && !ultimate()) for (auto& p : g_tun->parts) if (p.paid) paid.push_back(p.id); if (!vspawn::shopHook(g_mod, ultimate(), paid, &why)) { util::log("oficina do jogo: %s", why.c_str()); return false; }
     g_shopHere = true; util::log("oficina do jogo: Ultimate Edition %s", ultimate() ? "sim" : "nao"); util::log("oficina do jogo: saldo antes %d", cash()); auto rooms = shopRooms(); const Vector3 h = ENTITY::GET_ENTITY_COORDS(v, FALSE); g_shop.on = true; g_shop.v = v; g_shop.home = h; g_shop.head = ENTITY::GET_ENTITY_HEADING(v); g_going = T("Indo para a oficina\u2026"); int patched = 0; bool menu = false;
-    auto frame = [&](bool dark) { if (dark) { SetEnvironmentVariableW(L"GD_MENU_ABERTO", L"1"); cover(); blockGameInput(VH_BLOCK_KEYBOARD | VH_BLOCK_PAD_NAV | VH_BLOCK_MOUSE); } g_keys.clear(); g_tick = GetTickCount64(); if (!patched) patched = vspawn::shopPatch(); scriptWait(0); return game::exists(v) && (!dark || myCar() == v); };  // no menu do jogo o motorista pode aparecer fora do carro
+    auto frame = [&](bool dark) { if (dark) { SetEnvironmentVariableW(L"GD_MENU_ABERTO", L"1"); cover(); blockGameInput(VH_BLOCK_KEYBOARD | VH_BLOCK_PAD_NAV | VH_BLOCK_MOUSE); } g_keys.clear(); g_tick = GetTickCount64(); if (!patched) patched = vspawn::shopPatch(dark ? 6000 : 600); scriptWait(0); return game::exists(v) && (!dark || myCar() == v); };  // no menu do jogo o motorista pode aparecer fora do carro
     std::vector<std::pair<ShopRoom, const GameShop*>> go; for (auto& r : rooms) for (auto& g : kDoors) if (!strcmp(r.name, g.name)) go.push_back({r, &g}); std::sort(go.begin(), go.end(), [&](auto& a, auto& b) { return std::hypot(a.first.at.x - h.x, a.first.at.y - h.y) < std::hypot(b.first.at.x - h.x, b.first.at.y - h.y); }); if (go.size() > 2) go.resize(2);
     const float up = std::clamp(-d.a.z, .3f, 3.f) + .15f; bool alive = true;
     for (auto& [r, g] : go) {
@@ -1183,10 +1183,12 @@ static bool shopGame(const Vehicle& v, const Dim& d) {  // true: o menu do jogo 
         }
         for (const double t = now(); alive && now() - t < 4 && !vspawn::shopCame();) alive = frame(true);  // no meio dela, mais um pouco
         if (!alive) break; if (!vspawn::shopCame()) { util::log("oficina do jogo: %s nao reagiu ao carro", r.name); continue; }
-        util::log("oficina do jogo: %s recebeu o carro", r.name); ENTITY::FREEZE_ENTITY_POSITION(v, FALSE); SetEnvironmentVariableW(L"GD_MENU_ABERTO", nullptr); double calm = 0, off = 0, still = now(), walk = 0; const double t1 = now(); Vector3 last = ENTITY::GET_ENTITY_COORDS(v, FALSE), spot{}; bool set = false, in = false;
+        util::log("oficina do jogo: %s recebeu o carro", r.name); ENTITY::FREEZE_ENTITY_POSITION(v, FALSE); SetEnvironmentVariableW(L"GD_MENU_ABERTO", nullptr); double calm = 0, off = 0, still = now(), walk = 0; const double t1 = now(); Vector3 last = ENTITY::GET_ENTITY_COORDS(v, FALSE), spot{}; bool set = false, in = false; int slow = 0, seen = 0; double told = 0, was = now(), worst = 0;
         while (alive) {  // daqui em diante a tela e do jogo. Acabou quando o carro, que ficou parado na vaga, esta fora do predio: e o jogo que o leva para fora.
             // A camera nao serve de sinal: a do menu da oficina conta como a de dirigir (visto em 27/12/2026)
             alive = frame(false); const bool drive = CAM::IS_GAMEPLAY_CAM_RENDERING(); if (drive) off = 0; else if (off == 0) off = now(); if (!menu && (vspawn::shopMenu() || (off > 0 && now() - off > 4))) { menu = true; util::log("oficina do jogo: o menu do jogo abriu (pecas pedidas: %d, camera dela: %d)", vspawn::shopMenu(), !drive); } if (!menu && now() - t1 > 45) break;
+            { const double n = now(), gap = n - was; was = n; ++seen; if (gap > worst) worst = gap; if (gap > .05) ++slow; }  // a entrada: um carro que engasga aparece aqui, andando ou nao, e se foi o jogo que parou
+            if (alive && !set && now() - t1 < 20 && now() - told > 1) { told = now(); const Vector3 c = ENTITY::GET_ENTITY_COORDS(v, FALSE); util::log("oficina do jogo: entrando %.0f s: %.1f, %.1f, %.1f, %.1f m/s, quadros %d (lentos %d, pior %.0f ms)", now() - t1, c.x, c.y, c.z, ENTITY::GET_ENTITY_SPEED(v), seen, slow, worst * 1000); seen = slow = 0; worst = 0; }
             if (!alive) break; const Vector3 c = ENTITY::GET_ENTITY_COORDS(v, FALSE); const bool inside = INTERIOR::GET_INTERIOR_FROM_ENTITY(v) != 0; if (std::hypot(c.x - last.x, c.y - last.y) > .15f) { last = c; still = now(); }
             if (menu && now() - still > 3 && (!set || (in && inside && std::hypot(c.x - spot.x, c.y - spot.y) > 1))) { set = true; spot = c; in = inside; util::log("oficina do jogo: na vaga em %.1f, %.1f (dentro %d)", c.x, c.y, inside); }
             if (set && now() - t1 > 10 && (!in || !inside) && std::hypot(c.x - spot.x, c.y - spot.y) > 3) { if (calm == 0) calm = now(); if (now() - calm > 1) { util::log("oficina do jogo: o carro saiu"); break; } } else calm = 0;
