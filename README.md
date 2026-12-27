@@ -41,6 +41,7 @@ mods/
 └── GD Garage/
     ├── GDGarage-Aplicar.exe
     ├── catalogo.txt
+    ├── tunagem.txt
     ├── LEIA-ME.txt
     ├── idiomas/
     └── fotos-padrao-01.pak ... fotos-padrao-12.pak
@@ -92,6 +93,25 @@ Em Minha garagem, aperte **P** e escreva. A janela mostra como a placa vai ficar
 - Com até 6, o emblema fica no meio. Com 7 ou 8, o texto fica seguido.
 - Fica gravada no carro depois que você salva e fecha o jogo.
 
+### Tunar
+
+O carro vai para a oficina do próprio jogo, com o menu, a câmera e as barras dela. Ela passa a aceitar também os carros que recusa, como o DriveShaft Marshall.
+
+- Em Minha garagem, **Enter** no carro e **Tunar**. Se você não estiver dentro, ele vem até você.
+- Ou, dentro de qualquer carro parado, em **Opções > Tunar este carro**.
+- A lista soma as peças de todas as oficinas comuns do jogo. As das oficinas da Ultimate Edition só aparecem se o jogo disser que você tem a edição.
+- As peças presas por corridas ou missões ficam liberadas. Vale só na oficina aberta pelo menu.
+- **Atenção ao dinheiro:** a tela mostra os preços como grátis, mas o jogo ainda cobra as peças. Salve antes de tunar.
+- O carro volta para onde estava quando você termina. Se a oficina do jogo não abrir, aparece a tela de tunagem do GD Garage (TUNAR-07).
+- Arraste com o mouse, fora da lista, para girar a câmera; a rodinha aproxima. No controle: analógico direito e gatilhos. **R** devolve a vista da peça.
+- Cada peça tem a sua vista: roda, frente, traseira, motor com o capô aberto, volante e bancos por dentro.
+- As barras mostram velocidade, aceleração, asfalto, lama e durabilidade, e mudam com a peça que você está olhando.
+- Tem rodas, pneus, cores, adesivos, lataria, luzes, vidros, interior e motor. Cada carro mostra só as peças que o jogo tem para ele.
+- Ao passar por uma peça ou cor, ela já aparece no carro. **Enter** confirma; voltar sem confirmar devolve a de antes.
+- **Setas** movem, **Q** e **E** giram o carro, **Z** aproxima e **Backspace** volta. **Desfazer tudo** devolve o carro como estava ao entrar.
+- Salve o jogo para a tunagem ficar. O menu lê o save novo e avisa se ela está lá.
+- Num carro que não é seu, a tunagem some junto com ele.
+
 ### Catálogo
 
 São 593 veículos e versões, separados em 21 pastas: super, esportivos, motos, aviões, helicópteros, barcos, militares e outras. A pasta **Carros extras** tem as versões especiais.
@@ -111,6 +131,7 @@ As primeiras valem para o veículo em que você está.
 | Opção | O que faz |
 |---|---|
 | **Colocar na garagem** | Guarda este carro e pega outro no lugar |
+| **Tunar este carro** | Abre a oficina do menu para o carro em que você está |
 | **Performance no talo** | Troca motor, câmbio, turbo, nitro e disco de freio pelos melhores que o jogo tem para este carro. A pintura, as rodas e a lataria não mudam |
 | **Gasolina infinita** | O tanque fica sempre cheio |
 | **Carro blindado** | Batida, tiro e explosão não estragam o carro |
@@ -192,6 +213,9 @@ Trocas e placas mexem no arquivo do save. Por isso:
 
 ## Problemas conhecidos
 
+- **Preço na oficina:** aberta pelo menu, ela mostra as peças como grátis, mas o jogo ainda cobra. Vai ser corrigido.
+- **Marshall na oficina:** pintura, envelopamento, kit de roda, janela e pneus apareciam como "Esgotado no momento". A correção está na 1.8.0, mas ainda não foi conferida no jogo.
+- **Carro travando ao entrar na oficina:** aconteceu com o Comet S2.
 - **Cargobob:** pode derrubar o jogo ao ser criado. O menu avisa antes, e ele é o único sem foto.
 - **"Precisa estar guardado numa garagem":** o carro estava na rua quando você salvou. Guarde, salve e tente de novo.
 - **Performance no talo:** nem todo carro tem todas as peças, e o aviso na tela diz quais entraram. O jogo não tem suspensão por nível.
@@ -204,8 +228,9 @@ Trocas e placas mexem no arquivo do save. Por isso:
 ### O que já foi testado
 
 - **No Larp More Better 0.8.1, com o ViceHook 0.31.0, dentro do jogo:** a 1.7.0, com o controle, e os 13 idiomas na aba Opções.
+- **No Larp More Better 0.8.1, com o ViceHook 0.27.0, dentro do jogo:** na 1.8.0, abrir a oficina do jogo com o Growler, o Marshall e o Comet S2, sair e achar a tunagem do Growler e do Comet S2 no save.
 - **No VODKA, dentro do jogo:** as funções que já existiam até a 1.5.0.
-- **Falta testar no jogo:** a 1.7.0 no VODKA, e a foto nova saindo de uma oficina de verdade. O teste mudou as peças por comando.
+- **Falta testar no jogo:** a 1.8.0 no VODKA; na tela reserva da tunagem, a câmera de cada peça, as barras e as peças novas da lista; a 1.7.0 no VODKA, e a foto nova saindo de uma oficina de verdade. O teste mudou as peças por comando.
 
 Achou um erro? Abra uma [issue](https://github.com/Aluado1000/gd-garage/issues) e mande o arquivo que **Opções > Juntar os registros** cria em `GD Garage/logs`. Se aparecer um código, como `TROCA-02`, escreva junto.
 
@@ -227,7 +252,7 @@ Feito por **[Aluado1000](https://github.com/Aluado1000)**. Menu, estúdio de fot
 Usa partes e estudos destes projetos:
 
 - **Save Garage**, (C) 2026 NotHGM, GPL-3.0: dados dos veículos e a lógica de leitura e gravação do save
-- **[Kerosene](https://github.com/ACDevkit/Kerosene)**, MIT: criação de veículos ([licença](codigo/spawn/LICENSE-Kerosene.txt))
+- **[Kerosene](https://github.com/ACDevkit/Kerosene)**, MIT: criação de veículos e nomes das peças ([licença](codigo/spawn/LICENSE-Kerosene.txt))
 - **gta6-ps5-to-victory**, de Noamb15, MIT, e **GTA-6-Save-decrypt**, de alfizari: formato do save
 - **ViceHook**: a base que carrega o mod
 

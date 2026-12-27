@@ -361,3 +361,195 @@ Trabalho e serviço	작업 및 서비스
 Reboques	트레일러
 Outros	기타
 Carros extras	추가 차량
+Tunar este carro	이 차 튜닝하기
+Abre a oficina do menu para o carro em que você está, até para os que a oficina do jogo não aceita: rodas, cores, adesivos, lataria, luzes e motor.	지금 타고 있는 차로 메뉴의 정비소를 엽니다. 게임 정비소가 받지 않는 차도 됩니다: 휠, 색상, 스티커, 차체, 조명, 엔진.
+Tunar	튜닝
+Abre a oficina do menu com ele. Se você não estiver dentro, ele vem até você. Fica no carro quando você salvar o jogo.	이 차로 메뉴의 정비소를 엽니다. 타고 있지 않으면 차가 당신에게 옵니다. 게임을 저장하면 차에 남습니다.
+O carro sai da garagem, vem até você e a oficina do menu abre. Fica no carro quando você salvar o jogo.	차가 차고에서 나와 당신에게 오고 메뉴의 정비소가 열립니다. 게임을 저장하면 차에 남습니다.
+Desfazer tudo	모두 되돌리기
+Pronto	완료
+Cor {0}	색상 {0}
+Opção {0}	옵션 {0}
+Sem esta peça	이 부품 없이
+Como estava	원래대로
+Já está no carro	이미 차에 있습니다
+Já está sem esta peça	이미 이 부품이 없습니다
+{0}: colocado	{0}: 장착됨
+Peça tirada	부품을 뗐습니다
+O jogo não aceitou esta peça neste carro	게임이 이 차에 이 부품을 받아들이지 않았습니다
+O carro voltou a ser como estava	차가 원래대로 돌아왔습니다
+Algumas peças não voltaram	일부 부품이 돌아오지 않았습니다
+OFICINA	정비소
+{0}: não é um carro guardado seu, a tunagem some com ele	{0}: 보관된 내 차가 아니라서 튜닝이 차와 함께 사라집니다
+NO CARRO	장착됨
+Sem	없음
+colocar	장착
+girar	회전
+aproximar	확대
+terminar	끝내기
+Sente no lugar do motorista para tunar	튜닝하려면 운전석에 앉으세요
+Despiste a polícia antes de tunar	튜닝하기 전에 경찰을 따돌리세요
+Pare o carro antes de tunar	튜닝하기 전에 차를 세우세요
+Falta o arquivo tunagem.txt na pasta GD Garage	GD Garage 폴더에 tunagem.txt 파일이 없습니다
+Não conheço este veículo	모르는 차량입니다
+O jogo não deixa mudar as peças deste veículo	게임이 이 차량의 부품을 바꾸지 못하게 합니다
+Abrindo a oficina…	정비소를 여는 중…
+A câmera não ligou aqui. Tente num lugar aberto	여기서는 카메라가 켜지지 않았습니다. 트인 곳에서 해 보세요
+Tunagem pronta, mas {0} não é um carro guardado seu e ela não fica no save	튜닝은 끝났지만 {0}은(는) 보관된 내 차가 아니라서 저장에 남지 않습니다
+Tunagem de {0} pronta. Salve o jogo para ela ficar: o menu confere o save e avisa	{0} 튜닝 완료. 남기려면 게임을 저장하세요. 메뉴가 저장을 확인하고 알려 줍니다
+Saia deste carro primeiro: {0} vem até você e a oficina abre	먼저 이 차에서 내리세요. {0}이(가) 오고 정비소가 열립니다
+A tunagem de {0} está gravada no save	{0}의 튜닝이 저장되어 있습니다
+A tunagem de {0} não apareceu no save	{0}의 튜닝이 저장에 나타나지 않았습니다
+Desempenho	성능
+Rodas e pneus	휠과 타이어
+Pintura e adesivos	도색과 스티커
+Luzes e vidros	조명과 유리
+Interior	실내
+Câmbio	변속기
+Turbo e compressor	터보와 슈퍼차저
+Nitro	니트로
+Suspensão	서스펜션
+Preparação	세팅
+Discos de freio	브레이크 디스크
+Rodas	휠
+Cor das rodas	휠 색상
+Pneus	타이어
+Letras dos pneus	타이어 글자
+Tamanho das rodas	휠 크기
+Tamanho do aro	림 크기
+Largura das rodas	휠 너비
+Cor principal	기본 색상
+Cor secundária	보조 색상
+Terceira cor	세 번째 색상
+Tipo de pintura	도색 종류
+Acabamento	마감
+Adesivo do carro inteiro	차 전체 랩핑
+Faixas e desenhos	줄무늬와 무늬
+Adesivo do vidro traseiro	뒷유리 스티커
+Faixa do para-brisa	앞유리 띠
+Para-choque dianteiro	앞 범퍼
+Para-choque traseiro	뒤 범퍼
+Quebra-mato	불바
+Spoiler dianteiro	앞 스플리터
+Difusor traseiro	뒤 디퓨저
+Saias laterais	사이드 스커트
+Capô	보닛
+Teto	지붕
+Bagageiro de teto	루프랙
+Aerofólio	스포일러
+Escapamento	배기구
+Acessórios da caçamba	적재함 액세서리
+Engate e gancho	견인 고리
+Snorkel	스노클
+Antenas	안테나
+Faróis	전조등
+Cor dos faróis	전조등 색상
+Cor das lanternas	후미등 색상
+Luzes do teto	지붕 조명
+Luz nas rodas	휠 조명
+Película dos vidros	유리 틴팅
+Bancos	시트
+Volante	핸들
+arquivo de pecas danificado	부품 파일이 손상되었습니다
+Nível {0}	레벨 {0}
+Esportivo {0}	스포츠 {0}
+Corrida {0}	레이스 {0}
+Pista {0}	트랙 {0}
+Padrão	기본
+melhor	최고
+Acerto do motor	엔진 튜닝
+Entrada de ar	공기 흡입구
+Filtro de ar	에어 필터
+Escapamento esportivo	고성능 배기
+Redução de peso	경량화
+Tração	구동 방식
+Freios	브레이크
+Projeto completo	프로 빌드
+Conjunto de freios	브레이크 세트
+Pinças de freio	브레이크 캘리퍼
+Adesivos das pinças	캘리퍼 스티커
+Centro das rodas	휠 센터 캡
+Aros	림
+Rodas de fábrica	순정 림
+Pintura das rodas	림 도장
+Desenho do pneu	타이어 트레드
+Lateral do pneu	타이어 사이드월
+Aderência dos pneus	타이어 접지력
+Pneus traseiros	뒤 타이어
+Tamanho das rodas dianteiras	앞바퀴 크기
+Tamanho das rodas traseiras	뒷바퀴 크기
+Tamanho do aro dianteiro	앞 림 크기
+Tamanho do aro traseiro	뒤 림 크기
+Largura das rodas dianteiras	앞바퀴 폭
+Largura das rodas traseiras	뒷바퀴 폭
+Distância entre as rodas	윤거
+Distância entre as rodas dianteiras	앞 윤거
+Distância entre as rodas traseiras	뒤 윤거
+Cambagem	캠버
+Cambagem dianteira	앞 캠버
+Cambagem traseira	뒤 캠버
+Altura dianteira	앞 차고
+Altura traseira	뒤 차고
+Recuo das rodas	림 오프셋
+Recuo das rodas dianteiras	앞 림 오프셋
+Recuo das rodas traseiras	뒤 림 오프셋
+Espaçador das rodas traseiras	뒷바퀴 스페이서
+Cor de fábrica	순정 색상
+Quarta cor	네 번째 색상
+Quinta cor	다섯 번째 색상
+Adesivos das janelas laterais	옆 유리 스티커
+Adesivos do para-brisa	앞유리 스티커
+Adesivos do emblema	엠블럼 스티커
+Marcas de patrocinador	파트너 태그
+Adesivos de aviso	경고 스티커
+Pacote de adesivos	스티커 팩
+Adesivo avulso	단품 스티커
+Adesivos do aerofólio	스포일러 스티커
+Adesivos dos faróis	전조등 스티커
+Desenho do vidro traseiro	뒷유리 데칼
+Cor do letreiro	간판 색상
+Cores da moto	오토바이 색상
+Cor do motor da moto	오토바이 엔진 색상
+Cor do escapamento da moto	오토바이 배기구 색상
+Detalhes da moto	오토바이 트림
+Nome do barco	보트 이름
+Número do barco	보트 번호
+Pintura do barco	보트 도장
+Adesivos do motor de popa	선외기 스티커
+Acessórios externos	외장 액세서리
+Carga	화물
+Porta-malas	트렁크
+Caçamba	적재함
+Janelas	창문
+Portas	문
+Para-lamas	펜더
+Peças aerodinâmicas	에어로 파츠
+Carroceria	차체
+Chassi	섀시
+Emblemas	엠블럼
+Plaquinhas	명판
+Hastes de meio-fio	커브 필러
+Fogo no escapamento	배기 화염
+Farol de busca	탐조등
+Luzes da caçamba	적재함 조명
+Película do para-brisa	앞유리 틴팅
+Película dos vidros dianteiros	앞 창문 틴팅
+Película dos vidros traseiros	뒤 창문 틴팅
+Película do vidro de trás	뒷유리 틴팅
+Tipo de interior	실내 구성
+Cor do interior	실내 색상
+Rádio	라디오
+Alto-falantes	스피커
+Objetos do interior	실내 소품
+Objetos nas portas	문 소품
+Cofre do motor	엔진룸
+Velocidade	속도
+Aceleração	가속
+Desempenho no asfalto	포장도로 핸들링
+Desempenho na lama	오프로드 핸들링
+Durabilidade	내구성
+Indo para a oficina…	정비소로 이동 중…
+Não consegui entrar na oficina: a tunagem abriu aqui mesmo	정비소에 들어갈 수 없어 이 자리에서 튜닝을 열었습니다
+arraste para ver o carro	드래그해서 둘러보기
+Solte o reboque antes de tunar	튜닝하기 전에 트레일러를 분리하세요
+A oficina do jogo não abriu. Usei a tela do GD Garage	게임 정비소가 열리지 않아 GD Garage 화면을 사용합니다

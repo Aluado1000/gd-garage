@@ -7,6 +7,7 @@
 #include "pacote.hpp"
 #include "registro.hpp"
 #include "idioma.hpp"
+#include "tunagem.hpp"
 #include <deque>
 #include <xinput.h>
 #include <atomic>
@@ -14,12 +15,12 @@
 #include <memory>
 
 // ============================================================ utilidades
-constexpr const char* kVersao = "1.7.0";
+constexpr const char* kVersao = "1.8.0";
 static HMODULE g_mod; static std::wstring g_dir, g_photos, g_new;  // g_photos: as antigas, por modelo; g_new: as do estudio, uma por opcao do catalogo
 namespace util {
 std::string fmt(const char* f, ...) { char b[2048]; va_list a; va_start(a, f); vsnprintf(b, sizeof b, f, a); va_end(a); return b; }
 // a area sai do comeco da frase ("estudio: ..."); o que nao tem comeco conhecido e "mod"
-const char* area(const std::string& s) { static const char* const k[][2] = {{"estudio", "fotos"}, {"garagem", "garagem"}, {"leitura", "save"}, {"lidos", "save"}, {"chamar", "chamar"}, {"performance", "desempenho"}, {"ultima troca", "troca"}, {"Aplicar", "troca"}, {"controle", "controle"}}; for (auto& q : k) if (!s.compare(0, strlen(q[0]), q[0])) return q[1]; return "mod"; }
+const char* area(const std::string& s) { static const char* const k[][2] = {{"estudio", "fotos"}, {"garagem", "garagem"}, {"leitura", "save"}, {"lidos", "save"}, {"chamar", "chamar"}, {"performance", "desempenho"}, {"ultima troca", "troca"}, {"Aplicar", "troca"}, {"controle", "controle"}, {"tunagem", "tunagem"}}; for (auto& q : k) if (!s.compare(0, strlen(q[0]), q[0])) return q[1]; return "mod"; }
 void log(const char* f, ...) { char b[1900]; va_list a; va_start(a, f); vsnprintf(b, sizeof b, f, a); va_end(a); reg::linha(reg::Info, area(b), "", b); }
 double now() { return double(GetTickCount64()) / 1000.0; }
 }
@@ -33,6 +34,8 @@ using util::fmt; using util::now;
 // CHAMAR-07 fora da vaga, e o save nao diz onde
 // GARAGEM-01 nao achei onde parar
 // FOTO-01 sem trecho livre na pista       FOTO-02 a camera nao ligou                   FOTO-03 algumas fotos falharam   DESEMPENHO-01 pecas recusadas
+// TUNAR-01 peca recusada                  TUNAR-02 a tunagem nao apareceu no save      TUNAR-03 falta o tunagem.txt      TUNAR-04 a camera nao ligou
+// TUNAR-07 a oficina do jogo nao abriu
 static std::string cod(const char* c, const std::string& s) { const char* k = strchr(c, '-'); std::string a(c, k ? size_t(k - c) : strlen(c)); for (char& q : a) q = char(tolower(q)); reg::linha(reg::Erro, a.c_str(), c, idioma::original(s)); return s + " (" + c + ")"; }
 namespace game {
 bool exists(const Entity& e) { return e.valid() && ENTITY::DOES_ENTITY_EXIST(e); }
@@ -330,7 +333,7 @@ struct Studio {
         for (int kind : {VH_WORLD_VEHICLES, VH_WORLD_PEDS}) { const int n = std::min(worldGetAll(kind, buf, 1200), 1200); for (int i = 0; i < n; ++i) { Entity e = buf[i]; if (!game::exists(e) || e == v || e == me() || !ENTITY::IS_ENTITY_VISIBLE(e)) continue; const Vector3 q = ENTITY::GET_ENTITY_COORDS(e, FALSE); if (std::hypot(q.x - c.x, q.y - c.y) < r) { ENTITY::SET_ENTITY_VISIBLE(e, FALSE); hidden.push_back(e); } } }
     }
     void unhide() { for (auto& e : hidden) if (game::exists(e)) ENTITY::SET_ENTITY_VISIBLE(e, TRUE); hidden.clear(); }
-    std::string line; bool quiet = false, stop = false; int cam = -1; bool deg = false, sure = false; Vector3 cp{}, mid{}; float yaw = 0, pitch = 0; static constexpr float fov = 40.f;
+    std::string line; bool quiet = false, stop = false; int cam = -1; bool deg = false, sure = false; Vector3 cp{}, mid{}; float yaw = 0, pitch = 0; static constexpr float fov = 40.f; float lens = fov;
     void hold() {  // tudo parado: sem transito, sem gente, sem camera do jogo
         blockGameInput(VH_BLOCK_KEYBOARD | VH_BLOCK_PAD_NAV | VH_BLOCK_MOUSE);
         VEHICLE::SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(0.f); VEHICLE::SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(0.f); VEHICLE::SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(0.f); PED::SET_PED_DENSITY_MULTIPLIER_THIS_FRAME(0.f); PED::SET_SCENARIO_PED_DENSITY_MULTIPLIER_THIS_FRAME(0.f); if (has(0x1DF591DA54F2AAC0ull)) vh::invoke<void>(0x1DF591DA54F2AAC0ull, 0.f); sweep();
@@ -339,7 +342,7 @@ struct Studio {
         scriptWait(0);
     }
     void wait(double s) { for (const double t = now() + s; now() < t && !stop;) hold(); }
-    void aim() { CAM::SET_CAM_COORD(cam, cp, FALSE); const float k = deg ? 57.2957795f : 1.f; CAM::SET_CAM_ROT(cam, Vector3{pitch * k, 0, yaw * k, 0}, 2, FALSE); CAM::SET_CAM_FOV(cam, fov); }
+    void aim() { CAM::SET_CAM_COORD(cam, cp, FALSE); const float k = deg ? 57.2957795f : 1.f; CAM::SET_CAM_ROT(cam, Vector3{pitch * k, 0, yaw * k, 0}, 2, FALSE); CAM::SET_CAM_FOV(cam, lens); }
     bool there() { const Vector3 c = CAM::GET_FINAL_RENDERED_CAM_COORD(); return std::fabs(c.x - cp.x) + std::fabs(c.y - cp.y) + std::fabs(c.z - cp.z) < 0.6f; }
     bool centred() { alignas(16) float x[4] = {}, y[4] = {}; return GRAPHICS::GET_SCREEN_COORD_FROM_WORLD_COORD(mid, reinterpret_cast<Any>(x), reinterpret_cast<Any>(y)) && std::fabs(x[0] - .5f) < .06f && std::fabs(y[0] - .5f) < .06f; }
     void drop() { if (cam >= 0) { CAM::SET_CAM_ACTIVE(cam, FALSE); CAM::DESTROY_CAM(cam, FALSE); cam = -1; } CAM::RENDER_SCRIPT_CAMS(FALSE, FALSE, 0, TRUE, FALSE, 0); }
@@ -355,10 +358,10 @@ struct Studio {
         return false;
     }
     // o carro inteiro cabe na foto, seja qual for o tamanho: a distancia sai dos 8 cantos da caixa dele. turn: de que lado dele fica a camera
-    void frame(const Vehicle& v, const Dim& d, float ground, float turn) {
+    void frame(const Vehicle& v, const Dim& d, float ground, float turn, float el = 0.21f) {
         const float rad = .5f * std::sqrt(d.len() * d.len() + d.wid() * d.wid() + d.hgt() * d.hgt());
         const Vector3 o = ENTITY::GET_ENTITY_COORDS(v, FALSE); const float h = ENTITY::GET_ENTITY_HEADING(v), ch = std::cos(h), sh = std::sin(h); auto world = [&](float x, float y, float z) { return Vector3{o.x + x * ch - y * sh, o.y + x * sh + y * ch, o.z + z, 0}; };
-        mid = world((d.a.x + d.b.x) / 2, (d.a.y + d.b.y) / 2, (d.a.z + d.b.z) / 2); const float a = h + turn, el = 0.21f, dx = -std::sin(a) * std::cos(el), dy = std::cos(a) * std::cos(el), dz = std::sin(el);
+        mid = world((d.a.x + d.b.x) / 2, (d.a.y + d.b.y) / 2, (d.a.z + d.b.z) / 2); const float a = h + turn, dx = -std::sin(a) * std::cos(el), dy = std::cos(a) * std::cos(el), dz = std::sin(el);
         yaw = std::atan2(dx, -dy); pitch = -el; const Vector3 f{-dx, -dy, -dz, 0}, r{std::cos(yaw), std::sin(yaw), 0, 0}, u{r.y * f.z - r.z * f.y, r.z * f.x - r.x * f.z, r.x * f.y - r.y * f.x, 0};
         const float tv = std::tan(fov * .5f * 0.0174532925f) * kPart * 0.90f, th = tv * 16.f / 9.f; float dist = std::max(1.5f, rad / tv); Vector3 aimAt = mid;
         for (int it = 0; it < 14; ++it) {  // projeta os 8 cantos, centraliza e chega o mais perto que cabe
@@ -509,6 +512,7 @@ static void tickPortrait() {
 
 enum Tab { TMine, TCat, TOpt, TPend, TCount };
 static void drawNote(); static void screenShape();
+static bool g_tuning = false; static void tune(); static void tuneStored(const gd::Stored& s); static void tuneMove(int dx, int dy); static void checkTunes();
 // ============================================================ levar o carro ate a porta da garagem
 // Quem guarda e o proprio jogo: aqui o carro (com voce dentro) so e posto na rua em frente, virado para a garagem. Nada do save e tocado.
 static Vehicle g_held; static Ped g_heldPed;  // congelados durante a viagem
@@ -676,6 +680,7 @@ struct Row { const char* name; const char* help; int kind; void* p; };  // 0 lig
 static const Row kRows[] = {
     {N_("Colocar na garagem"), N_("Voc\u00EA escolhe qual carro quer pegar. O menu leva voc\u00EA at\u00E9 a garagem dele: \u00E9 s\u00F3 entrar que este carro fica guardado e o outro vem para a sua m\u00E3o."), 3, (void*)10},
     {N_("Performance no talo"), N_("Troca as pe\u00E7as do carro pelas melhores que o jogo tem para ele: motor, c\u00E2mbio, turbo, nitro e disco de freio esportivo. Pintura, rodas e lataria n\u00E3o mudam."), 3, (void*)11},
+    {N_("Tunar este carro"), N_("Abre a oficina do menu para o carro em que voc\u00EA est\u00E1, at\u00E9 para os que a oficina do jogo n\u00E3o aceita: rodas, cores, adesivos, lataria, luzes e motor."), 3, (void*)14},
     {N_("Gasolina infinita"), N_("O tanque fica sempre cheio."), 0, &g_o.fuel}, {N_("Carro blindado"), N_("Batida, tiro e explos\u00E3o n\u00E3o amassam nem quebram o carro."), 0, &g_o.god},
     {N_("Conserto autom\u00E1tico"), N_("Se estragar, conserta sozinho na hora."), 0, &g_o.repair}, {N_("Pneus que n\u00E3o furam"), N_("Nem com tiro nem com prego."), 0, &g_o.tyres},
     {N_("Pot\u00EAncia do motor"), N_("For\u00E7a do motor. Setas para os lados mudam."), 1, &g_o.power}, {N_("Velocidade final"), N_("Quanto a mais o carro corre. Setas para os lados mudam."), 2, &g_o.top},
@@ -728,6 +733,7 @@ static void act(intptr_t a) {
     if (a == 12) return shootMine(true);
     if (a == 13) return joinLogs();
     if (a == 10) return askGarage();
+    if (a == 14) { if (!myCar().valid()) return say(T("Entre num carro primeiro")); g_open = false; g_later = [] { tune(); }; return; }
     if (a == 11) { if (!myCar().valid()) return say(T("Entre num carro primeiro")); g_open = false; g_later = [] { maxPerf(); }; return; }
     if (a == 8 || a == 9) { if (!g_data || !g_data->error.empty()) return say(T("O cat\u00E1logo ainda n\u00E3o abriu")); std::vector<gd::Car> v; for (auto& c : g_data->cat.cars) if (a == 9 || !shotDone(c.id)) v.push_back(c); if (v.empty()) return say(T("Todas as fotos j\u00E1 foram tiradas")); return shoot(v); }
     if (a == 7) { if (g_lastAny && game::exists(g_last) && g_last != myCar()) { game::deleteEntity(g_last); say(T("Carro tirado da rua")); } else say(T("Nenhum carro para tirar (saia de dentro dele antes)")); return; }
@@ -745,7 +751,8 @@ static void change(int dir) {
 }
 // o vigia compara a data do save com esta: mudou, a pessoa salvou depois de marcar
 static std::atomic<uint64_t> g_stamp{0}; static std::atomic<bool> g_waitSave{false}, g_saved{false};
-static void markSaved() { g_stamp = gd::saveStamp(g_dir); g_saved = false; g_waitSave = !g_pend.empty(); }
+static bool g_tuneWait = false;  // ha tunagem para conferir no proximo save
+static void markSaved() { g_stamp = gd::saveStamp(g_dir); g_saved = false; g_waitSave = !g_pend.empty() || g_tuneWait; }
 static void confirmSwap() {
     const gd::Stored* s = stored(g_swap); auto& l = list(); if (!s || g_sel >= int(l.size())) return; const gd::Car& c = *l[size_t(g_sel)];
     std::string plate; if (const gd::Pending* old = pending(s->guid)) plate = old->plate; std::vector<gd::Pending> n = g_pend; n.erase(std::remove_if(n.begin(), n.end(), [&](const gd::Pending& p) { return p.guid == s->guid; }), n.end()); n.push_back({s->guid, s->key, c.id, s->name, c.label, s->modelName, c.model, plate});
@@ -783,6 +790,7 @@ static bool risky(const gd::Car& c, const char* what) {
 static void askActions() {
     if (!g_data || g_sel >= int(g_data->mine.size())) return; const gd::Stored s = g_data->mine[size_t(g_sel)]; g_actCar = s; g_acts.clear(); g_actSel = 0; const bool street = s.where == "Fora da garagem", held = inPound(s);
     if (!held && s.owned) g_acts.push_back({street ? T("Chamar") : T("Tirar da garagem e chamar"), street ? T("Traz o seu carro de verdade at\u00E9 voc\u00EA.") : T("O carro sai da garagem, a vaga fica livre e ele vem at\u00E9 voc\u00EA. Use fora de miss\u00E3o."), [s] { g_open = false; g_later = [s] { callReal(s); }; }});
+    if (!held && s.owned) g_acts.push_back({T("Tunar"), street ? T("Abre a oficina do menu com ele. Se voc\u00EA n\u00E3o estiver dentro, ele vem at\u00E9 voc\u00EA. Fica no carro quando voc\u00EA salvar o jogo.") : T("O carro sai da garagem, vem at\u00E9 voc\u00EA e a oficina do menu abre. Fica no carro quando voc\u00EA salvar o jogo."), [s] { g_open = false; g_later = [s] { tuneStored(s); }; }});
     if (s.parked) g_acts.push_back({T("Trocar por outro ve\u00EDculo"), T("Escolha no cat\u00E1logo. O carro novo fica nesta mesma vaga e com a mesma placa. O original fica guardado e pode ser restaurado na aba Mudan\u00E7as."), [s] { go(TCat); g_swap = s.guid; }});
     if (const gd::Change* c = changeOf(s.guid)) { const gd::Change k = *c; const gd::Original* o = original(k.original); g_acts.push_back({T("Restaurar o carro original"), T("Volta a ser {0}, com as pe\u00E7as, a pintura e a placa de antes.", o ? o->label : k.from), [k] { restore(k); }}); }
     if (s.parked) g_acts.push_back({T("Mudar a placa"), T("Voc\u00EA escreve a placa e ela \u00E9 gravada quando voc\u00EA salvar e fechar o jogo."), [] { askPlate(); }});
@@ -816,6 +824,7 @@ static void back() {
 static int columns() { return g_tab == TCat ? 3 : 4; }
 static int count() { return g_tab == TOpt ? kRowN : g_tab == TPend ? int(pendLines().size()) : !g_data ? 0 : g_tab == TCat ? int(list().size()) : int(g_data->mine.size()); }
 static void move(int dx, int dy) {
+    if (g_tuning) return tuneMove(dx, dy);
     if (osk()) { const int row = (g_oskSel / kOskCols + dy + kOskN / kOskCols) % (kOskN / kOskCols), col = (g_oskSel % kOskCols + dx + kOskCols) % kOskCols; g_oskSel = row * kOskCols + col; return; }
     if (g_plateOn) return;
     if (g_actOn) { const int n = int(g_acts.size()); if (dy && n) g_actSel = (g_actSel + dy + n) % n; return; }
@@ -877,6 +886,17 @@ static void drawNote() {
     mid("GD GARAGE", tx, top + cap / 2, 0.0175f, k(kPink), Bold); float cy = top + cap + gap + first / 2, lx = tx;
     for (auto& c : caps) { const float cw = tw(c, 0.0185f, Bold) + 0.016f * u; if (&c != &caps[0]) mid("+", lx - capGap / 2, cy, 0.0185f, k(kText), Bold, 1); box(lx, cy - 0.014f, cw, 0.028f, k(0xFFFFFF2Eu), 0.006f); mid(c, lx + cw / 2, cy, 0.0185f, k(kText), Bold, 1); lx += cw + capGap; } if (capw > 0) lx += 0.008f * u - capGap;
     for (auto& l : ls) { mid(l, lx, cy, fs, k(kText)); cy += 0.026f; }
+}
+constexpr float kTuneEdge = .335f; static float g_mouseX = 0;  // na oficina, a direita da lista o mouse mexe na camera
+static void pointer(const std::function<void()>& onBack, const std::function<void(int)>& onWheel) {  // o mouse: clique, botao direito para voltar e rodinha
+    using namespace ui;
+    static float mx = -1, my = -1; static uint32_t was = 0; static int32_t wheel = 0; VhMouse m{}; m.size = sizeof m;
+    if (getMouseState(&m) && m.inside) {
+        const bool moved = std::fabs(m.x - mx) + std::fabs(m.y - my) > 0.0015f, click = (m.buttons & 1) && !(was & 1); static double shown = 0; if (moved || click) { shown = now(); if (mx >= 0) useDevice(false); }
+        if (click) for (size_t i = hits.size(); i--;) { auto h2 = hits[i]; if (m.x >= h2.x && m.x < h2.x + h2.w && m.y >= h2.y && m.y < h2.y + h2.h) { g_typing = false; h2.f(true); break; } }
+        g_mouseX = m.x; if ((m.buttons & 2) && !(was & 2) && !(g_tuning && m.x > kTuneEdge)) onBack(); if (m.wheel != wheel && mx >= 0) onWheel(m.wheel > wheel ? -1 : 1); wheel = m.wheel; mx = m.x; my = m.y; was = m.buttons;
+        if (now() - shown < 3) { const float s = 0.016f; const float p[] = {m.x, m.y, m.x + s * 0.62f / asp * 1.2f, m.y + s * 1.05f, m.x + s * 0.28f / asp, m.y + s * 1.12f, m.x, m.y + s * 1.5f}; drawPoly(p, 4, 0xFFFFFFFF); }
+    }
 }
 static void draw() {
     using namespace ui; hits.clear(); screenShape();
@@ -1002,18 +1022,365 @@ static void draw() {
         hint(text ? "Esc" : "Backspace", "B", T("voltar")); if (!g_pad) hint(keyName(), "", T("fechar"));
     }
     if (!g_status.empty() && now() - g_statusAt < 5) { const std::string s = cut(g_status, 0.42f, 0.021f, Bold); const float w = tw(s, 0.021f, Bold) + 0.026f; hot(0.95f - w, 0.942f, w, 0.038f); mid(s, 0.95f - w / 2, 0.961f, 0.021f, kText, Bold, 1); }
-    // ponteiro
-    static float mx = -1, my = -1; static uint32_t was = 0; static int32_t wheel = 0; VhMouse m{}; m.size = sizeof m;
-    if (getMouseState(&m) && m.inside) {
-        const bool moved = std::fabs(m.x - mx) + std::fabs(m.y - my) > 0.0015f, click = (m.buttons & 1) && !(was & 1); static double shown = 0; if (moved || click) { shown = now(); if (mx >= 0) useDevice(false); }
-        if (click) for (size_t i = hits.size(); i--;) { auto h2 = hits[i]; if (m.x >= h2.x && m.x < h2.x + h2.w && m.y >= h2.y && m.y < h2.y + h2.h) { g_typing = false; h2.f(true); break; } }
-        if ((m.buttons & 2) && !(was & 2)) back(); if (m.wheel != wheel && mx >= 0) { if (!(g_tab == TCat && g_inCats && !g_find.empty())) move(0, m.wheel > wheel ? -1 : 1); } wheel = m.wheel; mx = m.x; my = m.y; was = m.buttons;
-        if (now() - shown < 3) { const float s = 0.016f; const float p[] = {m.x, m.y, m.x + s * 0.62f / asp * 1.2f, m.y + s * 1.05f, m.x + s * 0.28f / asp, m.y + s * 1.12f, m.x, m.y + s * 1.5f}; drawPoly(p, 4, 0xFFFFFFFF); }
+    pointer(back, [](int d) { if (!(g_tab == TCat && g_inCats && !g_find.empty())) move(0, d); });
+}
+
+static void tickPad(); static std::atomic<ULONGLONG> g_tick{0};
+// ============================================================ tunagem: a "oficina" do menu, para o carro em que voce esta
+// As pecas entram no proprio carro, pela mesma rotina do jogo que a oficina usa. Quem grava e o jogo, quando a pessoa salva; o menu confere depois.
+// A oficina de verdade nao abre para qualquer carro (o Marshall nem passa na porta), por isso a tela e nossa, com a camera girando em volta dele
+struct TRow { int kind = 0; std::string name; uint32_t id = 0; int slot = -1, rgb = -1; };  // 0 titulo, 1 encaixe, 2 performance, 3 desfazer, 4 pronto, 5 sem peca, 6 peca
+static std::shared_ptr<gd::Tuning> g_tun; static std::vector<gd::TuneCheck> g_tuneChecks;
+struct TView { const char* bone = nullptr; float x = 0, y = 0, z = .5f, turn = .70f, el = .21f, dist = 0; int in = 0; bool hood = false; };  // sem osso: x, y, z sao fracoes da caixa. dist: vezes a largura (0: o carro inteiro). in: 1 volante, 2 bancos, 3 cabine
+// first: como entrou; kept: o que foi confirmado com Enter; have: o que esta no carro agora, contando a peca que so esta sendo olhada
+static struct Tuner {
+    Vehicle v; std::string model, name; bool mine = false, done = false, grid = false; std::set<uint32_t> first, have, kept; Dim dim{}; float ground = 0; int seen = -1; double seenAt = 0; bool tried = true, side = false, busy = false; std::map<uint32_t, uint32_t> best; std::vector<TRow> rows; int sel = 0, slot = -1, rootSel = 0; float turn = 0.70f, turnTo = 0.70f, zoom = 1, zoomTo = 1, scroll = 0, el = .21f, elTo = .21f, whole = 1, dist = 0, distTo = 0, free = 1; TView view; Vector3 focus{}, at{}; bool inside = false, hood = false, drag = false; std::string msg; double msgAt = -9; bool wants = false;
+} g_t;
+// ha pecas que sao um conjunto (tipo de pintura, pelicula): o jogo poe as de dentro e a do conjunto nao aparece na lista do carro
+struct TSet { uint32_t id; gd::TuneCheck diff; }; static std::map<uint32_t, TSet> g_tSets;  // por encaixe, os conjuntos confirmados
+static uint32_t tuneKept(uint32_t slot) { auto f = g_tSets.find(slot); return f != g_tSets.end() ? f->second.id : g_tun->fitted(g_t.kept, slot); }
+constexpr int kTuneCols = 8;
+static void tuneSay(const std::string& s) { g_t.msg = s; g_t.msgAt = now(); reg::linha(reg::Info, "tunagem", "", idioma::original(s)); }
+static std::set<uint32_t> partsOf(const Vehicle& v) { std::vector<uint32_t> c(1024); const int n = std::clamp(getVehicleParts(v, c.data(), 1024), 0, 1024); return std::set<uint32_t>(c.begin(), c.begin() + n); }
+// a mesma pergunta que o script da oficina faz ao jogo antes de mostrar a de Donks. So le: nada e liberado aqui
+static bool ultimate() { return has(0x49FBF18A3B499F38ull) && UNLOCK::UNLOCK_IS_UNLOCKED(Hash(0xB8B5876Au), 0); }
+static bool tuneData() {
+    if (g_tun) return true; try { g_tun = std::make_shared<gd::Tuning>(gd::loadTuning(gd::readFile(g_dir + L"tunagem.txt"))); util::log("tunagem: %zu pecas de %zu modelos", g_tun->parts.size(), g_tun->models.size()); return true; } catch (const std::exception& e) { reg::linha(reg::Erro, "tunagem", "TUNAR-03", e.what()); return false; }
+}
+static std::string gameText(uint32_t label) {  // o nome no idioma do jogo, sem as marcas ~assim~
+    static const auto f = hook<decltype(&textLabelGet)>("textLabelGet"); char b[512] = {}; if (!f || !label || f(label, b, sizeof b) <= 0) return ""; b[sizeof b - 1] = 0; std::string o; bool in = false; for (const char* p = b; *p; ++p) { if (*p == '~') in = !in; else if (!in) o += *p; } return o;
+}
+static std::string partName(const gd::TunePart& p) {
+    if (p.sized) return p.slot == 0x39d5e253 ? fmt("%.0f%%", p.value * 100) : fmt("%+.1f", p.value * 100); const std::string s = gameText(p.label); if (!s.empty() || p.name.size() != 3 || p.name[0] != '@') return s.empty() ? p.name : s;
+    const std::string n(1, p.name[2]); switch (p.name[1]) { case 'N': return T("N\u00EDvel {0}", n); case 'E': return T("Esportivo {0}", n); case 'C': return T("Corrida {0}", n); case 'P': return T("Pista {0}", n); default: return T("Padr\u00E3o"); }
+}
+static int partColor(uint32_t id) {
+    constexpr uint64_t kRgb = 0xCC9674C536710C5Cull; if (!has(kRgb)) return -1; alignas(16) int32_t r[4] = {}, g[4] = {}, b[4] = {}; if (!(vh::invoke<uint64_t>(kRgb, uint64_t(id), reinterpret_cast<Any>(r), reinterpret_cast<Any>(g), reinterpret_cast<Any>(b)) & 0xFF)) return -1;
+    auto k = [](int32_t v) { return std::clamp(v, 0, 255); }; return k(r[0]) << 16 | k(g[0]) << 8 | k(b[0]);
+}
+static float colorOrder(int c) {  // cinzas primeiro, do escuro para o claro; depois pela cor
+    const float r = float(c >> 16 & 255) / 255, g = float(c >> 8 & 255) / 255, b = float(c & 255) / 255, mx = std::max({r, g, b}), mn = std::min({r, g, b}), d = mx - mn; if (d < 0.08f) return mx - 2; float h = mx == r ? (g - b) / d : mx == g ? 2 + (b - r) / d : 4 + (r - g) / d; if (h < 0) h += 6; return std::floor(h * 2) + (1 - mx) * 0.99f;
+}
+// o que da para por neste encaixe: as pecas do modelo e a melhor que "Performance no talo" usa, mesmo quando o catalogo nao lista ela para ele
+static std::vector<const gd::TunePart*> tuneOptions(const gd::TuneSlot& s) {
+    auto o = g_tun->options(g_t.model, s, ultimate()); auto b = g_t.best.find(s.id); if (b == g_t.best.end()) return o; for (auto* p : o) if (p->id == b->second) return o; if (const gd::TunePart* p = g_tun->find(b->second)) o.push_back(p); return o;
+}
+static void tuneBest(uint64_t key) {  // as mesmas pecas de maxPerf()
+    for (auto& q : g_data->cat.models) if (modelKey(q.second.first) == key) for (auto& e : gd::kPerf) if (e.model == q.first) { const std::pair<uint32_t, uint32_t> w[] = {{0x1324c9da, e.engine}, {0x03bc4fb4, e.gearbox}, {0xda2aa669, e.turbo}, {0xcf237743, e.boost}}; for (auto& x : w) if (x.second) g_t.best[x.first] = x.second; }
+    for (uint32_t w : {0xabafccffu, 0x615dd057u, 0x752077dcu}) if (g_t.first.count(w)) g_t.best[0x814a6407] = 0x752077dc;
+}
+static void tuneRoot() {
+    g_t.slot = -1; g_t.grid = false; g_t.scroll = 0; g_t.rows.clear(); g_t.rows.push_back({2, T("Performance no talo")});
+    for (int g = 0; g < int(sizeof gd::kTuneGroups / sizeof gd::kTuneGroups[0]); ++g) { bool head = false; for (int i = 0; i < gd::kTuneSlotN; ++i) {
+        const auto& s = gd::kTuneSlots[i]; if (s.group != g) continue; const auto o = tuneOptions(s); const uint32_t cur = g_tun->fitted(g_t.have, s.id); if (o.empty() || (s.group && o.size() == 1 && o[0]->id == cur && !(s.flags & gd::S_OFF))) continue;
+        if (!head) { head = true; g_t.rows.push_back({0, T(gd::kTuneGroups[g])}); } g_t.rows.push_back({1, T(s.name), cur, i}); } }
+    g_t.rows.push_back({0, ""}); g_t.rows.push_back({3, T("Desfazer tudo")}); g_t.rows.push_back({4, T("Pronto")}); g_t.sel = std::clamp(g_t.rootSel, 0, int(g_t.rows.size()) - 1); if (!g_t.rows[size_t(g_t.sel)].kind) ++g_t.sel;
+}
+static void tuneAim(int slot);
+static void tuneSlot(int i) {
+    const auto& s = gd::kTuneSlots[i]; g_t.rootSel = g_t.sel; g_t.slot = i; g_t.side = false; g_t.tried = true; g_t.scroll = 0; g_t.rows.clear(); const auto o = tuneOptions(s); auto best = g_t.best.find(s.id); const uint32_t was = g_tun->fitted(g_t.first, s.id); bool listed = false; std::vector<TRow> v; std::map<std::string, int> seen; int blank = 0, colors = 0;
+    for (auto* p : o) { listed = listed || p->id == was; std::string n = partName(*p); if (n.empty()) n = s.flags & gd::S_COLOR ? T("Cor {0}", ++blank) : T("Op\u00E7\u00E3o {0}", ++blank); else if (const int k = ++seen[n]; k > 1) n += " (" + std::to_string(k) + ")"; if (best != g_t.best.end() && best->second == p->id) n += " (" + T("melhor") + ")"; const int c = s.flags & gd::S_COLOR ? partColor(p->id) : -1; colors += c >= 0; v.push_back({6, n, p->id, i, c}); }
+    g_t.grid = (s.flags & gd::S_COLOR) && colors * 2 > int(v.size()); if (g_t.grid) std::stable_sort(v.begin(), v.end(), [](const TRow& a, const TRow& b) { return (a.rgb < 0 ? 99 : colorOrder(a.rgb)) < (b.rgb < 0 ? 99 : colorOrder(b.rgb)); });
+    if ((s.flags & gd::S_OFF) || !was) g_t.rows.push_back({5, T("Sem esta pe\u00E7a"), 0, i}); if (was && !listed) g_t.rows.push_back({6, T("Como estava"), was, i, g_t.grid ? partColor(was) : -1});
+    g_t.rows.insert(g_t.rows.end(), v.begin(), v.end()); g_t.sel = 0; const uint32_t cur = tuneKept(s.id); for (size_t k = 0; k < g_t.rows.size(); ++k) if (g_t.rows[k].id == cur) { g_t.sel = int(k); break; }
+    g_t.seen = g_t.sel; tuneAim(i);
+}
+static void tuneMove(int dx, int dy) {
+    const int n = int(g_t.rows.size()); if (!n) return;
+    if (g_t.grid) { int q = g_t.sel + dx + dy * kTuneCols; if (dy > 0 && q >= n) q = g_t.sel / kTuneCols < (n - 1) / kTuneCols ? n - 1 : g_t.sel; if (q >= 0 && q < n) g_t.sel = q; return; }
+    if (dx) { g_t.turnTo += float(dx) * 0.35f; return; } if (dy) do g_t.sel = (g_t.sel + dy + n) % n; while (!g_t.rows[size_t(g_t.sel)].kind);
+}
+// ---- a oficina de verdade: o carro e levado para dentro de uma das oficinas do jogo, com voce dentro, e no fim volta para onde estava.
+// A lista de interiores do jogo fica na memoria (posicao em +0x20, nome em +0x110). O padrao e os campos sao os que o ViceMenu (ViceHook, MIT) usa
+struct ShopDef { uint64_t key; const char* name; };
+// os nomes sao os do interior por dentro ("_bespoke"). Tres nao tem nome conhecido: foram achados na lista do jogo aberto (27/12/2026), na posicao das oficinas do mapa
+static const ShopDef kShops[] = {{0xb992d6c7dfdad7acull, "Rideout Customs"}, {0x8db4d23c5ee8c66bull, "Lowballers Customs"}, {0x68bcf533e242d734ull, "Stockyard Speedshop"}, {0x2f257a9486caaf91ull, "ss25_mod_1_bespoke (Euroform)"}, {0x6bd43b3a4d14aa33ull, "nm05b_mod_1_bespoke"}, {0x38f7fa5b45a448d1ull, "tw4_04d_mod_1_bespoke"}, {0xb0be3573fa6b83b9ull, "tw4_30_mod_1_bespoke"}, {0x2a81bd44a07c004cull, "ss68_mod_1_bespoke (motos)"}};
+struct ShopRoom { int id = 0; Vector3 at{}; const char* name = ""; };
+static std::vector<ShopRoom> shopRooms() {
+    std::vector<ShopRoom> o; static uint64_t at = 0; static bool looked = false; if (!looked) { looked = true; int n = 0, rel = 0; auto* p = static_cast<uint8_t*>(patternFind("C1 E8 08 4C 8B 0D ? ? ? ? 4D 8B 51 28 45 8B 14 82", &n)); if (p && n == 1 && memRead(p + 6, &rel, 4)) at = reinterpret_cast<uint64_t>(p + 10 + rel); }
+    auto rd = [](uint64_t a, void* d, size_t n) { return memRead(reinterpret_cast<const void*>(a), d, n) != FALSE; };
+    struct { uint64_t items = 0; uint32_t size = 0, count = 0; } h; uint64_t pool = 0, flags = 0; uint32_t mask = 0; if (!at || !rd(at, &pool, 8) || !pool || !rd(pool, &h, 16) || !rd(pool + 0x28, &flags, 8) || !rd(pool + 0x30, &mask, 4) || !h.items || !flags || h.size < 0x118 || h.count > 0x10000) { util::log("oficina: a lista de interiores nao foi achada"); return o; }
+    for (uint32_t i = 0; i < h.count; ++i) { uint32_t f = 0; uint64_t key = 0; float q[3] = {}; const uint64_t e = h.items + uint64_t(h.size) * i; if (!rd(flags + 4ull * i, &f, 4) || (mask & ~f) || !rd(e + 0x110, &key, 8) || !key) continue; for (auto& s : kShops) if (s.key == key && rd(e + 0x20, q, 12) && std::isfinite(q[0] + q[1] + q[2]) && std::fabs(q[0]) + std::fabs(q[1]) > 1) o.push_back({int(i << 8 | (f >> 24 & 0x7F)), Vector3{q[0], q[1], q[2], 0}, s.name}); }
+    return o;
+}
+// raio contra parede, piso e objetos (os mesmos numeros que o script do jogo usa). Devolve a distancia ate bater, ou o comprimento todo
+static float rayTo(Vector3 a, Vector3 b, const Entity& skip, float* wall = nullptr) {  // wall: para onde a parede olha, em radianos
+    const float len = std::sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y) + (b.z - a.z) * (b.z - a.z)); if (!has(0x5CE1AA79C886F927ull) || !has(0xAEF704E212175383ull)) return len;
+    alignas(16) int32_t hit[4] = {}; alignas(16) float end[4] = {}, nor[4] = {}; alignas(16) uint64_t ent[2] = {}; const int h = SHAPETEST::START_EXPENSIVE_SYNCHRONOUS_SHAPE_TEST_LOS_PROBE(a, b, 81, skip, 4);
+    if (SHAPETEST::GET_SHAPE_TEST_RESULT(h, reinterpret_cast<Any>(hit), reinterpret_cast<Any>(end), reinterpret_cast<Any>(nor), reinterpret_cast<Any>(ent), FALSE) != 2 || !(hit[0] & 0xFF)) return len;
+    const float d = std::sqrt((end[0] - a.x) * (end[0] - a.x) + (end[1] - a.y) * (end[1] - a.y) + (end[2] - a.z) * (end[2] - a.z)); if (wall && std::fabs(nor[2]) < .3f && std::fabs(nor[0]) + std::fabs(nor[1]) > .5f) *wall = std::atan2(-nor[0], nor[1]); return std::isfinite(d) ? std::min(d, len) : len;
+}
+static struct ShopStay { bool on = false; Vehicle v; Vector3 home{}; float head = 0; int pin = 0; std::set<std::string> bad; } g_shop;
+static void shopCover(Studio& s) { SetEnvironmentVariableW(L"GD_MENU_ABERTO", L"1"); cover(); s.quiet = true; s.hold(); s.stop = false; g_tick = GetTickCount64(); }
+static void shopUnpin() { if (g_shop.pin && has(0x7EB09FAAF802E5F4ull)) INTERIOR::UNPIN_INTERIOR(g_shop.pin); g_shop.pin = 0; }
+// onde o carro cabe la dentro com mais espaco em volta para a camera
+struct ShopSpot { Vector3 at{}; float head = 0, room = -9; };
+static bool shopSpot(Studio& s, const Vehicle& v, const Dim& d, const ShopRoom& r, float floor, ShopSpot* best) {
+    const float hw = std::max(std::fabs(d.a.x), std::fabs(d.b.x)), hl = std::max(std::fabs(d.a.y), std::fabs(d.b.y)), tall = std::max(1.2f, d.hgt()); constexpr int N = 24; constexpr float step = 6.2831853f / N; const auto others = cars(); int tried = 0, floors = 0;
+    for (int gx = -18; gx <= 18; ++gx) for (int gy = -18; gy <= 18; ++gy) {
+        const float x = r.at.x + float(gx), y = r.at.y + float(gy); float z = 0; if (!topAt(x, y, floor + 1.2f, &z) || std::fabs(z - floor) > 0.35f) continue; ++floors;
+        if (INTERIOR::GET_INTERIOR_AT_COORDS(Vector3{x, y, z + 1.f, 0}) != r.id) continue; bool busy = false; for (auto& c : others) if (c != v) { const Vector3 q = ENTITY::GET_ENTITY_COORDS(c, FALSE); busy = busy || (std::fabs(q.z - z) < 4 && std::hypot(q.x - x, q.y - y) < hw + 2.6f); } if (busy) continue;
+        if (++tried % 25 == 0) shopCover(s); float w[N], wall[N]; std::fill(wall, wall + N, 99.f); bool narrow = false; const Vector3 c{x, y, z + 0.55f, 0}; if (rayTo(c, Vector3{x, y, z + tall + 0.3f, 0}, v) < tall - 0.4f) continue;
+        for (int i = 0; i < N && !narrow; ++i) { const float a = float(i) * step; w[i] = 12; for (float up : {0.f, std::min(1.f, tall * 0.5f)}) { const Vector3 f{c.x, c.y, c.z + up, 0}; w[i] = std::min(w[i], rayTo(f, Vector3{f.x - std::sin(a) * 12, f.y + std::cos(a) * 12, f.z, 0}, v, up > 0 ? nullptr : &wall[i])); } narrow = w[i] < hw + 0.2f; } if (narrow) continue;
+        for (int k = 0; k < N; ++k) {  // k: para onde o carro aponta
+            float slack = 9, sum = 0; for (int i = 0; i < N; ++i) { const float a = float(i - k) * step, need = std::min(hl / std::max(0.01f, std::fabs(std::cos(a))), hw / std::max(0.01f, std::fabs(std::sin(a)))); slack = std::min(slack, w[i] - need); sum += std::min(w[i] - need, 6.f); } if (slack < 0.25f) continue;
+            float h = float(k) * step, room = std::min(slack, 2.5f) * 2 + sum / N, off = 9; for (int q = 0; q < 4; ++q) if (const float a = wall[(k + q * 6) % N]; a < 90) { const float t = std::remainder(a - h, 1.5707963f); if (std::fabs(t) < std::fabs(off)) off = t; } if (std::fabs(off) < .14f) { h += off; room += 2; }  // alinhado com a parede, como um carro na vaga
+            if (room <= best->room) continue; bool flat = true;
+            for (int q = 0; q < 4; ++q) { const float lx = q & 1 ? hw : -hw, ly = q & 2 ? hl * .8f : -hl * .8f; float g = 0; flat = flat && topAt(x + lx * std::cos(h) - ly * std::sin(h), y + lx * std::sin(h) + ly * std::cos(h), z + 1.2f, &g) && std::fabs(g - z) < 0.12f; } if (flat) *best = {Vector3{x, y, z, 0}, h, room};
+        }
     }
+    util::log("oficina %s: %d pontos de chao, %d dentro, folga %.1f", r.name, floors, tried, best->room); return best->room > -9;
+}
+static bool shopEnter(Studio& s, const Vehicle& v, const Dim& d) {
+    auto rooms = shopRooms(); util::log("oficina: %zu no mapa", rooms.size()); if (rooms.empty() || !has(0x2BA240376BEA9F2Dull) || !has(0xA3B96F8F322C9361ull)) return false; g_going = T("Indo para a oficina\u2026"); g_shop.on = true; g_shop.v = v; g_shop.home = ENTITY::GET_ENTITY_COORDS(v, FALSE); g_shop.head = ENTITY::GET_ENTITY_HEADING(v);
+    const Vector3 h = g_shop.home; std::sort(rooms.begin(), rooms.end(), [&](const ShopRoom& a, const ShopRoom& b) { return std::hypot(a.at.x - h.x, a.at.y - h.y) < std::hypot(b.at.x - h.x, b.at.y - h.y); }); int went = 0;
+    for (auto& r : rooms) {
+        if (g_shop.bad.count(r.name)) continue; if (++went > 6) break; util::log("oficina %s: %.0f, %.0f, %.0f, a %.0f m", r.name, r.at.x, r.at.y, r.at.z, std::hypot(r.at.x - h.x, r.at.y - h.y)); const double t0 = now(); double since = 0; float floor = 0; bool ok = false;
+        while (now() - t0 < 20) {  // parado no meio dela ate o piso existir
+            if (!game::exists(v) || myCar() != v) return false; putCar(v, Vector3{r.at.x, r.at.y, r.at.z + 1.5f, 0}, g_shop.head); if (!g_shop.pin && INTERIOR::IS_VALID_INTERIOR(r.id)) { INTERIOR::PIN_INTERIOR_IN_MEMORY(r.id); g_shop.pin = r.id; }
+            float q = 0; if (INTERIOR::IS_INTERIOR_READY(r.id) && topAt(r.at.x, r.at.y, r.at.z + 2.2f, &q) && std::fabs(q - r.at.z) < 6) { if (since == 0 || std::fabs(q - floor) > 0.3f) { since = now(); floor = q; } if (now() - since > 1.5 && now() - t0 > 2.5) { ok = true; break; } } else since = 0; shopCover(s);
+        }
+        ShopSpot best; if (ok) ok = shopSpot(s, v, d, r, floor, &best); else util::log("oficina %s: nao carregou (pronta %d)", r.name, int(INTERIOR::IS_INTERIOR_READY(r.id)));
+        if (ok) {
+            const float up = std::clamp(-d.a.z, 0.3f, 3.f) + 0.10f; const Vector3 at{best.at.x, best.at.y, best.at.z + up, 0}; putCar(v, at, best.head); ENTITY::FREEZE_ENTITY_POSITION(v, FALSE); ENTITY::SET_ENTITY_VELOCITY(v, Vector3{0, 0, 0, 0}); VEHICLE::SET_VEHICLE_ON_GROUND_PROPERLY(v, FALSE, 0, FALSE);
+            for (const double t = now(); now() - t < 1.3 && game::exists(v);) shopCover(s); if (!game::exists(v)) return false; ENTITY::FREEZE_ENTITY_POSITION(v, TRUE); const Vector3 q = ENTITY::GET_ENTITY_COORDS(v, FALSE);
+            ok = std::hypot(q.x - at.x, q.y - at.y) < 1.5f && std::fabs(q.z - at.z) < 1.2f; util::log("oficina %s: carro em %.1f, %.1f, %.1f, virado para %.2f: %s", r.name, q.x, q.y, q.z, best.head, ok ? "certo" : "saiu do lugar"); if (ok) return true;
+        }
+        g_shop.bad.insert(r.name); shopUnpin();
+    }
+    return false;
+}
+static void shopLeave(Studio& s, bool calm) {  // calm: com tempo de esperar o chao de la carregar
+    if (!g_shop.on) return; g_shop.on = false; const Vehicle v = g_shop.v; const Vector3 h = g_shop.home; shopUnpin(); if (!game::exists(v)) return; ENTITY::FREEZE_ENTITY_POSITION(v, TRUE); g_going = T("Voltando para onde voc\u00EA estava\u2026"); putCar(v, h, g_shop.head); if (!calm) return;
+    double since = 0; for (const double t = now(); now() - t < 20 && game::exists(v);) { putCar(v, h, g_shop.head); float g = 0; if (groundBy(h.x, h.y, h.z, &g) && (ENTITY::HAS_COLLISION_LOADED_AROUND_ENTITY(v) || now() - t > 6)) { if (since == 0) since = now(); if (now() - since > 0.8 && now() - t > 1.5) break; } else since = 0; shopCover(s); }
+    for (const double t = now(); now() - t < 5 && game::exists(v) && someoneAt(v, h.x, h.y, h.z);) { putCar(v, Vector3{h.x, h.y, h.z + 4.f, 0}, g_shop.head); shopCover(s); } if (game::exists(v)) putCar(v, Vector3{h.x, h.y, h.z + 0.05f, 0}, g_shop.head);
+}
+// ---- a oficina do proprio jogo: o carro e levado ate a entrada, com voce dirigindo, e quem abre o menu, a camera e as barras e o jogo.
+// O spawn.cpp faz ela aceitar qualquer carro e mostrar as pecas das outras oficinas, so enquanto isto roda
+struct GameShop { const char* name; float x, y, z; };  // a porta, quando os dados do jogo dizem onde e. Nenhuma destas e da edicao paga
+static const GameShop kDoors[] = {{"Rideout Customs", -873.0f, 960.3f, 2.4f}, {"Stockyard Speedshop", -257.0f, 1947.9f, 2.8f}, {"ss25_mod_1_bespoke (Euroform)", -1175.8f, -134.6f, .9f}, {"Lowballers Customs", 0, 0, 0}, {"tw4_30_mod_1_bespoke", 0, 0, 0}};
+static int cash() { return has(0x0368842118780FA2ull) && has(0x5C09919CEC2DCB5Dull) ? INVENTORY::_INVENTORY_GET_INVENTORY_ITEM_COUNT_WITH_ITEMID(INVENTORY::_INVENTORY_GET_INVENTORY_ID_FROM_PED(me()), Hash(0x7C407083u), FALSE) : -1; }  // so para o registro
+static bool g_shopHere = false;  // a tela reserva fica na rua: dentro de uma oficina, a do jogo abriria por cima dela
+static bool shopGame(const Vehicle& v, const Dim& d) {  // true: o menu do jogo abriu (e ja fechou)
+    std::string why; if (!has(0xB7CB1BED799F158Eull)) return false; std::vector<uint32_t> paid; if (g_tun && !ultimate()) for (auto& p : g_tun->parts) if (p.paid) paid.push_back(p.id); if (!vspawn::shopHook(g_mod, ultimate(), paid, &why)) { util::log("oficina do jogo: %s", why.c_str()); return false; }
+    g_shopHere = true; util::log("oficina do jogo: Ultimate Edition %s", ultimate() ? "sim" : "nao"); util::log("oficina do jogo: saldo antes %d", cash()); auto rooms = shopRooms(); const Vector3 h = ENTITY::GET_ENTITY_COORDS(v, FALSE); g_shop.on = true; g_shop.v = v; g_shop.home = h; g_shop.head = ENTITY::GET_ENTITY_HEADING(v); g_going = T("Indo para a oficina\u2026"); int patched = 0; bool menu = false;
+    auto frame = [&](bool dark) { if (dark) { SetEnvironmentVariableW(L"GD_MENU_ABERTO", L"1"); cover(); blockGameInput(VH_BLOCK_KEYBOARD | VH_BLOCK_PAD_NAV | VH_BLOCK_MOUSE); } g_keys.clear(); g_tick = GetTickCount64(); if (!patched) patched = vspawn::shopPatch(); scriptWait(0); return game::exists(v) && (!dark || myCar() == v); };  // no menu do jogo o motorista pode aparecer fora do carro
+    std::vector<std::pair<ShopRoom, const GameShop*>> go; for (auto& r : rooms) for (auto& g : kDoors) if (!strcmp(r.name, g.name)) go.push_back({r, &g}); std::sort(go.begin(), go.end(), [&](auto& a, auto& b) { return std::hypot(a.first.at.x - h.x, a.first.at.y - h.y) < std::hypot(b.first.at.x - h.x, b.first.at.y - h.y); }); if (go.size() > 2) go.resize(2);
+    const float up = std::clamp(-d.a.z, .3f, 3.f) + .15f; bool alive = true;
+    for (auto& [r, g] : go) {
+        util::log("oficina do jogo: %s", r.name); const double t0 = now(); double since = 0; float z = r.at.z, q = 0; bool floor = false; patched = 0;
+        while (alive && now() - t0 < 25 && !vspawn::shopCame()) {  // parado do lado de dentro ate o piso e o script da oficina existirem
+            putCar(v, Vector3{r.at.x, r.at.y, r.at.z + 1.5f, 0}, g_shop.head); ENTITY::FREEZE_ENTITY_POSITION(v, TRUE); if (topAt(r.at.x, r.at.y, r.at.z + 2.2f, &q) && std::fabs(q - r.at.z) < 6) { z = q; floor = true; } alive = frame(true); if (patched < 0) break; if (floor && patched > 0) { if (since == 0) since = now(); if (now() - since > 1.5) break; }
+        }
+        if (!alive) break; const bool early = vspawn::shopCame();  // um carro que ela ja aceita entra antes de o script ser achado: tambem vale
+        if (!early && (!floor || patched <= 0)) { util::log("oficina do jogo: %s nao ficou pronta (piso %d, script %d)", r.name, floor, patched); continue; }
+        ENTITY::FREEZE_ENTITY_POSITION(v, FALSE); if (!early) putCar(v, Vector3{r.at.x, r.at.y, z + up, 0}, g_shop.head); ENTITY::SET_ENTITY_VELOCITY(v, Vector3{0, 0, 0, 0}); for (const double t = now(); alive && now() - t < 9 && !vspawn::shopCame();) alive = frame(true); util::log("oficina do jogo: solto no meio dela, recebeu %d", vspawn::shopCame());  // ela ja percebe o carro la dentro, e leva uns 3 s esvaziando a vaga
+        std::vector<float> dirs; if (!vspawn::shopCame()) { if (g->x != 0) dirs.push_back(std::atan2(g->y - r.at.y, g->x - r.at.x)); else for (int i = 0; i < 8; ++i) dirs.push_back(float(i) * .7853982f); }
+        for (float a : dirs) {  // de fora para dentro, 1 m por vez, solto: o jogo precisa ver o carro entrando
+            const float far_ = g->x != 0 ? std::hypot(g->x - r.at.x, g->y - r.at.y) + 8 : 24;
+            for (float k = far_; alive && k >= 0 && !vspawn::shopCame(); k -= 1) { const float x = r.at.x + std::cos(a) * k, y = r.at.y + std::sin(a) * k; float f = 0; if (!topAt(x, y, z + 1.6f, &f) || std::fabs(f - z) > 1.5f) continue; ENTITY::FREEZE_ENTITY_POSITION(v, FALSE); putCar(v, Vector3{x, y, f + up, 0}, a + 1.5707963f); ENTITY::SET_ENTITY_VELOCITY(v, Vector3{0, 0, 0, 0}); for (const double t = now(); alive && now() - t < .3 && !vspawn::shopCame();) alive = frame(true); }
+            if (!alive || vspawn::shopCame()) break;
+        }
+        for (const double t = now(); alive && now() - t < 4 && !vspawn::shopCame();) alive = frame(true);  // no meio dela, mais um pouco
+        if (!alive) break; if (!vspawn::shopCame()) { util::log("oficina do jogo: %s nao reagiu ao carro", r.name); continue; }
+        util::log("oficina do jogo: %s recebeu o carro", r.name); ENTITY::FREEZE_ENTITY_POSITION(v, FALSE); SetEnvironmentVariableW(L"GD_MENU_ABERTO", nullptr); double calm = 0, off = 0, still = now(), walk = 0; const double t1 = now(); Vector3 last = ENTITY::GET_ENTITY_COORDS(v, FALSE), spot{}; bool set = false, in = false;
+        while (alive) {  // daqui em diante a tela e do jogo. Acabou quando o carro, que ficou parado na vaga, esta fora do predio: e o jogo que o leva para fora.
+            // A camera nao serve de sinal: a do menu da oficina conta como a de dirigir (visto em 27/12/2026)
+            alive = frame(false); const bool drive = CAM::IS_GAMEPLAY_CAM_RENDERING(); if (drive) off = 0; else if (off == 0) off = now(); if (!menu && (vspawn::shopMenu() || (off > 0 && now() - off > 4))) { menu = true; util::log("oficina do jogo: o menu do jogo abriu (pecas pedidas: %d, camera dela: %d)", vspawn::shopMenu(), !drive); } if (!menu && now() - t1 > 45) break;
+            if (!alive) break; const Vector3 c = ENTITY::GET_ENTITY_COORDS(v, FALSE); const bool inside = INTERIOR::GET_INTERIOR_FROM_ENTITY(v) != 0; if (std::hypot(c.x - last.x, c.y - last.y) > .15f) { last = c; still = now(); }
+            if (menu && now() - still > 3 && (!set || (in && inside && std::hypot(c.x - spot.x, c.y - spot.y) > 1))) { set = true; spot = c; in = inside; util::log("oficina do jogo: na vaga em %.1f, %.1f (dentro %d)", c.x, c.y, inside); }
+            if (set && now() - t1 > 10 && (!in || !inside) && std::hypot(c.x - spot.x, c.y - spot.y) > 3) { if (calm == 0) calm = now(); if (now() - calm > 1) { util::log("oficina do jogo: o carro saiu"); break; } } else calm = 0;
+            const Vector3 m = ENTITY::GET_ENTITY_COORDS(me(), FALSE); if (set && drive && myCar() != v && std::hypot(m.x - c.x, m.y - c.y) > 10) { if (walk == 0) walk = now(); if (now() - walk > 3) break; } else walk = 0;  // foi embora a pe
+        }
+        break;
+    }
+    vspawn::shopClose(); alive = alive && myCar() == v; util::log("oficina do jogo: fim (menu %d, no carro %d), saldo %d", menu, alive, cash()); if (!alive && menu) { g_shop.on = false; if (game::exists(v)) ENTITY::FREEZE_ENTITY_POSITION(v, FALSE); return true; }  // desceu do carro: fica onde esta
+    Studio s; shopLeave(s, true); dropCar(v); g_keys.clear(); SetEnvironmentVariableW(L"GD_MENU_ABERTO", nullptr); return menu;
+}
+// ---- a camera de cada peca. A oficina do jogo mira nos ossos do carro (roda, capo, volante...); os nomes sao os que o script dela usa
+static TView tuneView(int slot) {
+    if (slot < 0) return {}; const auto& t = gd::kTuneSlots[slot]; auto is = [&](std::initializer_list<uint32_t> l) { return std::find(l.begin(), l.end(), t.id) != l.end(); };
+    if (t.id == 0x74d5e091 || t.id == 0x6e24e5b7) return {"steeringwheel", 0, 0, 0, 0, 0, 0, 1}; if (t.id == 0xf977af0d) return {"steeringwheel", 0, 0, 0, 0, 0, 0, 2};
+    if (is({0xfb653f49, 0x1324c9da, 0xfb1f80ff, 0xda2aa669, 0xcf237743, 0xba5dedee, 0x235e97c9})) return {"engine", 0, .8f, .6f, .42f, .52f, 1.45f, 0, true}; if (t.group == 5) return {"steeringwheel", 0, 0, 0, 0, 0, 0, 3};
+    if (is({0x113e14bb, 0xf58f0e57, 0x8cbb1281, 0x3e67c803, 0xd2ba6a19, 0x3db98196, 0x79259ac6})) return {"wheel_lr", 0, 0, 0, 1.95f, .10f, 1.15f}; if (is({0x7c20a488, 0x96c92330})) return {"wheel_lr", 0, 0, 0, 2.65f, .10f, 1.3f};
+    if (is({0x2709d15c, 0x45331854, 0x22102152, 0xf75a745a})) return {"wheel_lf", 0, 0, 0, .45f, .10f, 1.3f}; if (t.group == 1 || is({0x814a6407, 0x3a25339a, 0xe6de018f, 0x439fddac})) return {"wheel_lf", 0, 0, 0, 1.20f, .10f, 1.15f};
+    if (is({0xe7a4b1f5, 0x7057084c, 0x473ddc0c, 0x1e614435, 0x1ead7c99, 0xa8729566, 0x2b768e01, 0x3f7f3587})) return {nullptr, 0, 1, .42f, .38f, .12f, 1.75f}; if (is({0x659da09b})) return {"bonnet", 0, .75f, .7f, .35f, .45f, 1.7f};
+    if (is({0x8d48fd33, 0xe646752c, 0x80116e55, 0x3850b474, 0x2a1b3fe0, 0x8d608ff1, 0x95786aeb, 0xb55e9119, 0xa111027a, 0x39352203})) return {nullptr, 0, 0, .40f, 2.76f, .12f, 1.75f}; if (is({0x1c9dd6fe, 0x5a6d7716, 0x86795afc, 0x4149e54f, 0xd450d996})) return {nullptr, 0, .12f, .6f, 2.60f, .50f, 1.95f};
+    if (is({0x574ac2cd, 0x24976c6b, 0x9128a436, 0x9d8534a4, 0x12e67559, 0x90f3c780, 0x40c38113})) return {"windscreen_r", 0, .2f, .8f, 2.86f, .30f, 1.45f}; if (is({0x8cb81681, 0x97b2584c})) return {"spoiler", 0, .04f, .85f, 2.45f, .28f, 1.75f};
+    if (is({0x6ae72f96, 0xae6293fd, 0x1466f110})) return {"windscreen", 0, .65f, .8f, .28f, .30f, 1.45f}; if (is({0xbc96a7e5, 0xff4fb4a6, 0x253270ab, 0xa3f3538a, 0xee6777a4})) return {nullptr, 0, .5f, 1, .65f, .48f, 2.1f};
+    if (is({0xa0e3ab7f, 0x87c4912b, 0xbf7dcc43, 0xb341236f, 0x75139cd6, 0x6a3db192, 0x661831ad})) return {nullptr, -1, .5f, .5f, 1.30f, .14f, 1.9f}; if (is({0x312aab15})) return {nullptr, -1, .35f, .7f, 1.85f, .16f, 1.8f}; return {};
+}
+static bool boneAt(const Vehicle& v, const char* name, Vector3* o) {  // em relacao ao carro: x direita, y frente, z cima
+    if (!name || !has(0x3893EDB145357016ull) || !has(0xCB97E35A7D305AF1ull)) return false; const int i = ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME(v, int(gd::joaat(name))); if (i < 0) return false; const Vector3 w = ENTITY::GET_WORLD_POSITION_OF_ENTITY_BONE(v, i), c = ENTITY::GET_ENTITY_COORDS(v, FALSE); const float h = ENTITY::GET_ENTITY_HEADING(v), dx = w.x - c.x, dy = w.y - c.y;
+    *o = {dx * std::cos(h) + dy * std::sin(h), dy * std::cos(h) - dx * std::sin(h), w.z - c.z, 0}; const Dim& d = g_t.dim; const float m = 1.2f; return std::isfinite(o->x + o->y + o->z) && std::fabs(dx) + std::fabs(dy) + std::fabs(w.z - c.z) > 0.02f && o->x > d.a.x - m && o->x < d.b.x + m && o->y > d.a.y - m && o->y < d.b.y + m && o->z > d.a.z - m && o->z < d.b.z + m;
+}
+static float turnNear(float to, float from) { return from + std::remainder(to - from, 6.2831853f); }
+static void tuneHood(bool open) { if (g_t.hood == open || !game::exists(g_t.v)) return; g_t.hood = open; if (open && has(0x5B98DBEDAAF31C6Dull)) VEHICLE::SET_VEHICLE_DOOR_OPEN(g_t.v, 4, FALSE, TRUE); if (!open && has(0xE02F15F695C3DB46ull)) VEHICLE::SET_VEHICLE_DOOR_SHUT(g_t.v, 4, TRUE); }
+static void tuneAim(int slot) {  // muda para a vista da peca que abriu
+    TView w = tuneView(slot); Vector3 b{}; const bool bone = boneAt(g_t.v, w.bone, &b); if (w.in && !bone) w = TView{}; const Dim& d = g_t.dim; const float bigWheel = std::strncmp(w.bone ? w.bone : "", "wheel", 5) ? 1 : std::clamp(d.hgt() / d.wid() / 0.72f, 1.f, 1.6f);
+    if (w.dist > 0 && !w.in) { if (!bone) b = {w.x * d.wid() * .5f, d.a.y + d.len() * w.y, d.a.z + d.hgt() * w.z, 0}; else if (std::strncmp(w.bone, "wheel", 5)) b.x = 0; }
+    g_t.view = w; g_t.focus = b; const bool cut = (w.in != 0) != g_t.inside; g_t.inside = w.in != 0; g_t.zoomTo = 1; g_t.turnTo = turnNear(w.in == 2 ? 3.14159265f : w.in ? 0 : w.turn, g_t.turn); g_t.elTo = w.in == 2 ? -.42f : w.in == 1 ? -.40f : w.in ? -.22f : w.el; tuneHood(w.hood);
+    if (cut) { g_t.turn = g_t.turnTo; g_t.el = g_t.elTo; g_t.zoom = 1; g_t.whole = w.dist > 0 ? 0.f : 1.f; g_t.at = b; g_t.dist = w.dist * d.wid() * bigWheel; } g_t.distTo = w.dist * d.wid() * bigWheel;
+}
+// a camera deixa o carro a direita da lista
+static void tuneCamera(Studio& s, const Dim& d, float ground, bool aside) {
+    auto ease = [](float& a, float b, float k) { a += (b - a) * k; }; ease(g_t.turn, g_t.turnTo, .20f); ease(g_t.zoom, g_t.zoomTo, .20f); ease(g_t.el, g_t.elTo, .20f); const Vector3 o = ENTITY::GET_ENTITY_COORDS(g_t.v, FALSE); const float h = ENTITY::GET_ENTITY_HEADING(g_t.v), ch = std::cos(h), sh = std::sin(h); auto world = [&](Vector3 l) { return Vector3{o.x + l.x * ch - l.y * sh, o.y + l.x * sh + l.y * ch, o.z + l.z, 0}; };
+    if (g_t.inside) {  // dentro do carro: o olho fica parado e o mouse vira a cabeca
+        const Vector3 w = g_t.focus; const int in = g_t.view.in; const Vector3 eye = in == 2 ? Vector3{0, w.y + .05f, w.z + .42f, 0} : in == 1 ? Vector3{w.x * .72f, w.y - .62f, w.z + .30f, 0} : Vector3{0, w.y - .85f, w.z + .36f, 0}; s.lens = 58 * g_t.zoom; s.cp = world(eye); const float a = h + g_t.turn, off = aside ? std::atan(.26f * std::tan(s.lens * .5f * 0.0174532925f) * ui::asp) : 0;
+        s.yaw = a + off; s.pitch = std::clamp(g_t.el, -1.3f, 1.1f); s.mid = {s.cp.x - std::sin(a) * std::cos(s.pitch), s.cp.y + std::cos(a) * std::cos(s.pitch), s.cp.z + std::sin(s.pitch), 0}; if (aside) s.aim(); return;
+    }
+    s.lens = Studio::fov; s.frame(g_t.v, d, ground, g_t.turn, g_t.el); if (!aside) return; const float full = std::sqrt((s.cp.x - s.mid.x) * (s.cp.x - s.mid.x) + (s.cp.y - s.mid.y) * (s.cp.y - s.mid.y) + (s.cp.z - s.mid.z) * (s.cp.z - s.mid.z));
+    const bool part = g_t.distTo > 0; ease(g_t.whole, part ? 0.f : 1.f, .16f); if (part) { ease(g_t.at.x, g_t.focus.x, .20f); ease(g_t.at.y, g_t.focus.y, .20f); ease(g_t.at.z, g_t.focus.z, .20f); ease(g_t.dist, g_t.distTo, .20f); }
+    const Vector3 fp = world(g_t.at); auto mix = [&](float a, float b) { return a + (b - a) * g_t.whole; }; s.mid = {mix(fp.x, s.mid.x), mix(fp.y, s.mid.y), mix(fp.z, s.mid.z), 0}; float dist = std::max(.6f, mix(g_t.dist, full) * g_t.zoom);
+    const float a = h + g_t.turn, el = g_t.el, dx = -std::sin(a) * std::cos(el), dy = std::cos(a) * std::cos(el), dz = std::sin(el); s.yaw = std::atan2(dx, -dy); s.pitch = -el; const float t0 = std::tan(Studio::fov * .5f * 0.0174532925f);
+    // parede no caminho: a camera para antes dela e a lente abre na mesma medida, para o carro continuar inteiro
+    auto place = [&](float r, float tl) { const float side = .34f * tl * ui::asp * r; return Vector3{s.mid.x + dx * r - std::cos(s.yaw) * side, s.mid.y + dy * r - std::sin(s.yaw) * side, std::max(s.mid.z + dz * r, ground + .25f), 0}; };
+    float free = 1; if (g_shop.on) { const Vector3 to = place(dist, t0), up{s.mid.x, s.mid.y, std::max(s.mid.z, ground + .5f), 0}; const float len = std::sqrt((to.x - up.x) * (to.x - up.x) + (to.y - up.y) * (to.y - up.y) + (to.z - up.z) * (to.z - up.z)), hit = rayTo(up, to, g_t.v); if (hit < len - .01f) free = std::clamp((hit - .25f) / len, .15f, 1.f); }
+    g_t.free = free < g_t.free ? free : g_t.free + (free - g_t.free) * .10f; const float r = dist * g_t.free, tl = std::min(t0 / g_t.free, std::tan(36 * 0.0174532925f)); s.lens = 2 * std::atan(tl) * 57.2957795f; s.cp = place(r, tl); s.aim();
+}
+// ---- as barras: os numeros vem da mesma funcao que a oficina do jogo chama (vspawn::statsAsk) e a escala tambem e a dela
+struct TStats { float v[5] = {}; bool ok = false; }; static std::map<uint32_t, TStats> g_stats; static struct { bool off = false, asking = false, proven = false; uint32_t key = 0; double at = 0; } g_bars;
+static uint32_t statsKey(const std::set<uint32_t>& p) { return partsHash(std::vector<uint32_t>(p.begin(), p.end())); }
+static void tuneStats() {
+    const std::wstring mark = g_dir + L"barras.txt"; static bool looked = false; if (!looked) { looked = true; if (GetFileAttributesW(mark.c_str()) != INVALID_FILE_ATTRIBUTES) { g_bars.off = true; reg::linha(reg::Aviso, "tunagem", "TUNAR-06", "o jogo fechou da ultima vez que as barras foram lidas: ficam desligadas. Apague barras.txt para tentar de novo"); } }
+    if (g_bars.off) return;
+    if (g_bars.asking) {
+        float r[2][6] = {}; const int st = vspawn::statsPoll(r); if (!st) { if (now() - g_bars.at > 8 && !g_bars.proven) { g_bars.off = true; reg::linha(reg::Aviso, "tunagem", "TUNAR-06", "o jogo nao respondeu os numeros das barras"); DeleteFileW(mark.c_str()); } return; }
+        g_bars.asking = false; TStats t; const float w[5] = {r[0][1] * .1f, r[0][3] * .1f, r[0][2] * .1f, r[1][2] * .1f, r[1][5] * 100}; t.ok = st == 1; for (int i = 0; i < 5; ++i) { t.ok = t.ok && std::isfinite(w[i]) && w[i] >= 0 && w[i] < 400; t.v[i] = std::floor(w[i]); } t.ok = t.ok && w[0] > .5f && w[1] > .5f; g_stats[g_bars.key] = t;
+        if (!g_bars.proven) { g_bars.proven = true; DeleteFileW(mark.c_str()); util::log("barras: %.3f %.3f %.3f %.3f %.3f %.3f | %.3f %.3f %.3f %.3f %.3f %.3f: %s", r[0][0], r[0][1], r[0][2], r[0][3], r[0][4], r[0][5], r[1][0], r[1][1], r[1][2], r[1][3], r[1][4], r[1][5], t.ok ? "valem" : "nao parecem certos"); if (!t.ok) g_bars.off = true; } return;
+    }
+    const uint32_t k = statsKey(g_t.have); if (g_stats.count(k) || g_t.busy) return; if (!g_bars.proven) { HANDLE f = CreateFileW(mark.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, 0, nullptr); if (f != INVALID_HANDLE_VALUE) CloseHandle(f); }
+    std::string why; g_bars.key = k; g_bars.at = now(); if (vspawn::statsAsk(g_t.v, &why)) g_bars.asking = true; else { g_bars.off = true; DeleteFileW(mark.c_str()); reg::escreve(reg::Aviso, "tunagem", "TUNAR-06", "barras indisponiveis: %s", why.c_str()); }
+}
+static void tuneBars() {
+    using namespace ui; auto a = g_stats.find(statsKey(g_t.kept)); if (a == g_stats.end() || !a->second.ok) return; auto b = g_stats.find(statsKey(g_t.have)); const TStats& was = a->second; static TStats seen; if (b != g_stats.end() && b->second.ok) seen = b->second; else if (!seen.ok) seen = was; const TStats& is = seen;
+    static const struct { uint32_t label; const char* name; } kBars[] = {{0x0968799f, N_("Velocidade")}, {0x87fa1f00, N_("Acelera\u00E7\u00E3o")}, {0x2094cfec, N_("Desempenho no asfalto")}, {0x9701e5dc, N_("Desempenho na lama")}, {0x11122c71, N_("Durabilidade")}}; const float x = .700f, w = .270f, rh = .046f, h = 5 * rh + .030f, y = .875f - h; box(x, y, w, h, 0x120B20D8u, 0.014f);
+    for (int i = 0; i < 5; ++i) {
+        const float cy = y + .034f + float(i) * rh, bx = x + .014f, bw = w - .028f, by = cy + .014f, bh = .009f, p = std::clamp(was.v[i] / 100, 0.f, 1.f), q = std::clamp(is.v[i] / 100, 0.f, 1.f); const int diff = int(is.v[i]) - int(was.v[i]); std::string n = gameText(kBars[i].label); if (n.empty()) n = T(kBars[i].name);
+        mid(cut(n, bw - .070f, .0185f, Semi), bx, cy, .0185f, kText, Semi); std::string val = fmt("%.1f", is.v[i] / 10); mid(val, bx + bw, cy, .0185f, kText, Bold, 2); if (diff) mid(fmt("%+.1f", float(diff) / 10), bx + bw - .032f, cy, .0165f, diff > 0 ? 0x7DF0A8FFu : 0xFF6B6BFFu, Bold, 2);
+        box(bx, by, bw, bh, 0xFFFFFF20u, .004f); if (std::max(p, q) > .005f) box(bx, by, bw * std::max(p, q), bh, q > p ? 0x7DF0A8FFu : q < p ? 0xFF6B6BFFu : kText, .004f); if (p != q && std::min(p, q) > .005f) box(bx, by, bw * std::min(p, q), bh, kText, .004f);
+    }
+}
+static void tuneDraw();
+static void tuneStep(Studio& s, int frames) {  // espera a peca entrar com a tela viva. As teclas apertadas enquanto isso ficam para depois
+    std::vector<DWORD> ks; g_t.busy = true;
+    while (frames-- && game::exists(g_t.v)) { ks.insert(ks.end(), g_keys.begin(), g_keys.end()); g_keys.clear(); tuneCamera(s, g_t.dim, g_t.ground, true); tuneDraw(); s.hold(); s.stop = false; }
+    g_t.busy = false; g_keys.insert(g_keys.begin(), ks.begin(), ks.end());
+}
+static bool tuneFit(Studio& s, int slot, uint32_t id) {  // id 0: tira a peca do encaixe
+    const uint32_t which = gd::kTuneSlots[slot].id, old = g_tun->fitted(g_t.have, which); if (id == old) return true; const auto before = g_t.have;
+    if (id) { addVehiclePart(g_t.v, id); tuneStep(s, 3); g_t.have = partsOf(g_t.v); if (old && g_t.have.count(id) && g_t.have.count(old)) removeVehiclePart(g_t.v, old); } else removeVehiclePart(g_t.v, old);
+    tuneStep(s, 3); g_t.have = partsOf(g_t.v); if (id && old && !g_t.have.count(id) && !g_t.have.count(old)) { addVehiclePart(g_t.v, old); tuneStep(s, 3); g_t.have = partsOf(g_t.v); }  // recusou a nova e perdeu a antiga: a antiga volta
+    const auto c = gd::tuneDiff(before, g_t.have); const bool ok = id ? g_t.have.count(id) > 0 || !c.in.empty() : !g_t.have.count(old); g_t.side = g_t.side || c.in.size() > 1 || c.out.size() > 1 || (id && ok && !g_t.have.count(id)); util::log("tunagem: %s, encaixe %08x, de %08x para %08x: %s (%zu entraram, %zu sairam)", g_t.name.c_str(), which, old, id, ok ? "entrou" : "recusada", c.in.size(), c.out.size()); return ok;
+}
+static bool tuneTo(Studio& s, const std::set<uint32_t>& want) {  // deixa o carro com exatamente estas pecas
+    int n = 0; for (uint32_t w : want) if (!g_t.have.count(w)) { addVehiclePart(g_t.v, w); if (++n % 24 == 0) tuneStep(s, 1); } tuneStep(s, 3); g_t.have = partsOf(g_t.v);
+    bool extra = false; for (uint32_t w : g_t.have) if (!want.count(w)) { extra = true; removeVehiclePart(g_t.v, w); } if (extra) { tuneStep(s, 3); g_t.have = partsOf(g_t.v); } g_t.side = false; return g_t.have == want;
+}
+static void tuneKeep(Studio& s, int slot, uint32_t id) {  // Enter: a peca olhada vira a do carro
+    const uint32_t which = gd::kTuneSlots[slot].id; const std::string name = id ? g_t.rows[size_t(g_t.sel)].name : ""; g_t.tried = true;
+    if (id == tuneKept(which)) { if (g_t.have != g_t.kept) tuneTo(s, g_t.kept); return tuneSay(id ? T("J\u00E1 est\u00E1 no carro") : T("J\u00E1 est\u00E1 sem esta pe\u00E7a")); }
+    if (auto f = g_tSets.find(which); !id && f != g_tSets.end()) { auto want = g_t.kept; for (uint32_t w : f->second.diff.in) want.erase(w); want.insert(f->second.diff.out.begin(), f->second.diff.out.end()); g_tSets.erase(f); const bool ok = tuneTo(s, want); g_t.kept = g_t.have; return tuneSay(ok ? T("Pe\u00E7a tirada") : cod("TUNAR-01", T("Algumas pe\u00E7as n\u00E3o voltaram"))); }
+    if (g_t.side) tuneTo(s, g_t.kept);  // uma peca olhada antes levou outras junto: parte do que estava confirmado
+    if (!tuneFit(s, slot, id)) return tuneSay(cod("TUNAR-01", T("O jogo n\u00E3o aceitou esta pe\u00E7a neste carro"))); g_tSets.erase(which); if (id && !g_t.have.count(id)) g_tSets[which] = {id, gd::tuneDiff(g_t.kept, g_t.have)}; g_t.kept = g_t.have; tuneSay(id ? T("{0}: colocado", name) : T("Pe\u00E7a tirada"));
+}
+static void tuneLook(Studio& s) {  // parou numa opcao: ela aparece no carro, sem confirmar. Voltar sem Enter devolve a de antes
+    if (g_t.slot < 0) { if (g_t.have != g_t.kept && !tuneTo(s, g_t.kept)) { util::log("tunagem: %zu pecas confirmadas, %zu no carro", g_t.kept.size(), g_t.have.size()); g_t.kept = g_t.have; tuneSay(cod("TUNAR-01", T("Algumas pe\u00E7as n\u00E3o voltaram"))); tuneRoot(); } return; }
+    if (g_t.sel != g_t.seen) { g_t.seen = g_t.sel; g_t.seenAt = now(); g_t.tried = false; } if (g_t.tried || now() - g_t.seenAt < 0.10) return;
+    g_t.tried = true; const TRow r = g_t.rows[size_t(std::min(g_t.sel, int(g_t.rows.size()) - 1))]; if (r.kind != 5 && r.kind != 6) return; const uint32_t id = r.kind == 6 ? r.id : 0;
+    if (g_t.side || id == tuneKept(gd::kTuneSlots[r.slot].id)) { if (g_t.have != g_t.kept) tuneTo(s, g_t.kept); g_t.side = false; } if (id != tuneKept(gd::kTuneSlots[r.slot].id) && !tuneFit(s, r.slot, id)) tuneSay(T("O jogo n\u00E3o aceitou esta pe\u00E7a neste carro"));
+}
+static void tuneDrop() {  // o mod sai no meio (Insert): a peca que so estava sendo olhada nao fica
+    if (!game::exists(g_t.v)) return; const auto h = partsOf(g_t.v); if (h.empty() || h == g_t.kept) return; for (uint32_t w : g_t.kept) if (!h.count(w)) addVehiclePart(g_t.v, w); for (uint32_t w : h) if (!g_t.kept.count(w)) removeVehiclePart(g_t.v, w);
+}
+static void tuneUndo(Studio& s) {
+    const bool ok = tuneTo(s, g_t.first); g_tSets.clear(); g_t.kept = g_t.have; tuneSay(ok ? T("O carro voltou a ser como estava") : cod("TUNAR-01", T("Algumas pe\u00E7as n\u00E3o voltaram"))); tuneRoot();
+}
+static void tuneEnter() {
+    if (g_t.sel >= int(g_t.rows.size())) return; const TRow r = g_t.rows[size_t(g_t.sel)]; if (r.kind == 1) return tuneSlot(r.slot); if (r.kind == 4) { g_t.done = true; return; }
+    g_t.wants = true;  // quem espera quadros roda fora do desenho, em tuneRun
+}
+static void tuneBack() { if (g_t.slot >= 0) { tuneRoot(); tuneAim(-1); } else g_t.done = true; }
+static void tuneKey(DWORD k) {
+    if (int(k) == g_key) { g_t.done = true; return; }
+    switch (k) {
+    case VK_LEFT: case VK_GAMEPAD_DPAD_LEFT: tuneMove(-1, 0); break; case VK_RIGHT: case VK_GAMEPAD_DPAD_RIGHT: tuneMove(1, 0); break; case VK_UP: case VK_GAMEPAD_DPAD_UP: tuneMove(0, -1); break; case VK_DOWN: case VK_GAMEPAD_DPAD_DOWN: tuneMove(0, 1); break;
+    case VK_RETURN: case VK_GAMEPAD_A: tuneEnter(); break; case VK_BACK: case VK_ESCAPE: case VK_GAMEPAD_B: tuneBack(); break;
+    case 'Q': case VK_GAMEPAD_LEFT_SHOULDER: g_t.turnTo -= 0.35f; break; case 'E': case VK_GAMEPAD_RIGHT_SHOULDER: g_t.turnTo += 0.35f; break;
+    case 'Z': case VK_GAMEPAD_Y: g_t.zoomTo = g_t.zoomTo > 0.9f ? 0.72f : g_t.zoomTo > 0.6f ? 0.5f : 1.f; break; case 'R': case VK_GAMEPAD_RIGHT_THUMBSTICK_BUTTON: tuneAim(g_t.slot); break; default: break;
+    }
+}
+static void tuneDraw() {
+    using namespace ui; hits.clear(); screenShape(); const float x = 0.030f, y = 0.050f, w = 0.300f, h = 0.825f, top = y + 0.112f, area = h - 0.126f; box(x, y, w, h, 0x1F1530F0u, 0x120B20F0u, false, 0.016f); box(x, y, w, h, 0xFF4D9D90u, 0x9B5CFF90u, true, 0.016f, 0.0018f);
+    mid(g_t.slot < 0 ? T("OFICINA") : cut(T(gd::kTuneSlots[g_t.slot].name), w - 0.030f, 0.034f, Bold), x + 0.015f, y + 0.036f, 0.034f, kText, Bold); mid(cut(g_t.mine ? g_t.name : T("{0}: n\u00E3o \u00E9 um carro guardado seu, a tunagem some com ele", g_t.name), w - 0.030f, 0.019f), x + 0.015f, y + 0.074f, 0.019f, kSun);
+    const int n = int(g_t.rows.size()), cols = g_t.grid ? kTuneCols : 1; const float gap = 0.005f, cw = (w - 0.030f - gap * float(cols - 1)) / float(cols), rh = g_t.grid ? cw * asp + gap * asp : 0.0388f; const float room = g_t.grid ? area - 0.045f : area; const int vis = std::max(1, int(room / rh)), lines = (n + cols - 1) / cols; int first = int(g_t.scroll); const int line = g_t.sel / cols;
+    if (line < first + 1) first = line - 1; if (line >= first + vis) first = line - vis + 1; first = std::clamp(first, 0, std::max(0, lines - vis)); g_t.scroll = float(first);
+    for (int i = first * cols; i < std::min(n, (first + vis) * cols); ++i) {
+        const TRow& r = g_t.rows[size_t(i)]; const bool on = i == g_t.sel; const float cx = x + 0.015f + float(i % cols) * (cw + gap), ry = top + float(i / cols - first) * rh; const bool fitted = r.kind == 6 ? g_t.kept.count(r.id) > 0 || tuneKept(gd::kTuneSlots[r.slot].id) == r.id : r.kind == 5 && !tuneKept(gd::kTuneSlots[r.slot].id);
+        if (g_t.grid) { const float ch = cw * asp; if (on) box(cx - 0.0025f, ry - 0.0025f * asp, cw + 0.005f, ch + 0.005f * asp, kText, 0.009f); box(cx, ry, cw, ch, r.rgb < 0 ? 0x3A2A55FFu : uint32_t(r.rgb) << 8 | 0xFF, 0.008f); if (fitted) { box(cx + cw / 2 - 0.004f, ry + ch / 2 - 0.004f * asp, 0.008f, 0.008f * asp, 0x120B20FFu, 0.02f); box(cx + cw / 2 - 0.0025f, ry + ch / 2 - 0.0025f * asp, 0.005f, 0.005f * asp, kText, 0.02f); } hit(cx, ry, cw, ch, [i](bool k) { g_t.sel = i; if (k) tuneEnter(); }); continue; }
+        const float cy = ry + (rh - 0.005f) / 2; if (!r.kind) { mid(r.name, cx + 0.002f, cy + 0.004f, 0.0180f, kSun, Bold); continue; }
+        if (on) hot(cx, ry, cw, rh - 0.005f, 0.008f); else box(cx, ry, cw, rh - 0.005f, 0xFFFFFF10, 0.008f); std::string val; if (fitted) val = T("NO CARRO"); else if (r.kind == 1) { const uint32_t cur = tuneKept(gd::kTuneSlots[r.slot].id); if (const gd::TunePart* p = g_tun->find(cur)) val = partName(*p); if (!cur) val = T("Sem"); }
+        val = cut(val, r.kind == 1 ? 0.115f : 0.09f, 0.0165f); const float vw = val.empty() ? 0 : tw(val, 0.0165f) + 0.008f; mid(cut(r.name, cw - 0.018f - vw, 0.0205f, on ? Bold : Semi), cx + 0.008f, cy, 0.0205f, on ? kText : kDim, on ? Bold : Semi); if (!val.empty()) mid(val, cx + cw - 0.008f, cy, 0.0165f, on ? kText : fitted ? 0x7DF0A8FF : kLow, Semi, 2);
+        hit(cx, ry, cw, rh - 0.005f, [i](bool k) { g_t.sel = i; if (k) tuneEnter(); });
+    }
+    if (g_t.grid && g_t.sel < n) mid(cut(g_t.rows[size_t(g_t.sel)].name, w - 0.030f, 0.021f, Bold), x + 0.015f, y + h - 0.028f, 0.021f, kText, Bold);
+    if (lines > vis) { const float bx = x + w - 0.008f; box(bx, top, 0.0025f, room, 0xFFFFFF18, 0.003f); box(bx, top + room * float(first) / float(lines), 0.0025f, room * float(vis) / float(lines), kPink, 0.003f); }
+    float kx = x; const float fy = 0.914f; auto hint = [&](const std::string& k, const std::string& pad, const std::string& t) { kx += keycap(k, pad, kx, fy) + 0.005f; mid(t, kx, fy, 0.0175f, kText); kx += tw(t, 0.0175f) + 0.016f; };
+    box(x - 0.010f, fy - 0.026f, 0.62f, 0.052f, 0x120B20C8u, 0.012f); hint(T("Setas"), "L", T("mover")); hint("Enter", "A", g_t.slot < 0 ? T("escolher") : T("colocar")); if (g_pad) { hint("", "LB", ""); kx -= 0.013f; hint("", "RB", T("girar")); }  if (!g_pad) hint("Mouse", "", T("arraste para ver o carro")); hint("Z", "Y", T("aproximar")); hint("Backspace", "B", g_t.slot < 0 ? T("terminar") : T("voltar"));
+    if (now() - g_t.msgAt < 5) { const std::string s = cut(g_t.msg, 0.50f, 0.021f, Bold); const float mw = tw(s, 0.021f, Bold) + 0.026f; hot(0.67f - mw / 2, 0.060f, mw, 0.042f); mid(s, 0.67f, 0.081f, 0.021f, kText, Bold, 1); }
+    tuneBars(); if (!g_t.busy) pointer(tuneBack, [](int d) { if (g_mouseX > kTuneEdge) g_t.zoomTo = std::clamp(g_t.zoomTo * (d > 0 ? 1.12f : 1 / 1.12f), .35f, 1.6f); else tuneMove(0, d); });
+}
+static void tuneMouse() {  // segurar um botao fora da lista e arrastar gira a camera; um clique direito parado ali volta
+    static float mx = 0, my = 0, went = 0; static uint32_t was = 0; VhMouse m{}; m.size = sizeof m; if (!getMouseState(&m) || !m.inside) { g_t.drag = false; was = 0; return; } const uint32_t b = m.buttons & 7;
+    if (b && !was) { g_t.drag = m.x > kTuneEdge; went = 0; } if (g_t.drag && b) { const float dx = m.x - mx, dy = m.y - my; went += std::fabs(dx) + std::fabs(dy); g_t.turnTo += dx * (g_t.inside ? 2.6f : -4.6f); g_t.elTo += dy * (g_t.inside ? 1.7f : 2.4f); } if (!b && was) { if (g_t.drag && went < .006f && (was & 2)) tuneBack(); g_t.drag = false; } was = b; mx = m.x; my = m.y;
+}
+static void tuneRun(Studio& s, const Dim& d, float ground) {
+    const Vehicle v = g_t.v; double clear = 0; while (!g_t.done && game::exists(v) && myCar() == v) {
+        tickPad(); std::vector<DWORD> ks; ks.swap(g_keys); for (DWORD k : ks) if (!g_t.done) tuneKey(k);  // antes do hold(), que esvazia a fila
+        VhPad p{}; if (g_pad && getPadState(&p)) { if (std::abs(int(p.thumbRX)) > 9000) g_t.turnTo += float(p.thumbRX) / 32767.f * (g_t.inside ? -.03f : .05f); if (std::abs(int(p.thumbRY)) > 9000) g_t.elTo += float(p.thumbRY) / 32767.f * (g_t.inside ? .02f : -.025f); if (p.rightTrigger > 40) g_t.zoomTo *= .985f; if (p.leftTrigger > 40) g_t.zoomTo *= 1.015f; }
+        tuneMouse(); g_t.elTo = g_t.inside ? std::clamp(g_t.elTo, -1.2f, 1.f) : std::clamp(g_t.elTo, .02f, 1.25f); g_t.zoomTo = std::clamp(g_t.zoomTo, .35f, 1.6f); if (now() >= clear) { clear = now() + .4; s.clearView(v, 45); } tuneStats();
+        if (g_t.wants) { g_t.wants = false; const TRow r = g_t.rows[size_t(std::min(g_t.sel, int(g_t.rows.size()) - 1))]; tuneDraw(); if (r.kind == 5 || r.kind == 6) tuneKeep(s, r.slot, r.kind == 6 ? r.id : 0); if (r.kind == 3) tuneUndo(s); if (r.kind == 2) { const size_t was = g_notes.size(); maxPerf(); g_t.kept = g_t.have = partsOf(v); if (g_notes.size() > was) { g_t.msg = g_notes.back().msg; g_t.msgAt = now(); g_notes.pop_back(); } tuneRoot(); } continue; }
+        tuneLook(s); tuneCamera(s, d, ground, true); tuneDraw(); s.hold(); s.stop = false; g_tick = GetTickCount64();
+    }
+    if (game::exists(v) && g_t.have != g_t.kept) tuneTo(s, g_t.kept);  // saiu olhando uma peca
+}
+static void tune() {
+    const Vehicle v = myCar(); const Ped p = me(); if (!v.valid()) return toast(T("Entre num carro primeiro")); if (VEHICLE::GET_PED_IN_VEHICLE_SEAT(v, -1) != p) return toast(T("Sente no lugar do motorista para tunar"));
+    if (PLAYER::GET_PLAYER_WANTED_LEVEL(p) > 0) return toast(T("Despiste a pol\u00EDcia antes de tunar")); if (ENTITY::GET_ENTITY_SPEED(v) > 1.5f) return toast(T("Pare o carro antes de tunar"));
+    if (!g_data || g_data->cat.models.empty()) return toast(T("O cat\u00E1logo ainda n\u00E3o abriu")); if (!tuneData()) return toast(cod("TUNAR-03", T("Falta o arquivo tunagem.txt na pasta GD Garage")));
+    g_t = Tuner{}; g_tSets.clear(); g_t.v = v; const uint64_t k = vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, v); for (auto& q : g_data->cat.models) if (modelKey(q.second.first) == k) { g_t.model = q.second.first; g_t.name = q.second.second; } if (g_t.model.empty()) return toast(T("N\u00E3o conhe\u00E7o este ve\u00EDculo")); for (char& c : g_t.model) if (c >= 'A' && c <= 'Z') c += 32;
+    g_t.first = g_t.kept = g_t.have = partsOf(v); if (g_t.first.size() < 20) return toast(cod("TUNAR-01", T("O jogo n\u00E3o deixa mudar as pe\u00E7as deste ve\u00EDculo")));
+    tuneBest(k); int64_t guid = 0; float best = 0.75f; if (!isCopy(v)) for (auto& s : g_data->mine) if (modelKey(s.modelName) == k) { std::vector<uint32_t> want = s.parts; const float l = likeness(v, want); if (l > best) { best = l; guid = s.guid; g_t.mine = true; } }
+    util::log("tunagem: %s (%s), %zu pecas, %s", g_t.name.c_str(), g_t.model.c_str(), g_t.first.size(), g_t.mine ? "carro seu" : "nao esta no save"); tuneRoot(); std::string bad; alignas(16) Vehicle tow[2] = {}; if ((VEHICLE::GET_VEHICLE_TRAILER_VEHICLE(v, reinterpret_cast<Any>(tow)) && game::exists(tow[0])) || game::exists(VEHICLE::GET_ENTITY_ATTACHED_TO_TOW_TRUCK(v))) return toast(T("Solte o reboque antes de tunar")); bool real = false;
+    try { real = shopGame(v, dims(k)); } catch (const std::exception& e) { vspawn::shopClose(); util::log("oficina do jogo: %s", e.what()); }
+    if (!game::exists(v)) return; if (!real) toast(cod("TUNAR-07", T("A oficina do jogo n\u00E3o abriu. Usei a tela do GD Garage")));
+    if (!real) { Studio s; g_back.begin(s, p); g_held = v; ENTITY::FREEZE_ENTITY_POSITION(v, TRUE); SetEnvironmentVariableW(L"GD_MENU_ABERTO", L"1"); g_tuning = true; const Dim d = dims(k); g_t.dim = d; bool shop = false; try { shop = !g_shopHere && shopEnter(s, v, d); if (!shop) shopLeave(s, true); } catch (const std::exception& e) { shopLeave(s, false); util::log("oficina: %s", e.what()); } s.quiet = false; ENTITY::FREEZE_ENTITY_POSITION(v, TRUE);
+      const Vector3 c = ENTITY::GET_ENTITY_COORDS(v, FALSE); const float ground = floorAt(c, c.z); g_t.ground = ground; if (!shop && !g_shopHere) tuneSay(cod("TUNAR-05", T("N\u00E3o consegui entrar na oficina: a tunagem abriu aqui mesmo")));
+      s.line = T("Abrindo a oficina\u2026"); s.clearView(v, 25); screenShape(); tuneCamera(s, d, ground, false); bool cam = false;
+      try { cam = s.look(); s.quiet = true; s.lens = Studio::fov; if (cam && !s.stop) { tuneAim(-1); tuneRun(s, d, ground); } } catch (const std::exception& e) { bad = e.what(); }
+      if (!cam && !s.stop) bad = "camera"; g_tuning = false; tuneHood(false); s.unhide(); if (g_shop.on) { g_going = T("Voltando para onde voc\u00EA estava\u2026"); cover(); s.drop(); shopLeave(s, true); s.quiet = false; } dropCar(v); g_back.end(true); g_keys.clear(); SetEnvironmentVariableW(L"GD_MENU_ABERTO", nullptr); ui::hits.clear(); }
+    if (bad == "camera") return toast(cod("TUNAR-04", T("A c\u00E2mera n\u00E3o ligou aqui. Tente num lugar aberto"))); if (!bad.empty()) reg::linha(reg::Erro, "tunagem", "MENU-01", bad);
+    if (!game::exists(v)) return; gd::TuneCheck c = gd::tuneDiff(g_t.first, partsOf(v)); if (c.in.empty() && c.out.empty()) return; if (!g_t.mine) return toast(T("Tunagem pronta, mas {0} n\u00E3o \u00E9 um carro guardado seu e ela n\u00E3o fica no save", g_t.name));
+    c.guid = guid; c.name = g_t.name; try { const auto f = gd::findSaves(g_dir); if (!f.empty()) c.time = f[0].time; } catch (const std::exception&) {} bool joined = false; for (auto& q : g_tuneChecks) if (q.guid == guid) { q = gd::tuneJoin(q, c); joined = true; } if (!joined) g_tuneChecks.push_back(c); g_tuneWait = true; markSaved();
+    toast(T("Tunagem de {0} pronta. Salve o jogo para ela ficar: o menu confere o save e avisa", g_t.name));
+}
+static void tuneStored(const gd::Stored& s) {  // o carro escolhido na lista: vem ate voce, com voce dentro, e a oficina abre
+    const uint64_t key = modelKey(s.modelName); auto inIt = [&] { const Vehicle c = myCar(); return c.valid() && !isCopy(c) && vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, c) == key && likeness(c, s.parts) >= 0.75f; };  // o carro em que voce esta vale mais que um igual por perto
+    if (!inIt()) {
+        if (myCar().valid()) return toast(T("Saia deste carro primeiro: {0} vem at\u00E9 voc\u00EA e a oficina abre", s.name)); callReal(s);
+        if (!inIt()) { const Vehicle v = findReal(s, false); if (!v.valid() || VEHICLE::GET_PED_IN_VEHICLE_SEAT(v, -1).valid()) return; const Vector3 a = ENTITY::GET_ENTITY_COORDS(v, FALSE), b = ENTITY::GET_ENTITY_COORDS(me(), FALSE); if (std::hypot(a.x - b.x, a.y - b.y) > 25) return; PED::SET_PED_INTO_VEHICLE(me(), v, -1); for (const double t0 = now(); now() - t0 < 3 && myCar() != v;) pause(1); if (myCar() != v) return toast(cod("CHAMAR-04", T("Achei {0}, mas n\u00E3o consegui entrar nele", s.name))); }
+        for (const double t0 = now(); now() - t0 < 3 && ENTITY::GET_ENTITY_SPEED(myCar()) > 1;) pause(1); pause(20);
+    }
+    tune();
+}
+static void checkTunes() {  // o save mudou depois da tunagem: ela esta la?
+    for (size_t i = 0; i < g_tuneChecks.size();) { const gd::TuneCheck c = g_tuneChecks[i]; if (g_data->time == c.time) { ++i; continue; } g_tuneChecks.erase(g_tuneChecks.begin() + long(i)); const gd::Stored* s = stored(c.guid); const bool ok = s && gd::tuneSaved(c, s->parts);
+        util::log("tunagem: %s no save: %s (%zu novas, %zu tiradas)", c.name.c_str(), !s ? "carro nao encontrado" : ok ? "gravada" : "diferente", c.in.size(), c.out.size()); toast(ok ? T("A tunagem de {0} est\u00E1 gravada no save", c.name) : cod("TUNAR-02", T("A tunagem de {0} n\u00E3o apareceu no save", c.name))); }
+    g_tuneWait = !g_tuneChecks.empty(); if (g_tuneWait) g_waitSave = true;
 }
 
 // ============================================================ teclas e laco
-static void onKey(DWORD k, WORD, BYTE, BOOL, BOOL, BOOL was, BOOL up) { if (!up) useDevice(k >= VK_GAMEPAD_A && k <= 0xDA); if (up || g_keys.size() > 40) return; const bool rep = k == VK_BACK || (k >= VK_LEFT && k <= VK_DOWN) || (k >= VK_GAMEPAD_DPAD_UP && k <= VK_GAMEPAD_DPAD_RIGHT); if (!was || (rep && g_open)) g_keys.push_back(k); }
+static void onKey(DWORD k, WORD, BYTE, BOOL, BOOL, BOOL was, BOOL up) { if (!up) useDevice(k >= VK_GAMEPAD_A && k <= 0xDA); if (up || g_keys.size() > 40) return; const bool rep = k == VK_BACK || (k >= VK_LEFT && k <= VK_DOWN) || (k >= VK_GAMEPAD_DPAD_UP && k <= VK_GAMEPAD_DPAD_RIGHT); if (!was || ((rep || (g_tuning && (k == 'Q' || k == 'E'))) && (g_open || g_tuning))) g_keys.push_back(k); }
 static void openMenu() {
     g_open = true; g_typing = g_confirm = g_ask = g_gar = g_plateOn = g_actOn = false; g_opened = now(); g_pend = gd::readPending(g_dir); reload(); reg::escreve(reg::Info, "menu", "", "menu aberto pelo %s", g_pad ? "controle" : "teclado");
 }
@@ -1057,7 +1424,7 @@ static void key(DWORD k) {
 static void tickPad() {
     VhPad p{}; if (!getPadState(&p)) return; static bool both = false; const Combo& c = kCombos[g_o.combo];
     if (p.buttons || p.leftTrigger > 40 || p.rightTrigger > 40 || std::max({std::abs(int(p.thumbLX)), std::abs(int(p.thumbLY)), std::abs(int(p.thumbRX)), std::abs(int(p.thumbRY))}) > 13000) { if (!g_pad) useDevice(true); }  // vale tambem com o menu fechado
-    if (!g_open) { const bool b = c.hold && (p.buttons & (c.hold | c.press)) == (c.hold | c.press); if (c.hold && (p.buttons & c.hold) == c.hold) holdPad(c.press); if (b && !both) { useDevice(true); openMenu(); } both = b; return; }
+    if (!g_open && !g_tuning) { const bool b = c.hold && (p.buttons & (c.hold | c.press)) == (c.hold | c.press); if (c.hold && (p.buttons & c.hold) == c.hold) holdPad(c.press); if (b && !both) { useDevice(true); openMenu(); } both = b; return; }
     both = true; holdPad(0xF3EF | VH_PADMASK_LT | VH_PADMASK_RT | VH_PADMASK_LEFT_STICK | VH_PADMASK_RIGHT_STICK);  // tudo menos Start, que o jogo nao larga
     static int dir = 0; static double next = 0; const int x = p.thumbLX, y = p.thumbLY; const bool away = std::max(std::abs(x), std::abs(y)) > (dir ? 13000 : 18000); const int d = !away ? 0 : std::abs(x) > std::abs(y) ? (x < 0 ? 1 : 2) : (y > 0 ? 3 : 4);
     if (d != dir) { dir = d; next = now() + 0.38; if (d) { useDevice(true); move(d == 1 ? -1 : d == 2 ? 1 : 0, d == 3 ? -1 : d == 4 ? 1 : 0); } } else if (d && now() >= next) { next = now() + 0.11; move(d == 1 ? -1 : d == 2 ? 1 : 0, d == 3 ? -1 : d == 4 ? 1 : 0); }
@@ -1078,7 +1445,7 @@ static void freeze(bool on) {
 }
 // ---- vigia: outra thread, porque na tela de pausa do jogo os scripts (e o menu) param.
 // Se a tecla do menu for apertada la, ele fecha a tela de pausa com Esc e o menu abre em seguida, com a pausa do mod. Tambem percebe quando a pessoa salva
-static std::atomic<ULONGLONG> g_tick{0}; static std::atomic<bool> g_busy{false}, g_ready{false}, g_wantOpen{false}, g_wantPad{false}, g_quit{false}; static HANDLE g_watch = nullptr;
+static std::atomic<bool> g_busy{false}, g_ready{false}, g_wantOpen{false}, g_wantPad{false}, g_quit{false}; static HANDLE g_watch = nullptr;
 static bool sleepOk(int ms) { for (; ms > 0 && !g_quit; ms -= 20) Sleep(20); return !g_quit; }
 static bool gameInFront() { DWORD pid = 0; const HWND h = GetForegroundWindow(); return h && GetWindowThreadProcessId(h, &pid) && pid == GetCurrentProcessId(); }
 static void tapEscape() { INPUT i{}; i.type = INPUT_KEYBOARD; i.ki.wVk = VK_ESCAPE; i.ki.wScan = WORD(MapVirtualKeyW(VK_ESCAPE, MAPVK_VK_TO_VSC)); SendInput(1, &i, sizeof i); Sleep(70); i.ki.dwFlags = KEYEVENTF_KEYUP; SendInput(1, &i, sizeof i); }
@@ -1101,6 +1468,7 @@ static void onLoaded() {
     try { g_done = gd::readChanges(g_dir); } catch (const std::exception& e) { reg::linha(reg::Erro, "troca", "TROCA-22", e.what()); } g_tell = false; for (auto& c : g_done) g_tell = g_tell || !c.told;
     if (g_pulled && g_data->time != g_pulledAt) { if (!stored(g_pulled)) toast(cod("CHAMAR-06", T("{0} n\u00E3o aparece mais no save. N\u00E3o salve por cima e carregue um save anterior", g_pulledName))); else util::log("garagem: %s continua no save", g_pulledName.c_str()); g_pulled = 0; }
     bool moved = false; for (auto& s : g_data->mine) { auto f = g_mine.find(s.guid); if (f != g_mine.end() && f->second.adopt && f->second.hash != partsHash(s.parts)) { f->second.hash = partsHash(s.parts); f->second.adopt = false; moved = true; } } if (moved) writeMine();
+    if (g_data->error.empty()) checkTunes();
 }
 static void tellChanges() {  // so na primeira vez que o jogo abre depois da troca, um aviso para cada
     static double since = 0; if (!g_tell) return; if (!game::exists(me()) || CAM::IS_SCREEN_FADED_OUT()) { since = 0; return; } if (since == 0) since = now(); if (now() - since < 3) return; g_tell = false;
@@ -1125,7 +1493,7 @@ static void scriptMain() {
         try {
         takeLoaded(); std::vector<DWORD> ks; ks.swap(g_keys); for (DWORD k : ks) key(k);
         g_tick = GetTickCount64(); if (game::exists(me())) g_ready = true; if (g_wantOpen.exchange(false)) { useDevice(g_wantPad); if (!g_open) openMenu(); } tickPad(); askPhotos(); tellChanges();
-        if (g_saved.exchange(false) && !g_pend.empty()) toast(T("Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudan\u00E7a acontecer"));
+        if (g_saved.exchange(false)) { if (g_tuneWait) reload(); if (!g_pend.empty()) toast(T("Jogo salvo. Agora feche o jogo, espere o aviso do GD Garage e abra de novo para a mudan\u00E7a acontecer")); }
         { static bool dito = false; if (dito != g_open) { dito = g_open; SetEnvironmentVariableW(L"GD_MENU_ABERTO", dito ? L"1" : nullptr); } }  // o GD Teclas fica quieto com o menu aberto
         if (g_open) { blockGameInput(VH_BLOCK_KEYBOARD | VH_BLOCK_PAD_NAV | VH_BLOCK_MOUSE); draw(); }
         else drawNote();
@@ -1139,7 +1507,7 @@ static void scriptMain() {
     }
 }
 BOOL APIENTRY DllMain(HMODULE m, DWORD why, LPVOID) {
-    if (why == DLL_PROCESS_ATTACH) { g_mod = m; DisableThreadLibraryCalls(m); wchar_t p[MAX_PATH] = {}; GetModuleFileNameW(m, p, MAX_PATH); g_dir = p; g_dir.resize(g_dir.find_last_of(L"\\/") + 1); g_dir += L"GD Garage\\"; CreateDirectoryW(g_dir.c_str(), nullptr); scriptRegister(m, scriptMain); keyboardHandlerRegister(onKey); unloadHandlerRegister(m, [] { g_quit = true; if (g_watch) { WaitForSingleObject(g_watch, 3000); CloseHandle(g_watch); g_watch = nullptr; } freeze(false); if (g_back.on) DeleteFileW((g_dir + L"em-andamento.txt").c_str()); g_back.end(false); if (g_held.valid()) dropCar(g_held); if (g_heldPed.valid()) { ENTITY::FREEZE_ENTITY_POSITION(g_heldPed, FALSE); ENTITY::SET_ENTITY_INVINCIBLE(g_heldPed, FALSE); } undoOpts(); }); }
+    if (why == DLL_PROCESS_ATTACH) { g_mod = m; DisableThreadLibraryCalls(m); wchar_t p[MAX_PATH] = {}; GetModuleFileNameW(m, p, MAX_PATH); g_dir = p; g_dir.resize(g_dir.find_last_of(L"\\/") + 1); g_dir += L"GD Garage\\"; CreateDirectoryW(g_dir.c_str(), nullptr); scriptRegister(m, scriptMain); keyboardHandlerRegister(onKey); unloadHandlerRegister(m, [] { g_quit = true; if (g_watch) { WaitForSingleObject(g_watch, 3000); CloseHandle(g_watch); g_watch = nullptr; } freeze(false); vspawn::shopClose(); if (g_tuning) { tuneDrop(); tuneHood(false); } if (g_shop.on) { Studio x; shopLeave(x, false); } if (g_back.on) DeleteFileW((g_dir + L"em-andamento.txt").c_str()); g_back.end(false); if (g_held.valid()) dropCar(g_held); if (g_heldPed.valid()) { ENTITY::FREEZE_ENTITY_POSITION(g_heldPed, FALSE); ENTITY::SET_ENTITY_INVINCIBLE(g_heldPed, FALSE); } undoOpts(); }); }
     else if (why == DLL_PROCESS_DETACH) { keyboardHandlerUnregister(onKey); scriptUnregister(m); }
     return TRUE;
 }

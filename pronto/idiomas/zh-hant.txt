@@ -361,3 +361,195 @@ Trabalho e serviço	作業與服務載具
 Reboques	拖車
 Outros	其他
 Carros extras	額外車輛
+Tunar este carro	改裝這輛車
+Abre a oficina do menu para o carro em que você está, até para os que a oficina do jogo não aceita: rodas, cores, adesivos, lataria, luzes e motor.	為你正在開的車打開選單的改裝店，遊戲改裝店不收的車也可以：車輪、顏色、貼紙、車身、燈光和引擎。
+Tunar	改裝
+Abre a oficina do menu com ele. Se você não estiver dentro, ele vem até você. Fica no carro quando você salvar o jogo.	用它打開選單的改裝店。如果你不在車裡，它會來到你身邊。儲存遊戲後會留在車上。
+O carro sai da garagem, vem até você e a oficina do menu abre. Fica no carro quando você salvar o jogo.	車會離開車庫來到你身邊，然後打開選單的改裝店。儲存遊戲後會留在車上。
+Desfazer tudo	全部復原
+Pronto	完成
+Cor {0}	顏色 {0}
+Opção {0}	選項 {0}
+Sem esta peça	不要這個零件
+Como estava	原來的樣子
+Já está no carro	已經在車上
+Já está sem esta peça	已經沒有這個零件
+{0}: colocado	{0}：已裝上
+Peça tirada	零件已拆下
+O jogo não aceitou esta peça neste carro	遊戲不接受在這輛車上裝這個零件
+O carro voltou a ser como estava	車已恢復原樣
+Algumas peças não voltaram	有些零件沒有恢復
+OFICINA	改裝店
+{0}: não é um carro guardado seu, a tunagem some com ele	{0}：不是你存放的車，改裝會隨車消失
+NO CARRO	已裝
+Sem	無
+colocar	安裝
+girar	旋轉
+aproximar	拉近
+terminar	結束
+Sente no lugar do motorista para tunar	請坐到駕駛座再改裝
+Despiste a polícia antes de tunar	改裝前先甩掉警察
+Pare o carro antes de tunar	改裝前先停車
+Falta o arquivo tunagem.txt na pasta GD Garage	GD Garage 資料夾裡缺少 tunagem.txt
+Não conheço este veículo	我不認識這輛車
+O jogo não deixa mudar as peças deste veículo	遊戲不允許更改這輛車的零件
+Abrindo a oficina…	正在打開改裝店…
+A câmera não ligou aqui. Tente num lugar aberto	鏡頭在這裡沒有啟動。請到開闊的地方再試
+Tunagem pronta, mas {0} não é um carro guardado seu e ela não fica no save	改裝完成，但 {0} 不是你存放的車，不會留在存檔裡
+Tunagem de {0} pronta. Salve o jogo para ela ficar: o menu confere o save e avisa	{0} 改裝完成。儲存遊戲才能留下：選單會檢查存檔並提示你
+Saia deste carro primeiro: {0} vem até você e a oficina abre	先下這輛車：{0} 會來到你身邊並打開改裝店
+A tunagem de {0} está gravada no save	{0} 的改裝已在存檔裡
+A tunagem de {0} não apareceu no save	{0} 的改裝沒有出現在存檔裡
+Desempenho	性能
+Rodas e pneus	車輪和輪胎
+Pintura e adesivos	塗裝和貼紙
+Luzes e vidros	燈光和車窗
+Interior	內裝
+Câmbio	變速箱
+Turbo e compressor	渦輪和增壓器
+Nitro	氮氣
+Suspensão	懸吊
+Preparação	調校
+Discos de freio	煞車碟盤
+Rodas	車輪
+Cor das rodas	車輪顏色
+Pneus	輪胎
+Letras dos pneus	輪胎字樣
+Tamanho das rodas	車輪尺寸
+Tamanho do aro	輪圈尺寸
+Largura das rodas	車輪寬度
+Cor principal	主色
+Cor secundária	副色
+Terceira cor	第三種顏色
+Tipo de pintura	漆面類型
+Acabamento	表面處理
+Adesivo do carro inteiro	全車貼膜
+Faixas e desenhos	條紋和圖案
+Adesivo do vidro traseiro	後窗貼紙
+Faixa do para-brisa	前擋風條
+Para-choque dianteiro	前保險桿
+Para-choque traseiro	後保險桿
+Quebra-mato	防撞桿
+Spoiler dianteiro	前下擾流
+Difusor traseiro	後擴散器
+Saias laterais	側裙
+Capô	引擎蓋
+Teto	車頂
+Bagageiro de teto	車頂行李架
+Aerofólio	尾翼
+Escapamento	排氣管
+Acessórios da caçamba	貨斗配件
+Engate e gancho	拖車鉤
+Snorkel	涉水喉
+Antenas	天線
+Faróis	大燈
+Cor dos faróis	大燈顏色
+Cor das lanternas	尾燈顏色
+Luzes do teto	車頂燈
+Luz nas rodas	車輪燈
+Película dos vidros	車窗貼膜
+Bancos	座椅
+Volante	方向盤
+arquivo de pecas danificado	零件檔案已損壞
+Nível {0}	等級 {0}
+Esportivo {0}	運動 {0}
+Corrida {0}	競賽 {0}
+Pista {0}	賽道 {0}
+Padrão	標準
+melhor	最佳
+Acerto do motor	引擎調校
+Entrada de ar	進氣套件
+Filtro de ar	空氣濾清器
+Escapamento esportivo	性能排氣
+Redução de peso	輕量化
+Tração	驅動系統
+Freios	煞車
+Projeto completo	整車改裝方案
+Conjunto de freios	煞車套件
+Pinças de freio	煞車卡鉗
+Adesivos das pinças	卡鉗貼紙
+Centro das rodas	輪圈中心蓋
+Aros	輪圈
+Rodas de fábrica	原廠輪圈
+Pintura das rodas	輪圈漆面
+Desenho do pneu	輪胎花紋
+Lateral do pneu	輪胎側壁
+Aderência dos pneus	輪胎抓地力
+Pneus traseiros	後輪胎
+Tamanho das rodas dianteiras	前輪尺寸
+Tamanho das rodas traseiras	後輪尺寸
+Tamanho do aro dianteiro	前輪圈尺寸
+Tamanho do aro traseiro	後輪圈尺寸
+Largura das rodas dianteiras	前輪寬度
+Largura das rodas traseiras	後輪寬度
+Distância entre as rodas	輪距
+Distância entre as rodas dianteiras	前輪距
+Distância entre as rodas traseiras	後輪距
+Cambagem	外傾角
+Cambagem dianteira	前輪外傾角
+Cambagem traseira	後輪外傾角
+Altura dianteira	前車身高度
+Altura traseira	後車身高度
+Recuo das rodas	輪圈偏距
+Recuo das rodas dianteiras	前輪圈偏距
+Recuo das rodas traseiras	後輪圈偏距
+Espaçador das rodas traseiras	後輪墊片
+Cor de fábrica	原廠車漆
+Quarta cor	第四顏色
+Quinta cor	第五顏色
+Adesivos das janelas laterais	側窗貼紙
+Adesivos do para-brisa	擋風玻璃貼紙
+Adesivos do emblema	車標貼紙
+Marcas de patrocinador	贊助商標識
+Adesivos de aviso	警告貼紙
+Pacote de adesivos	貼紙套裝
+Adesivo avulso	單張貼紙
+Adesivos do aerofólio	尾翼貼紙
+Adesivos dos faróis	大燈貼紙
+Desenho do vidro traseiro	後窗貼花
+Cor do letreiro	標牌顏色
+Cores da moto	機車配色
+Cor do motor da moto	機車引擎顏色
+Cor do escapamento da moto	機車排氣顏色
+Detalhes da moto	機車飾件
+Nome do barco	船名
+Número do barco	船隻編號
+Pintura do barco	船身塗裝
+Adesivos do motor de popa	舷外機貼紙
+Acessórios externos	外部配件
+Carga	貨物
+Porta-malas	後車廂
+Caçamba	貨斗
+Janelas	車窗
+Portas	車門
+Para-lamas	葉子板
+Peças aerodinâmicas	空力套件
+Carroceria	車身套件
+Chassi	底盤
+Emblemas	車標
+Plaquinhas	銘牌
+Hastes de meio-fio	路緣觸桿
+Fogo no escapamento	排氣噴火
+Farol de busca	探照燈
+Luzes da caçamba	貨斗燈
+Película do para-brisa	擋風玻璃貼膜
+Película dos vidros dianteiros	前車窗貼膜
+Película dos vidros traseiros	後車窗貼膜
+Película do vidro de trás	後擋風玻璃貼膜
+Tipo de interior	內裝配置
+Cor do interior	內裝顏色
+Rádio	收音機
+Alto-falantes	喇叭
+Objetos do interior	車內物品
+Objetos nas portas	車門物品
+Cofre do motor	引擎室
+Velocidade	速度
+Aceleração	加速
+Desempenho no asfalto	公路操控
+Desempenho na lama	越野操控
+Durabilidade	耐久度
+Indo para a oficina…	正在前往改裝店…
+Não consegui entrar na oficina: a tunagem abriu aqui mesmo	無法進入改裝店：已在原地開啟改裝
+arraste para ver o carro	拖曳查看車輛
+Solte o reboque antes de tunar	改裝前請先卸下拖車
+A oficina do jogo não abriu. Usei a tela do GD Garage	遊戲的改裝店沒有開啟，已改用 GD Garage 的畫面

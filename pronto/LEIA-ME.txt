@@ -1,4 +1,4 @@
-GD Garage 1.7.0 - menu da garagem (Delete)
+GD Garage 1.8.0 - menu da garagem (Delete)
 Roda no VODKA e no Larp More Better.
 
 O QUE FAZ
@@ -7,6 +7,8 @@ O QUE FAZ
 - Placa: em Minha garagem, tecla P. Fica gravada quando voce salva e fecha o jogo.
 - Chamar: em Minha garagem, traz o carro de verdade, da rua ou da garagem. A tecla C cria uma copia.
 - Colocar na garagem: tecla G, dentro do seu carro. Escolha o carro que quer pegar e entre com o seu na garagem.
+- Tunar: em Minha garagem, Enter no carro. Ou em Opcoes, dentro do carro. Abre a oficina do proprio jogo, para qualquer carro, e ele volta no fim. Salve o jogo depois.
+- Na oficina aberta pelo menu as pecas presas por corridas ou missoes ficam liberadas. A tela mostra gratis, mas o jogo ainda cobra: salve antes.
 - Performance no talo: em Opcoes, poe as melhores pecas de motor, cambio, turbo, nitro e freio.
 - Catalogo: todos os veiculos por categoria, com pesquisa (tecla F).
 - Fotos: ja vem com o mod. Para tirar outras, em Opcoes, "Tirar as fotos que faltam". Ficam na pasta "fotos".
@@ -24,5 +26,5 @@ Abra GDGarage.ini e escreva:
 [teclas]
 abrir=DELETE
 
-LICENCA: GPL-3.0 (LICENSE.txt). Usa dados e logica do Save Garage (C) 2026 NotHGM; chamada de veiculos do Kerosene (MIT);
+LICENCA: GPL-3.0 (LICENSE.txt). Usa dados e logica do Save Garage (C) 2026 NotHGM; chamada de veiculos e nomes das pecas do Kerosene (MIT);
 formato do save de gta6-ps5-to-victory (MIT, Noamb15) e GTA-6-Save-decrypt (alfizari). Codigo em GD-Garage-codigo.

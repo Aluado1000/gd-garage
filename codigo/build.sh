@@ -31,7 +31,7 @@ simulador() {
     sdk; [ -f build/GDGarage.asi ] || mod; mkdir -p build/vhsim/mods; local s=(-std=c++17 -O1 -static -w -DNOMINMAX -DWIN32_LEAN_AND_MEAN -include cstdint)
     bg "$CXX" "${s[@]}" -shared "$SDK/sim/vhsim.cpp" -o build/vhsim/ViceHook.dll
     bg "$CXX" "${s[@]}" "${EXE[@]}" "$SDK/sim/run.cpp" -o build/vhsim/vhsim.exe
-    espera; rm -rf "build/vhsim/mods/GD Garage"; mkdir -p "build/vhsim/mods/GD Garage"; cp build/GDGarage.asi build/vhsim/mods/; cp pronto/catalogo.txt "build/vhsim/mods/GD Garage/"
+    espera; rm -rf "build/vhsim/mods/GD Garage"; mkdir -p "build/vhsim/mods/GD Garage"; cp build/GDGarage.asi build/vhsim/mods/; cp pronto/catalogo.txt pronto/tunagem.txt "build/vhsim/mods/GD Garage/"
     [ ! -d pronto/idiomas ] || cp -r pronto/idiomas "build/vhsim/mods/GD Garage/"
     if [ $# -gt 0 ]; then ./build/vhsim/vhsim.exe build/vhsim/mods/GDGarage.asi "$@"; return; fi
     # sem argumentos: o mod carrega, a tecla DELETE (0x2E) abre o menu, ele desenha, e o registro nao tem erro

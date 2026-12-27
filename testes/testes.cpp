@@ -3,6 +3,8 @@
 // So com a variavel GD_SAVE_REAL (uma pasta igual a do mod: <emulador>\mods\GD Garage) um save de verdade e LIDO; nada e gravado nele.
 #include "../codigo/aplicar.hpp"
 #include "../codigo/pacote.hpp"
+#include "../codigo/tunagem.hpp"
+#include "../codigo/perf.hpp"
 #include <iostream>
 using namespace gd;
 
@@ -241,6 +243,22 @@ static void tPacotes() {
     });
 }
 
+// ================================================================ a tunagem: o arquivo de pecas e a conferencia do save
+static void tTunagem() {
+    group("arquivo de pecas (tunagem.txt)", [] {
+        const Tuning t = loadTuning(readFile(g_root + L"pronto\\tunagem.txt")); std::set<uint32_t> slots; for (auto& s : kTuneSlots) { CHECKM(slots.insert(s.id).second, s.name); CHECK(s.group >= 0 && s.group < int(sizeof kTuneGroups / sizeof kTuneGroups[0])); } std::set<uint32_t> usados; for (auto& p : t.parts) { usados.insert(p.slot); CHECK(slots.count(p.slot)); } CHECK(usados == slots);
+        std::map<std::string, std::string> low; for (auto& m : g_cat.models) { std::string n = m.second.first; for (char& c : n) if (c >= 'A' && c <= 'Z') c += 32; low[n] = m.second.second; } int com = 0; for (auto& m : low) com += t.models.count(m.first); CHECKM(com > 250, std::to_string(com)); printf("  %zu pecas, %d de %zu modelos do catalogo com pecas proprias\n", t.parts.size(), com, low.size());
+        // o Marshall, que nenhuma oficina do jogo aceita, tem de ter o que por
+        CHECK(low.count("marshall")); auto n = [&](const char* m, uint32_t slot) { for (auto& s : kTuneSlots) if (s.id == slot) return t.options(m, s).size(); return size_t(0); }; CHECK(n("marshall", 0x5fbd8e4d) == 1); { size_t com = 0, pagas = 0; for (auto& s : kTuneSlots) if (s.id == 0x5fbd8e4d) com = t.options("marshall", s, true).size(); CHECK(com == 5); for (auto& p : t.parts) pagas += p.paid; CHECK(pagas > 500); for (auto& m : t.models) for (auto& s : kTuneSlots) for (auto* p : t.options(m.first, s)) if (p->paid) CHECKM(false, m.first); }  /* as outras 4 so com a Ultimate */ CHECK(n("marshall", 0x805d8f10) == 15); CHECK(n("marshall", 0x253270ab) == 32); CHECK(n("marshall", 0xfdb508cb) == 250); CHECK(n("nao existe", 0x5fbd8e4d) == 0); CHECK(t.find(0x752077dc)->name == "@E2"); CHECK(t.find(0xabafccff)->name == "@S1"); CHECK(t.find(0xefeb79a3)->name == "@N2"); for (auto& q : kPerf) for (uint32_t w : {q.engine, q.gearbox, q.turbo, q.boost}) CHECK(!w || t.find(w)); CHECK(n("nao existe", 0xfdb508cb) == 250);
+        CHECK(!erro([] { loadTuning("M|x|1\n"); }).empty()); CHECK(!erro([] { loadTuning("P|00000001|00000002|0|a|\nM|x|5\n"); }).empty()); CHECK(!erro([] { loadTuning(""); }).empty());
+    });
+    group("tunagem gravada no save", [] {
+        const std::set<uint32_t> a{1, 2, 3}, b{1, 4, 5}; const TuneCheck c = tuneDiff(a, b); CHECK((c.in == std::set<uint32_t>{4, 5})); CHECK((c.out == std::set<uint32_t>{2, 3})); CHECK(tuneSaved(c, {1, 4, 5, 9})); CHECK(!tuneSaved(c, {1, 4})); CHECK(!tuneSaved(c, {1, 2, 4, 5})); CHECK(!tuneSaved(c, {1, 2, 3}));
+        const TuneCheck d = tuneJoin(c, tuneDiff(b, {1, 2, 5, 7})); CHECK((d.in == std::set<uint32_t>{5, 7})); CHECK((d.out == std::set<uint32_t>{3})); const TuneCheck z = tuneJoin(c, tuneDiff(b, a)); CHECK(z.in.empty() && z.out.empty());
+        const Tuning t = loadTuning("P|00000010|000000aa|0|a|\nP|00000011|000000aa|0|b|0.5\nP|00000012|000000bb|0|c|\nM|x|0,2\n"); CHECK(t.fitted({0x11, 0x99}, 0xaa) == 0x11); CHECK(t.fitted({0x12}, 0xaa) == 0); CHECK(t.find(0x11)->sized && t.find(0x11)->value == 0.5f && !t.find(0x10)->sized); CHECK(t.options("x", {0xaa, 0, "", 0}).size() == 1); CHECK(t.options("x", {0xaa, 0, "", S_ANY}).size() == 2);
+    });
+}
+
 // ================================================================ os textos: tudo que o codigo mostra tem de estar nos idiomas
 struct Literal { std::string text, where; };
 static std::string utf(uint32_t c) { std::string o; if (c < 0x80) o += char(c); else if (c < 0x800) { o += char(0xC0 | c >> 6); o += char(0x80 | (c & 63)); } else if (c < 0x10000) { o += char(0xE0 | c >> 12); o += char(0x80 | ((c >> 6) & 63)); o += char(0x80 | (c & 63)); } else { o += char(0xF0 | c >> 18); o += char(0x80 | ((c >> 12) & 63)); o += char(0x80 | ((c >> 6) & 63)); o += char(0x80 | (c & 63)); } return o; }
@@ -308,6 +326,6 @@ static void tReal() {
 int main() {
     SetConsoleOutputCP(CP_UTF8); wchar_t b[MAX_PATH] = {}; GetCurrentDirectoryW(MAX_PATH, b); g_root = std::wstring(b) + L"\\"; if (!existe(g_root + L"pronto\\catalogo.txt")) { fprintf(stderr, "rode na raiz do repositorio (codigo/build.sh testes)\n"); return 2; }
     g_tmp = g_root + L"build\\teste-tmp\\"; apaga(g_tmp); pasta(g_tmp); try { g_cat = loadCatalog(readFile(g_root + L"pronto\\catalogo.txt")); } catch (const std::exception& e) { fprintf(stderr, "catalogo.txt: %s\n", e.what()); return 1; }
-    tNucleo(); tTroca(); tOriginal(); tCatalogo(); tArquivos(); tAplicar(); tPacotes(); tTextos(); tReal(); apaga(g_tmp);
+    tNucleo(); tTroca(); tOriginal(); tCatalogo(); tArquivos(); tAplicar(); tPacotes(); tTunagem(); tTextos(); tReal(); apaga(g_tmp);
     printf("\n%s: %d conferencias, %d falhas, %d grupo(s) pulado(s)\n", g_fails ? "FALHOU" : "PASSOU", g_checks, g_fails, g_skips); return g_fails ? 1 : 0;
 }

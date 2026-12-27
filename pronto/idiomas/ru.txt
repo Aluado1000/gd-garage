@@ -361,3 +361,195 @@ Trabalho e serviço	Рабочие и служебные
 Reboques	Трейлеры
 Outros	Другие
 Carros extras	Дополнительные машины
+Tunar este carro	Тюнинг этой машины
+Abre a oficina do menu para o carro em que você está, até para os que a oficina do jogo não aceita: rodas, cores, adesivos, lataria, luzes e motor.	Открывает мастерскую меню для машины, в которой вы сидите, даже если мастерская игры её не принимает: колёса, цвета, наклейки, кузов, свет и двигатель.
+Tunar	Тюнинг
+Abre a oficina do menu com ele. Se você não estiver dentro, ele vem até você. Fica no carro quando você salvar o jogo.	Открывает с ней мастерскую меню. Если вы не внутри, она приедет к вам. Остаётся на машине, когда вы сохраните игру.
+O carro sai da garagem, vem até você e a oficina do menu abre. Fica no carro quando você salvar o jogo.	Машина выезжает из гаража, приезжает к вам, и открывается мастерская меню. Остаётся на машине, когда вы сохраните игру.
+Desfazer tudo	Отменить всё
+Pronto	Готово
+Cor {0}	Цвет {0}
+Opção {0}	Вариант {0}
+Sem esta peça	Без этой детали
+Como estava	Как было
+Já está no carro	Уже на машине
+Já está sem esta peça	Уже без этой детали
+{0}: colocado	{0}: установлено
+Peça tirada	Деталь снята
+O jogo não aceitou esta peça neste carro	Игра не приняла эту деталь на этой машине
+O carro voltou a ser como estava	Машина снова такая, как была
+Algumas peças não voltaram	Некоторые детали не вернулись
+OFICINA	МАСТЕРСКАЯ
+{0}: não é um carro guardado seu, a tunagem some com ele	{0}: это не ваша сохранённая машина, тюнинг пропадёт вместе с ней
+NO CARRO	СТОИТ
+Sem	Нет
+colocar	поставить
+girar	повернуть
+aproximar	приблизить
+terminar	закончить
+Sente no lugar do motorista para tunar	Сядьте за руль, чтобы заняться тюнингом
+Despiste a polícia antes de tunar	Оторвитесь от полиции перед тюнингом
+Pare o carro antes de tunar	Остановите машину перед тюнингом
+Falta o arquivo tunagem.txt na pasta GD Garage	В папке GD Garage нет файла tunagem.txt
+Não conheço este veículo	Я не знаю этот транспорт
+O jogo não deixa mudar as peças deste veículo	Игра не даёт менять детали этого транспорта
+Abrindo a oficina…	Открываю мастерскую…
+A câmera não ligou aqui. Tente num lugar aberto	Камера здесь не включилась. Попробуйте на открытом месте
+Tunagem pronta, mas {0} não é um carro guardado seu e ela não fica no save	Тюнинг готов, но {0} не ваша сохранённая машина, и в сохранении он не останется
+Tunagem de {0} pronta. Salve o jogo para ela ficar: o menu confere o save e avisa	Тюнинг {0} готов. Сохраните игру, чтобы он остался: меню проверит сохранение и сообщит
+Saia deste carro primeiro: {0} vem até você e a oficina abre	Сначала выйдите из этой машины: {0} приедет к вам, и откроется мастерская
+A tunagem de {0} está gravada no save	Тюнинг {0} есть в сохранении
+A tunagem de {0} não apareceu no save	Тюнинг {0} не появился в сохранении
+Desempenho	Мощность
+Rodas e pneus	Колёса и шины
+Pintura e adesivos	Краска и наклейки
+Luzes e vidros	Свет и стёкла
+Interior	Салон
+Câmbio	Коробка передач
+Turbo e compressor	Турбо и компрессор
+Nitro	Нитро
+Suspensão	Подвеска
+Preparação	Настройка
+Discos de freio	Тормозные диски
+Rodas	Колёса
+Cor das rodas	Цвет колёс
+Pneus	Шины
+Letras dos pneus	Надписи на шинах
+Tamanho das rodas	Размер колёс
+Tamanho do aro	Размер диска
+Largura das rodas	Ширина колёс
+Cor principal	Основной цвет
+Cor secundária	Второй цвет
+Terceira cor	Третий цвет
+Tipo de pintura	Тип краски
+Acabamento	Отделка
+Adesivo do carro inteiro	Наклейка на всю машину
+Faixas e desenhos	Полосы и рисунки
+Adesivo do vidro traseiro	Наклейка на заднее стекло
+Faixa do para-brisa	Полоса на лобовом стекле
+Para-choque dianteiro	Передний бампер
+Para-choque traseiro	Задний бампер
+Quebra-mato	Кенгурятник
+Spoiler dianteiro	Передний сплиттер
+Difusor traseiro	Задний диффузор
+Saias laterais	Боковые пороги
+Capô	Капот
+Teto	Крыша
+Bagageiro de teto	Багажник на крыше
+Aerofólio	Спойлер
+Escapamento	Выхлоп
+Acessórios da caçamba	Аксессуары кузова
+Engate e gancho	Фаркоп и крюк
+Snorkel	Шноркель
+Antenas	Антенны
+Faróis	Фары
+Cor dos faróis	Цвет фар
+Cor das lanternas	Цвет задних фонарей
+Luzes do teto	Свет на крыше
+Luz nas rodas	Подсветка колёс
+Película dos vidros	Тонировка стёкол
+Bancos	Сиденья
+Volante	Руль
+arquivo de pecas danificado	файл деталей повреждён
+Nível {0}	Уровень {0}
+Esportivo {0}	Спорт {0}
+Corrida {0}	Гонка {0}
+Pista {0}	Трек {0}
+Padrão	Стандарт
+melhor	лучшее
+Acerto do motor	Настройка двигателя
+Entrada de ar	Воздухозаборники
+Filtro de ar	Воздушный фильтр
+Escapamento esportivo	Спортивный выхлоп
+Redução de peso	Снижение веса
+Tração	Привод
+Freios	Тормоза
+Projeto completo	Готовый проект
+Conjunto de freios	Комплект тормозов
+Pinças de freio	Тормозные суппорты
+Adesivos das pinças	Наклейки на суппорты
+Centro das rodas	Колпачки ступиц
+Aros	Диски
+Rodas de fábrica	Заводские диски
+Pintura das rodas	Покраска дисков
+Desenho do pneu	Протектор шин
+Lateral do pneu	Боковина шин
+Aderência dos pneus	Сцепление шин
+Pneus traseiros	Задние шины
+Tamanho das rodas dianteiras	Размер передних колёс
+Tamanho das rodas traseiras	Размер задних колёс
+Tamanho do aro dianteiro	Размер передних дисков
+Tamanho do aro traseiro	Размер задних дисков
+Largura das rodas dianteiras	Ширина передних колёс
+Largura das rodas traseiras	Ширина задних колёс
+Distância entre as rodas	Ширина колеи
+Distância entre as rodas dianteiras	Ширина передней колеи
+Distância entre as rodas traseiras	Ширина задней колеи
+Cambagem	Развал
+Cambagem dianteira	Развал передних колёс
+Cambagem traseira	Развал задних колёс
+Altura dianteira	Высота подвески спереди
+Altura traseira	Высота подвески сзади
+Recuo das rodas	Вылет дисков
+Recuo das rodas dianteiras	Вылет передних дисков
+Recuo das rodas traseiras	Вылет задних дисков
+Espaçador das rodas traseiras	Проставки задних колёс
+Cor de fábrica	Заводская краска
+Quarta cor	Четвёртый цвет
+Quinta cor	Пятый цвет
+Adesivos das janelas laterais	Наклейки на боковые окна
+Adesivos do para-brisa	Наклейки на лобовое стекло
+Adesivos do emblema	Наклейки на эмблему
+Marcas de patrocinador	Знаки партнёров
+Adesivos de aviso	Предупреждающие наклейки
+Pacote de adesivos	Набор наклеек
+Adesivo avulso	Отдельная наклейка
+Adesivos do aerofólio	Наклейки на спойлер
+Adesivos dos faróis	Наклейки на фары
+Desenho do vidro traseiro	Рисунок на заднем стекле
+Cor do letreiro	Цвет надписи
+Cores da moto	Расцветка мотоцикла
+Cor do motor da moto	Цвет двигателя мотоцикла
+Cor do escapamento da moto	Цвет выхлопа мотоцикла
+Detalhes da moto	Отделка мотоцикла
+Nome do barco	Название лодки
+Número do barco	Номер лодки
+Pintura do barco	Окраска лодки
+Adesivos do motor de popa	Наклейки на подвесной мотор
+Acessórios externos	Внешние аксессуары
+Carga	Груз
+Porta-malas	Багажник
+Caçamba	Кузов пикапа
+Janelas	Окна
+Portas	Двери
+Para-lamas	Крылья
+Peças aerodinâmicas	Аэродинамический обвес
+Carroceria	Обвес кузова
+Chassi	Шасси
+Emblemas	Эмблемы
+Plaquinhas	Таблички
+Hastes de meio-fio	Бордюрные усики
+Fogo no escapamento	Пламя из выхлопа
+Farol de busca	Прожектор
+Luzes da caçamba	Подсветка кузова
+Película do para-brisa	Тонировка лобового стекла
+Película dos vidros dianteiros	Тонировка передних окон
+Película dos vidros traseiros	Тонировка задних окон
+Película do vidro de trás	Тонировка заднего стекла
+Tipo de interior	Тип салона
+Cor do interior	Цвет салона
+Rádio	Магнитола
+Alto-falantes	Динамики
+Objetos do interior	Предметы в салоне
+Objetos nas portas	Предметы в дверях
+Cofre do motor	Моторный отсек
+Velocidade	Скорость
+Aceleração	Ускорение
+Desempenho no asfalto	Управляемость на асфальте
+Desempenho na lama	Управляемость на бездорожье
+Durabilidade	Прочность
+Indo para a oficina…	Едем в мастерскую…
+Não consegui entrar na oficina: a tunagem abriu aqui mesmo	Не удалось попасть в мастерскую: тюнинг открыт прямо здесь
+arraste para ver o carro	тяните, чтобы осмотреть машину
+Solte o reboque antes de tunar	Отцепите прицеп перед тюнингом
+A oficina do jogo não abriu. Usei a tela do GD Garage	Мастерская игры не открылась. Используется экран GD Garage

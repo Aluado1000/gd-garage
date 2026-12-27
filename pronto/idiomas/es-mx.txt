@@ -361,3 +361,195 @@ Trabalho e serviço	Trabajo y servicio
 Reboques	Remolques
 Outros	Otros
 Carros extras	Autos extra
+Tunar este carro	Tunear este auto
+Abre a oficina do menu para o carro em que você está, até para os que a oficina do jogo não aceita: rodas, cores, adesivos, lataria, luzes e motor.	Abre el taller del menú para el auto en el que estás, incluso los que el taller del juego no acepta: rines, colores, calcomanías, carrocería, luces y motor.
+Tunar	Tunear
+Abre a oficina do menu com ele. Se você não estiver dentro, ele vem até você. Fica no carro quando você salvar o jogo.	Abre el taller del menú con él. Si no estás dentro, viene hasta ti. Se queda en el auto cuando guardes la partida.
+O carro sai da garagem, vem até você e a oficina do menu abre. Fica no carro quando você salvar o jogo.	El auto sale del garage, viene hasta ti y se abre el taller del menú. Se queda en el auto cuando guardes la partida.
+Desfazer tudo	Deshacer todo
+Pronto	Listo
+Cor {0}	Color {0}
+Opção {0}	Opción {0}
+Sem esta peça	Sin esta pieza
+Como estava	Como estaba
+Já está no carro	Ya está en el auto
+Já está sem esta peça	Ya está sin esta pieza
+{0}: colocado	{0}: colocado
+Peça tirada	Pieza quitada
+O jogo não aceitou esta peça neste carro	El juego no aceptó esta pieza en este auto
+O carro voltou a ser como estava	El auto volvió a estar como antes
+Algumas peças não voltaram	Algunas piezas no volvieron
+OFICINA	TALLER
+{0}: não é um carro guardado seu, a tunagem some com ele	{0}: no es un auto guardado tuyo, el tuning desaparece con él
+NO CARRO	PUESTO
+Sem	Sin pieza
+colocar	colocar
+girar	girar
+aproximar	acercar
+terminar	terminar
+Sente no lugar do motorista para tunar	Siéntate al volante para tunear
+Despiste a polícia antes de tunar	Despista a la policía antes de tunear
+Pare o carro antes de tunar	Detén el auto antes de tunear
+Falta o arquivo tunagem.txt na pasta GD Garage	Falta el archivo tunagem.txt en la carpeta GD Garage
+Não conheço este veículo	No conozco este vehículo
+O jogo não deixa mudar as peças deste veículo	El juego no deja cambiar las piezas de este vehículo
+Abrindo a oficina…	Abriendo el taller…
+A câmera não ligou aqui. Tente num lugar aberto	La cámara no se activó aquí. Prueba en un lugar abierto
+Tunagem pronta, mas {0} não é um carro guardado seu e ela não fica no save	Tuning listo, pero {0} no es un auto guardado tuyo y no se queda en la partida guardada
+Tunagem de {0} pronta. Salve o jogo para ela ficar: o menu confere o save e avisa	Tuning de {0} listo. Guarda la partida para que se quede: el menú la revisa y te avisa
+Saia deste carro primeiro: {0} vem até você e a oficina abre	Sal primero de este auto: {0} viene hasta ti y se abre el taller
+A tunagem de {0} está gravada no save	El tuning de {0} está en la partida guardada
+A tunagem de {0} não apareceu no save	El tuning de {0} no apareció en la partida guardada
+Desempenho	Rendimiento
+Rodas e pneus	Rines y llantas
+Pintura e adesivos	Pintura y calcomanías
+Luzes e vidros	Luces y vidrios
+Interior	Interior
+Câmbio	Transmisión
+Turbo e compressor	Turbo y compresor
+Nitro	Nitro
+Suspensão	Suspensión
+Preparação	Preparación
+Discos de freio	Discos de freno
+Rodas	Rines
+Cor das rodas	Color de los rines
+Pneus	Llantas
+Letras dos pneus	Letras de las llantas
+Tamanho das rodas	Tamaño de los rines
+Tamanho do aro	Tamaño del rin
+Largura das rodas	Ancho de los rines
+Cor principal	Color principal
+Cor secundária	Color secundario
+Terceira cor	Tercer color
+Tipo de pintura	Tipo de pintura
+Acabamento	Acabado
+Adesivo do carro inteiro	Vinilo de todo el auto
+Faixas e desenhos	Franjas y dibujos
+Adesivo do vidro traseiro	Calcomanía de la ventana trasera
+Faixa do para-brisa	Franja del parabrisas
+Para-choque dianteiro	Defensa delantera
+Para-choque traseiro	Defensa trasera
+Quebra-mato	Tumbaburros
+Spoiler dianteiro	Splitter delantero
+Difusor traseiro	Difusor trasero
+Saias laterais	Faldones laterales
+Capô	Cofre
+Teto	Techo
+Bagageiro de teto	Portaequipajes
+Aerofólio	Alerón
+Escapamento	Escape
+Acessórios da caçamba	Accesorios de la caja
+Engate e gancho	Enganche y gancho
+Snorkel	Snorkel
+Antenas	Antenas
+Faróis	Faros
+Cor dos faróis	Color de los faros
+Cor das lanternas	Color de las luces traseras
+Luzes do teto	Luces del techo
+Luz nas rodas	Luces en las ruedas
+Película dos vidros	Tintado de los vidrios
+Bancos	Asientos
+Volante	Volante
+arquivo de pecas danificado	archivo de piezas dañado
+Nível {0}	Nivel {0}
+Esportivo {0}	Deportivo {0}
+Corrida {0}	Carreras {0}
+Pista {0}	Pista {0}
+Padrão	Estándar
+melhor	mejor
+Acerto do motor	Puesta a punto del motor
+Entrada de ar	Tomas de aire
+Filtro de ar	Filtro de aire
+Escapamento esportivo	Escape deportivo
+Redução de peso	Reducción de peso
+Tração	Tracción
+Freios	Frenos
+Projeto completo	Proyecto completo
+Conjunto de freios	Conjunto de frenos
+Pinças de freio	Pinzas de freno
+Adesivos das pinças	Adhesivos de las pinzas
+Centro das rodas	Tapas centrales
+Aros	Rines
+Rodas de fábrica	Rines de fábrica
+Pintura das rodas	Pintura de las rines
+Desenho do pneu	Dibujo del llanta
+Lateral do pneu	Flanco del llanta
+Aderência dos pneus	Agarre de los llantas
+Pneus traseiros	Llantas traseros
+Tamanho das rodas dianteiras	Tamaño de las ruedas delanteras
+Tamanho das rodas traseiras	Tamaño de las ruedas traseras
+Tamanho do aro dianteiro	Tamaño de llanta delantera
+Tamanho do aro traseiro	Tamaño de llanta trasera
+Largura das rodas dianteiras	Ancho de las ruedas delanteras
+Largura das rodas traseiras	Ancho de las ruedas traseras
+Distância entre as rodas	Ancho de vía
+Distância entre as rodas dianteiras	Ancho de vía delantero
+Distância entre as rodas traseiras	Ancho de vía trasero
+Cambagem	Caída de las ruedas
+Cambagem dianteira	Caída delantera
+Cambagem traseira	Caída trasera
+Altura dianteira	Altura delantera
+Altura traseira	Altura trasera
+Recuo das rodas	Desplazamiento de las rines
+Recuo das rodas dianteiras	Desplazamiento de rines delanteras
+Recuo das rodas traseiras	Desplazamiento de rines traseras
+Espaçador das rodas traseiras	Separador de ruedas traseras
+Cor de fábrica	Color de fábrica
+Quarta cor	Cuarto color
+Quinta cor	Quinto color
+Adesivos das janelas laterais	Adhesivos de las ventanas laterales
+Adesivos do para-brisa	Adhesivos del parabrisas
+Adesivos do emblema	Adhesivos del emblema
+Marcas de patrocinador	Marcas de patrocinador
+Adesivos de aviso	Adhesivos de advertencia
+Pacote de adesivos	Paquete de adhesivos
+Adesivo avulso	Adhesivo suelto
+Adesivos do aerofólio	Adhesivos del alerón
+Adesivos dos faróis	Adhesivos de los faros
+Desenho do vidro traseiro	Vinilo de la luneta
+Cor do letreiro	Color del rótulo
+Cores da moto	Colores de la moto
+Cor do motor da moto	Color del motor de la moto
+Cor do escapamento da moto	Color del escape de la moto
+Detalhes da moto	Detalles de la moto
+Nome do barco	Nombre del barco
+Número do barco	Número del barco
+Pintura do barco	Pintura del barco
+Adesivos do motor de popa	Adhesivos del fueraborda
+Acessórios externos	Accesorios exteriores
+Carga	Carga
+Porta-malas	Cajuela
+Caçamba	Caja de carga
+Janelas	Ventanas
+Portas	Puertas
+Para-lamas	Guardabarros
+Peças aerodinâmicas	Piezas aerodinámicas
+Carroceria	Carrocería
+Chassi	Chasis
+Emblemas	Emblemas
+Plaquinhas	Placas decorativas
+Hastes de meio-fio	Sensores de bordillo
+Fogo no escapamento	Llamas del escape
+Farol de busca	Faro de búsqueda
+Luzes da caçamba	Luces de la caja
+Película do para-brisa	Lámina del parabrisas
+Película dos vidros dianteiros	Lámina de las ventanas delanteras
+Película dos vidros traseiros	Lámina de las ventanas traseras
+Película do vidro de trás	Lámina de la luneta
+Tipo de interior	Tipo de interior
+Cor do interior	Color del interior
+Rádio	Radio
+Alto-falantes	Altavoces
+Objetos do interior	Objetos del interior
+Objetos nas portas	Objetos en las puertas
+Cofre do motor	Vano del motor
+Velocidade	Velocidad
+Aceleração	Aceleración
+Desempenho no asfalto	Manejo en asfalto
+Desempenho na lama	Manejo todoterreno
+Durabilidade	Resistencia
+Indo para a oficina…	Yendo al taller…
+Não consegui entrar na oficina: a tunagem abriu aqui mesmo	No pude entrar al taller: la personalización se abrió aquí mismo
+arraste para ver o carro	arrastra para ver el auto
+Solte o reboque antes de tunar	Suelta el remolque antes de personalizar
+A oficina do jogo não abriu. Usei a tela do GD Garage	El taller del juego no se abrió. Se usó la pantalla de GD Garage

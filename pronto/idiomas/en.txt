@@ -361,3 +361,195 @@ Trabalho e serviço	Work & Service
 Reboques	Trailers
 Outros	Other
 Carros extras	Extra cars
+Tunar este carro	Tune this car
+Abre a oficina do menu para o carro em que você está, até para os que a oficina do jogo não aceita: rodas, cores, adesivos, lataria, luzes e motor.	Opens the menu's own workshop for the car you're in, even the ones the game's workshop won't take: wheels, colors, stickers, bodywork, lights and engine.
+Tunar	Tune
+Abre a oficina do menu com ele. Se você não estiver dentro, ele vem até você. Fica no carro quando você salvar o jogo.	Opens the menu's workshop with it. If you're not inside, it comes to you. It stays on the car once you save the game.
+O carro sai da garagem, vem até você e a oficina do menu abre. Fica no carro quando você salvar o jogo.	The car leaves the garage, comes to you and the menu's workshop opens. It stays on the car once you save the game.
+Desfazer tudo	Undo everything
+Pronto	Done
+Cor {0}	Color {0}
+Opção {0}	Option {0}
+Sem esta peça	Without this part
+Como estava	As it was
+Já está no carro	Already on the car
+Já está sem esta peça	Already without this part
+{0}: colocado	{0}: fitted
+Peça tirada	Part removed
+O jogo não aceitou esta peça neste carro	The game didn't accept this part on this car
+O carro voltou a ser como estava	The car is back to how it was
+Algumas peças não voltaram	Some parts didn't come back
+OFICINA	WORKSHOP
+{0}: não é um carro guardado seu, a tunagem some com ele	{0}: not one of your stored cars, the tuning goes away with it
+NO CARRO	FITTED
+Sem	None
+colocar	fit
+girar	rotate
+aproximar	zoom
+terminar	finish
+Sente no lugar do motorista para tunar	Get in the driver's seat to tune
+Despiste a polícia antes de tunar	Lose the police before tuning
+Pare o carro antes de tunar	Stop the car before tuning
+Falta o arquivo tunagem.txt na pasta GD Garage	The tunagem.txt file is missing from the GD Garage folder
+Não conheço este veículo	I don't know this vehicle
+O jogo não deixa mudar as peças deste veículo	The game won't let this vehicle's parts be changed
+Abrindo a oficina…	Opening the workshop…
+A câmera não ligou aqui. Tente num lugar aberto	The camera didn't turn on here. Try an open spot
+Tunagem pronta, mas {0} não é um carro guardado seu e ela não fica no save	Tuning done, but {0} isn't one of your stored cars and it won't stay in the save
+Tunagem de {0} pronta. Salve o jogo para ela ficar: o menu confere o save e avisa	{0} is tuned. Save the game to keep it: the menu checks the save and tells you
+Saia deste carro primeiro: {0} vem até você e a oficina abre	Get out of this car first: {0} comes to you and the workshop opens
+A tunagem de {0} está gravada no save	The tuning of {0} is in the save
+A tunagem de {0} não apareceu no save	The tuning of {0} didn't show up in the save
+Desempenho	Performance
+Rodas e pneus	Wheels and tires
+Pintura e adesivos	Paint and stickers
+Luzes e vidros	Lights and windows
+Interior	Interior
+Câmbio	Transmission
+Turbo e compressor	Turbo and supercharger
+Nitro	Nitrous
+Suspensão	Suspension
+Preparação	Setup
+Discos de freio	Brake discs
+Rodas	Wheels
+Cor das rodas	Wheel color
+Pneus	Tires
+Letras dos pneus	Tire lettering
+Tamanho das rodas	Wheel size
+Tamanho do aro	Rim size
+Largura das rodas	Wheel width
+Cor principal	Main color
+Cor secundária	Secondary color
+Terceira cor	Third color
+Tipo de pintura	Paint type
+Acabamento	Finish
+Adesivo do carro inteiro	Full-car livery
+Faixas e desenhos	Stripes and designs
+Adesivo do vidro traseiro	Rear window sticker
+Faixa do para-brisa	Windshield strip
+Para-choque dianteiro	Front bumper
+Para-choque traseiro	Rear bumper
+Quebra-mato	Bull bar
+Spoiler dianteiro	Front splitter
+Difusor traseiro	Rear diffuser
+Saias laterais	Side skirts
+Capô	Hood
+Teto	Roof
+Bagageiro de teto	Roof rack
+Aerofólio	Spoiler
+Escapamento	Exhaust
+Acessórios da caçamba	Truck bed accessories
+Engate e gancho	Tow hitch and hook
+Snorkel	Snorkel
+Antenas	Antennas
+Faróis	Headlights
+Cor dos faróis	Headlight color
+Cor das lanternas	Taillight color
+Luzes do teto	Roof lights
+Luz nas rodas	Wheel lights
+Película dos vidros	Window tint
+Bancos	Seats
+Volante	Steering wheel
+arquivo de pecas danificado	damaged parts file
+Nível {0}	Level {0}
+Esportivo {0}	Sport {0}
+Corrida {0}	Race {0}
+Pista {0}	Track {0}
+Padrão	Standard
+melhor	best
+Acerto do motor	Engine tune
+Entrada de ar	Air intakes
+Filtro de ar	Air filter
+Escapamento esportivo	Performance exhaust
+Redução de peso	Weight reduction
+Tração	Drivetrain
+Freios	Brakes
+Projeto completo	Pro build
+Conjunto de freios	Brake set
+Pinças de freio	Brake calipers
+Adesivos das pinças	Caliper stickers
+Centro das rodas	Center caps
+Aros	Rims
+Rodas de fábrica	Factory rims
+Pintura das rodas	Rim paint type
+Desenho do pneu	Tire tread
+Lateral do pneu	Tire sidewall
+Aderência dos pneus	Tire grip
+Pneus traseiros	Rear tires
+Tamanho das rodas dianteiras	Front wheel size
+Tamanho das rodas traseiras	Rear wheel size
+Tamanho do aro dianteiro	Front rim size
+Tamanho do aro traseiro	Rear rim size
+Largura das rodas dianteiras	Front wheel width
+Largura das rodas traseiras	Rear wheel width
+Distância entre as rodas	Track width
+Distância entre as rodas dianteiras	Front track width
+Distância entre as rodas traseiras	Rear track width
+Cambagem	Camber
+Cambagem dianteira	Front camber
+Cambagem traseira	Rear camber
+Altura dianteira	Front ride height
+Altura traseira	Rear ride height
+Recuo das rodas	Rim offset
+Recuo das rodas dianteiras	Front rim offset
+Recuo das rodas traseiras	Rear rim offset
+Espaçador das rodas traseiras	Rear wheel spacing
+Cor de fábrica	Factory paint
+Quarta cor	Fourth color
+Quinta cor	Fifth color
+Adesivos das janelas laterais	Side window stickers
+Adesivos do para-brisa	Windshield stickers
+Adesivos do emblema	Badge stickers
+Marcas de patrocinador	Partner tags
+Adesivos de aviso	Warning stickers
+Pacote de adesivos	Sticker pack
+Adesivo avulso	Sticker
+Adesivos do aerofólio	Spoiler stickers
+Adesivos dos faróis	Headlight stickers
+Desenho do vidro traseiro	Rear window decal
+Cor do letreiro	Sign color
+Cores da moto	Bike colors
+Cor do motor da moto	Bike engine color
+Cor do escapamento da moto	Bike exhaust color
+Detalhes da moto	Bike trim
+Nome do barco	Boat name
+Número do barco	Boat number
+Pintura do barco	Boat paint
+Adesivos do motor de popa	Outboard stickers
+Acessórios externos	Exterior accessories
+Carga	Cargo
+Porta-malas	Trunk
+Caçamba	Truck bed
+Janelas	Windows
+Portas	Doors
+Para-lamas	Fenders
+Peças aerodinâmicas	Aero parts
+Carroceria	Bodywork
+Chassi	Chassis
+Emblemas	Badges
+Plaquinhas	Plaques
+Hastes de meio-fio	Curb feelers
+Fogo no escapamento	Exhaust flames
+Farol de busca	Searchlight
+Luzes da caçamba	Bed lights
+Película do para-brisa	Windshield tint
+Película dos vidros dianteiros	Front window tint
+Película dos vidros traseiros	Rear window tint
+Película do vidro de trás	Rear windshield tint
+Tipo de interior	Interior layout
+Cor do interior	Interior color
+Rádio	Radio
+Alto-falantes	Speakers
+Objetos do interior	Interior items
+Objetos nas portas	Door items
+Cofre do motor	Engine bay
+Velocidade	Speed
+Aceleração	Acceleration
+Desempenho no asfalto	Asphalt handling
+Desempenho na lama	Off-road handling
+Durabilidade	Strength
+Indo para a oficina…	Heading to the workshop…
+Não consegui entrar na oficina: a tunagem abriu aqui mesmo	Couldn't get into the workshop: tuning opened right here
+arraste para ver o carro	drag to look around
+Solte o reboque antes de tunar	Detach the trailer before tuning
+A oficina do jogo não abriu. Usei a tela do GD Garage	The game's workshop didn't open. Using the GD Garage screen instead

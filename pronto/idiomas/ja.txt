@@ -361,3 +361,195 @@ Trabalho e serviço	作業用・サービス
 Reboques	トレーラー
 Outros	その他
 Carros extras	追加の車
+Tunar este carro	この車をチューンする
+Abre a oficina do menu para o carro em que você está, até para os que a oficina do jogo não aceita: rodas, cores, adesivos, lataria, luzes e motor.	今乗っている車でメニューの整備工場を開きます。ゲームの工場に入れない車でも使えます：ホイール、色、ステッカー、ボディ、ライト、エンジン。
+Tunar	チューンする
+Abre a oficina do menu com ele. Se você não estiver dentro, ele vem até você. Fica no carro quando você salvar o jogo.	この車でメニューの整備工場を開きます。乗っていなければ、車があなたの所に来ます。ゲームをセーブすると車に残ります。
+O carro sai da garagem, vem até você e a oficina do menu abre. Fica no carro quando você salvar o jogo.	車がガレージから出てあなたの所に来て、メニューの整備工場が開きます。ゲームをセーブすると車に残ります。
+Desfazer tudo	すべて元に戻す
+Pronto	完了
+Cor {0}	色 {0}
+Opção {0}	オプション {0}
+Sem esta peça	このパーツなし
+Como estava	元のまま
+Já está no carro	もう付いています
+Já está sem esta peça	もう外れています
+{0}: colocado	{0}：取り付けました
+Peça tirada	パーツを外しました
+O jogo não aceitou esta peça neste carro	ゲームがこの車へのこのパーツを受け付けませんでした
+O carro voltou a ser como estava	車が元に戻りました
+Algumas peças não voltaram	戻らなかったパーツがあります
+OFICINA	整備工場
+{0}: não é um carro guardado seu, a tunagem some com ele	{0}：保管中のあなたの車ではないので、チューンは車と一緒に消えます
+NO CARRO	装着中
+Sem	なし
+colocar	取り付け
+girar	回転
+aproximar	拡大
+terminar	終了
+Sente no lugar do motorista para tunar	チューンするには運転席に座ってください
+Despiste a polícia antes de tunar	チューンの前に警察を振り切ってください
+Pare o carro antes de tunar	チューンの前に車を止めてください
+Falta o arquivo tunagem.txt na pasta GD Garage	GD Garage フォルダーに tunagem.txt がありません
+Não conheço este veículo	この車両は分かりません
+O jogo não deixa mudar as peças deste veículo	この車両のパーツはゲームが変更させてくれません
+Abrindo a oficina…	整備工場を開いています…
+A câmera não ligou aqui. Tente num lugar aberto	ここではカメラが動きませんでした。広い場所で試してください
+Tunagem pronta, mas {0} não é um carro guardado seu e ela não fica no save	チューン完了。ただし {0} は保管中のあなたの車ではないので、セーブには残りません
+Tunagem de {0} pronta. Salve o jogo para ela ficar: o menu confere o save e avisa	{0} のチューンが完了しました。残すにはゲームをセーブしてください。メニューがセーブを確認して知らせます
+Saia deste carro primeiro: {0} vem até você e a oficina abre	先にこの車から降りてください。{0} が来て整備工場が開きます
+A tunagem de {0} está gravada no save	{0} のチューンはセーブに記録されています
+A tunagem de {0} não apareceu no save	{0} のチューンがセーブに見つかりませんでした
+Desempenho	性能
+Rodas e pneus	ホイールとタイヤ
+Pintura e adesivos	塗装とステッカー
+Luzes e vidros	ライトとガラス
+Interior	内装
+Câmbio	トランスミッション
+Turbo e compressor	ターボとスーパーチャージャー
+Nitro	ニトロ
+Suspensão	サスペンション
+Preparação	セッティング
+Discos de freio	ブレーキディスク
+Rodas	ホイール
+Cor das rodas	ホイールの色
+Pneus	タイヤ
+Letras dos pneus	タイヤの文字
+Tamanho das rodas	ホイールサイズ
+Tamanho do aro	リムサイズ
+Largura das rodas	ホイール幅
+Cor principal	メインカラー
+Cor secundária	サブカラー
+Terceira cor	3色目
+Tipo de pintura	塗装の種類
+Acabamento	仕上げ
+Adesivo do carro inteiro	車全体のラッピング
+Faixas e desenhos	ストライプと柄
+Adesivo do vidro traseiro	リアガラスのステッカー
+Faixa do para-brisa	フロントガラスの帯
+Para-choque dianteiro	フロントバンパー
+Para-choque traseiro	リアバンパー
+Quebra-mato	ブルバー
+Spoiler dianteiro	フロントスプリッター
+Difusor traseiro	リアディフューザー
+Saias laterais	サイドスカート
+Capô	ボンネット
+Teto	ルーフ
+Bagageiro de teto	ルーフラック
+Aerofólio	スポイラー
+Escapamento	マフラー
+Acessórios da caçamba	荷台アクセサリー
+Engate e gancho	牽引フック
+Snorkel	シュノーケル
+Antenas	アンテナ
+Faróis	ヘッドライト
+Cor dos faróis	ヘッドライトの色
+Cor das lanternas	テールライトの色
+Luzes do teto	ルーフライト
+Luz nas rodas	ホイールライト
+Película dos vidros	窓のスモーク
+Bancos	シート
+Volante	ハンドル
+arquivo de pecas danificado	パーツのファイルが壊れています
+Nível {0}	レベル {0}
+Esportivo {0}	スポーツ {0}
+Corrida {0}	レース {0}
+Pista {0}	サーキット {0}
+Padrão	標準
+melhor	最高
+Acerto do motor	エンジンチューン
+Entrada de ar	エアインテーク
+Filtro de ar	エアフィルター
+Escapamento esportivo	スポーツマフラー
+Redução de peso	軽量化
+Tração	駆動方式
+Freios	ブレーキ
+Projeto completo	プロビルド
+Conjunto de freios	ブレーキセット
+Pinças de freio	ブレーキキャリパー
+Adesivos das pinças	キャリパーステッカー
+Centro das rodas	センターキャップ
+Aros	リム
+Rodas de fábrica	純正リム
+Pintura das rodas	リムの塗装
+Desenho do pneu	タイヤトレッド
+Lateral do pneu	タイヤサイドウォール
+Aderência dos pneus	タイヤグリップ
+Pneus traseiros	リアタイヤ
+Tamanho das rodas dianteiras	フロントホイールサイズ
+Tamanho das rodas traseiras	リアホイールサイズ
+Tamanho do aro dianteiro	フロントリムサイズ
+Tamanho do aro traseiro	リアリムサイズ
+Largura das rodas dianteiras	フロントホイール幅
+Largura das rodas traseiras	リアホイール幅
+Distância entre as rodas	トレッド幅
+Distância entre as rodas dianteiras	フロントトレッド幅
+Distância entre as rodas traseiras	リアトレッド幅
+Cambagem	キャンバー
+Cambagem dianteira	フロントキャンバー
+Cambagem traseira	リアキャンバー
+Altura dianteira	フロント車高
+Altura traseira	リア車高
+Recuo das rodas	リムオフセット
+Recuo das rodas dianteiras	フロントリムオフセット
+Recuo das rodas traseiras	リアリムオフセット
+Espaçador das rodas traseiras	リアホイールスペーサー
+Cor de fábrica	純正カラー
+Quarta cor	4番目の色
+Quinta cor	5番目の色
+Adesivos das janelas laterais	サイドウィンドウステッカー
+Adesivos do para-brisa	フロントガラスステッカー
+Adesivos do emblema	エンブレムステッカー
+Marcas de patrocinador	パートナーロゴ
+Adesivos de aviso	警告ステッカー
+Pacote de adesivos	ステッカーパック
+Adesivo avulso	単品ステッカー
+Adesivos do aerofólio	スポイラーステッカー
+Adesivos dos faróis	ヘッドライトステッカー
+Desenho do vidro traseiro	リアガラスデカール
+Cor do letreiro	看板の色
+Cores da moto	バイクの配色
+Cor do motor da moto	バイクのエンジン色
+Cor do escapamento da moto	バイクのマフラー色
+Detalhes da moto	バイクのトリム
+Nome do barco	ボートの名前
+Número do barco	ボートの番号
+Pintura do barco	ボートの塗装
+Adesivos do motor de popa	船外機ステッカー
+Acessórios externos	外装アクセサリー
+Carga	積み荷
+Porta-malas	トランク
+Caçamba	荷台
+Janelas	ウィンドウ
+Portas	ドア
+Para-lamas	フェンダー
+Peças aerodinâmicas	エアロパーツ
+Carroceria	ボディワーク
+Chassi	シャシー
+Emblemas	エンブレム
+Plaquinhas	プラーク
+Hastes de meio-fio	カーブフィーラー
+Fogo no escapamento	アフターファイア
+Farol de busca	サーチライト
+Luzes da caçamba	荷台ライト
+Película do para-brisa	フロントガラスのスモーク
+Película dos vidros dianteiros	フロントウィンドウのスモーク
+Película dos vidros traseiros	リアウィンドウのスモーク
+Película do vidro de trás	リアガラスのスモーク
+Tipo de interior	インテリアのタイプ
+Cor do interior	インテリアカラー
+Rádio	ラジオ
+Alto-falantes	スピーカー
+Objetos do interior	車内の小物
+Objetos nas portas	ドアの小物
+Cofre do motor	エンジンルーム
+Velocidade	スピード
+Aceleração	加速
+Desempenho no asfalto	舗装路での操作性
+Desempenho na lama	オフロードでの操作性
+Durabilidade	耐久性
+Indo para a oficina…	工場へ移動中…
+Não consegui entrar na oficina: a tunagem abriu aqui mesmo	工場に入れなかったため、この場でチューニングを開きました
+arraste para ver o carro	ドラッグで視点を回す
+Solte o reboque antes de tunar	チューニングの前にトレーラーを外してください
+A oficina do jogo não abriu. Usei a tela do GD Garage	ゲームの工場が開かなかったため、GD Garageの画面を使います

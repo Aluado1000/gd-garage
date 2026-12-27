@@ -53,3 +53,4 @@ a copia gravada nao confere	a cópia gravada não confere
 nao consegui trocar um arquivo	não consegui trocar um arquivo
 o carro original guardado nao foi encontrado	o carro original guardado não foi encontrado
 nao consegui guardar o carro original, entao ele nao foi trocado	não consegui guardar o carro original, então ele não foi trocado
+arquivo de pecas danificado	arquivo de peças danificado

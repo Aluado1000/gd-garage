@@ -1,5 +1,21 @@
 # Versões do GD Garage
 
+## 1.8.0 (27/12/2026)
+**Adicionado**
+- Tunar: abre a oficina do próprio jogo para qualquer carro seu, até os que ela não aceita. Se ela não abrir, há uma tela de tunagem do menu. Rodas, pneus, cores, adesivos, lataria, luzes, vidros, interior e motor.
+- O carro volta para onde estava no fim. Na tela do menu: câmera com o mouse, uma vista para cada peça e por dentro do carro no volante e nos bancos.
+- Barras de velocidade, aceleração, asfalto, lama e durabilidade, com os números do próprio jogo.
+- A lista junta as peças que o carro aceita em todas as oficinas comuns do jogo. As das oficinas da Ultimate Edition só aparecem para quem tem a edição.
+- Na oficina aberta pelo menu, as peças presas por corridas ou missões ficam liberadas. Vale só ali: nas oficinas normais nada muda. O que é de edição paga continua dependendo da edição.
+- Desfazer tudo: o carro volta a ser como estava ao entrar.
+- Depois que você salva, o menu lê o save e avisa se a tunagem ficou gravada.
+- Arquivo novo na pasta GD Garage: `tunagem.txt`, com as peças de cada carro.
+
+**Problemas conhecidos**
+- A oficina aberta pelo menu mostra os preços como grátis, mas o jogo ainda cobra as peças. Salve antes de tunar.
+- DriveShaft Marshall: pintura, envelopamento, kit de roda, janela e pneus apareciam como "Esgotado no momento". Esta versão traz uma correção que ainda não foi conferida no jogo.
+- Alguns carros podem entrar travando na oficina. Aconteceu com o Comet S2.
+
 ## 1.7.0 (23/12/2026)
 **Adicionado**
 - Chamar um carro que está na garagem: ele sai da vaga e vem até você.

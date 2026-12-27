@@ -361,3 +361,195 @@ Trabalho e serviço	Użytkowe i usługowe
 Reboques	Naczepy
 Outros	Inne
 Carros extras	Dodatkowe auta
+Tunar este carro	Tuninguj ten samochód
+Abre a oficina do menu para o carro em que você está, até para os que a oficina do jogo não aceita: rodas, cores, adesivos, lataria, luzes e motor.	Otwiera warsztat menu dla samochodu, w którym siedzisz, nawet takiego, którego warsztat w grze nie przyjmuje: koła, kolory, naklejki, karoseria, światła i silnik.
+Tunar	Tuninguj
+Abre a oficina do menu com ele. Se você não estiver dentro, ele vem até você. Fica no carro quando você salvar o jogo.	Otwiera z nim warsztat menu. Jeśli nie siedzisz w środku, przyjedzie do ciebie. Zostaje na samochodzie po zapisaniu gry.
+O carro sai da garagem, vem até você e a oficina do menu abre. Fica no carro quando você salvar o jogo.	Samochód wyjeżdża z garażu, trafia do ciebie i otwiera się warsztat menu. Zostaje na samochodzie po zapisaniu gry.
+Desfazer tudo	Cofnij wszystko
+Pronto	Gotowe
+Cor {0}	Kolor {0}
+Opção {0}	Opcja {0}
+Sem esta peça	Bez tej części
+Como estava	Jak było
+Já está no carro	Już jest na samochodzie
+Já está sem esta peça	Już jest bez tej części
+{0}: colocado	{0}: założono
+Peça tirada	Część zdjęta
+O jogo não aceitou esta peça neste carro	Gra nie przyjęła tej części w tym samochodzie
+O carro voltou a ser como estava	Samochód wygląda znów jak wcześniej
+Algumas peças não voltaram	Niektóre części nie wróciły
+OFICINA	WARSZTAT
+{0}: não é um carro guardado seu, a tunagem some com ele	{0}: to nie jest twój zapisany samochód, tuning zniknie razem z nim
+NO CARRO	ZAŁOŻONE
+Sem	Brak
+colocar	załóż
+girar	obróć
+aproximar	przybliż
+terminar	zakończ
+Sente no lugar do motorista para tunar	Usiądź za kierownicą, aby tuningować
+Despiste a polícia antes de tunar	Zgub policję przed tuningiem
+Pare o carro antes de tunar	Zatrzymaj samochód przed tuningiem
+Falta o arquivo tunagem.txt na pasta GD Garage	Brakuje pliku tunagem.txt w folderze GD Garage
+Não conheço este veículo	Nie znam tego pojazdu
+O jogo não deixa mudar as peças deste veículo	Gra nie pozwala zmieniać części tego pojazdu
+Abrindo a oficina…	Otwieranie warsztatu…
+A câmera não ligou aqui. Tente num lugar aberto	Kamera tu nie zadziałała. Spróbuj w otwartym miejscu
+Tunagem pronta, mas {0} não é um carro guardado seu e ela não fica no save	Tuning gotowy, ale {0} nie jest twoim zapisanym samochodem i nie zostanie w zapisie
+Tunagem de {0} pronta. Salve o jogo para ela ficar: o menu confere o save e avisa	Tuning {0} gotowy. Zapisz grę, aby został: menu sprawdzi zapis i da znać
+Saia deste carro primeiro: {0} vem até você e a oficina abre	Najpierw wysiądź z tego samochodu: {0} przyjedzie do ciebie i otworzy się warsztat
+A tunagem de {0} está gravada no save	Tuning {0} jest w zapisie
+A tunagem de {0} não apareceu no save	Tuning {0} nie pojawił się w zapisie
+Desempenho	Osiągi
+Rodas e pneus	Koła i opony
+Pintura e adesivos	Lakier i naklejki
+Luzes e vidros	Światła i szyby
+Interior	Wnętrze
+Câmbio	Skrzynia biegów
+Turbo e compressor	Turbo i kompresor
+Nitro	Nitro
+Suspensão	Zawieszenie
+Preparação	Ustawienie
+Discos de freio	Tarcze hamulcowe
+Rodas	Koła
+Cor das rodas	Kolor kół
+Pneus	Opony
+Letras dos pneus	Napisy na oponach
+Tamanho das rodas	Rozmiar kół
+Tamanho do aro	Rozmiar felgi
+Largura das rodas	Szerokość kół
+Cor principal	Kolor główny
+Cor secundária	Kolor dodatkowy
+Terceira cor	Trzeci kolor
+Tipo de pintura	Rodzaj lakieru
+Acabamento	Wykończenie
+Adesivo do carro inteiro	Oklejenie całego auta
+Faixas e desenhos	Pasy i wzory
+Adesivo do vidro traseiro	Naklejka na tylną szybę
+Faixa do para-brisa	Pas na przedniej szybie
+Para-choque dianteiro	Przedni zderzak
+Para-choque traseiro	Tylny zderzak
+Quebra-mato	Orurowanie przednie
+Spoiler dianteiro	Przedni splitter
+Difusor traseiro	Tylny dyfuzor
+Saias laterais	Progi boczne
+Capô	Maska
+Teto	Dach
+Bagageiro de teto	Bagażnik dachowy
+Aerofólio	Spojler
+Escapamento	Wydech
+Acessórios da caçamba	Akcesoria skrzyni ładunkowej
+Engate e gancho	Hak holowniczy
+Snorkel	Snorkel
+Antenas	Anteny
+Faróis	Reflektory
+Cor dos faróis	Kolor reflektorów
+Cor das lanternas	Kolor tylnych świateł
+Luzes do teto	Światła na dachu
+Luz nas rodas	Światła kół
+Película dos vidros	Przyciemnienie szyb
+Bancos	Fotele
+Volante	Kierownica
+arquivo de pecas danificado	uszkodzony plik części
+Nível {0}	Poziom {0}
+Esportivo {0}	Sportowe {0}
+Corrida {0}	Wyścigowe {0}
+Pista {0}	Torowe {0}
+Padrão	Standard
+melhor	najlepsze
+Acerto do motor	Strojenie silnika
+Entrada de ar	Wloty powietrza
+Filtro de ar	Filtr powietrza
+Escapamento esportivo	Wydech sportowy
+Redução de peso	Redukcja masy
+Tração	Napęd
+Freios	Hamulce
+Projeto completo	Pełny projekt
+Conjunto de freios	Zestaw hamulców
+Pinças de freio	Zaciski hamulcowe
+Adesivos das pinças	Naklejki na zaciski
+Centro das rodas	Dekielki kół
+Aros	Felgi
+Rodas de fábrica	Felgi fabryczne
+Pintura das rodas	Lakier felg
+Desenho do pneu	Bieżnik opon
+Lateral do pneu	Bok opony
+Aderência dos pneus	Przyczepność opon
+Pneus traseiros	Tylne opony
+Tamanho das rodas dianteiras	Rozmiar przednich kół
+Tamanho das rodas traseiras	Rozmiar tylnych kół
+Tamanho do aro dianteiro	Rozmiar przednich felg
+Tamanho do aro traseiro	Rozmiar tylnych felg
+Largura das rodas dianteiras	Szerokość przednich kół
+Largura das rodas traseiras	Szerokość tylnych kół
+Distância entre as rodas	Rozstaw kół
+Distância entre as rodas dianteiras	Rozstaw przednich kół
+Distância entre as rodas traseiras	Rozstaw tylnych kół
+Cambagem	Pochylenie kół
+Cambagem dianteira	Pochylenie przednich kół
+Cambagem traseira	Pochylenie tylnych kół
+Altura dianteira	Prześwit z przodu
+Altura traseira	Prześwit z tyłu
+Recuo das rodas	Odsadzenie felg
+Recuo das rodas dianteiras	Odsadzenie przednich felg
+Recuo das rodas traseiras	Odsadzenie tylnych felg
+Espaçador das rodas traseiras	Dystanse tylnych kół
+Cor de fábrica	Lakier fabryczny
+Quarta cor	Czwarty kolor
+Quinta cor	Piąty kolor
+Adesivos das janelas laterais	Naklejki na boczne szyby
+Adesivos do para-brisa	Naklejki na przednią szybę
+Adesivos do emblema	Naklejki na emblemat
+Marcas de patrocinador	Znaki partnerów
+Adesivos de aviso	Naklejki ostrzegawcze
+Pacote de adesivos	Zestaw naklejek
+Adesivo avulso	Pojedyncza naklejka
+Adesivos do aerofólio	Naklejki na spojler
+Adesivos dos faróis	Naklejki na reflektory
+Desenho do vidro traseiro	Kalkomania na tylną szybę
+Cor do letreiro	Kolor napisu
+Cores da moto	Kolory motocykla
+Cor do motor da moto	Kolor silnika motocykla
+Cor do escapamento da moto	Kolor wydechu motocykla
+Detalhes da moto	Wykończenie motocykla
+Nome do barco	Nazwa łodzi
+Número do barco	Numer łodzi
+Pintura do barco	Malowanie łodzi
+Adesivos do motor de popa	Naklejki na silnik zaburtowy
+Acessórios externos	Akcesoria zewnętrzne
+Carga	Ładunek
+Porta-malas	Bagażnik
+Caçamba	Skrzynia ładunkowa
+Janelas	Okna
+Portas	Drzwi
+Para-lamas	Błotniki
+Peças aerodinâmicas	Elementy aerodynamiczne
+Carroceria	Nadwozie
+Chassi	Podwozie
+Emblemas	Emblematy
+Plaquinhas	Tabliczki
+Hastes de meio-fio	Czujniki krawężnika
+Fogo no escapamento	Płomienie z wydechu
+Farol de busca	Szperacz
+Luzes da caçamba	Światła skrzyni
+Película do para-brisa	Przyciemnienie przedniej szyby
+Película dos vidros dianteiros	Przyciemnienie przednich okien
+Película dos vidros traseiros	Przyciemnienie tylnych okien
+Película do vidro de trás	Przyciemnienie tylnej szyby
+Tipo de interior	Układ wnętrza
+Cor do interior	Kolor wnętrza
+Rádio	Radio
+Alto-falantes	Głośniki
+Objetos do interior	Przedmioty we wnętrzu
+Objetos nas portas	Przedmioty w drzwiach
+Cofre do motor	Komora silnika
+Velocidade	Prędkość
+Aceleração	Przyspieszenie
+Desempenho no asfalto	Prowadzenie na asfalcie
+Desempenho na lama	Prowadzenie w terenie
+Durabilidade	Wytrzymałość
+Indo para a oficina…	W drodze do warsztatu…
+Não consegui entrar na oficina: a tunagem abriu aqui mesmo	Nie udało się wjechać do warsztatu: tuning otwarto tutaj
+arraste para ver o carro	przeciągnij, aby obejrzeć auto
+Solte o reboque antes de tunar	Odczep przyczepę przed tuningiem
+A oficina do jogo não abriu. Usei a tela do GD Garage	Warsztat gry się nie otworzył. Użyto ekranu GD Garage
